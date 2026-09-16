@@ -1,0 +1,4 @@
+# upstream clones used only to mine real bugfix commits — reproducible, heavy
+bench/repos/
+__pycache__/
+*.pyc
