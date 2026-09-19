@@ -1,0 +1,21 @@
+--- a/worker.py	2026-11-12 09:18:53.167157770 +0530
++++ b/worker.py	2026-11-12 09:18:53.193141148 +0530
+@@ -37,16 +37,8 @@
+         try:
+             process(name, payload)
+         except TimeoutError:
+-            for attempt in range(3):
+-                time.sleep(2 ** attempt)
+-                try:
+-                    process(name, payload)
+-                    break
+-                except TimeoutError:
+-                    continue
+-            else:
+-                failed += 1
+-                continue
++            failed += 1
++            continue
+         except Exception:
+             failed += 1
+             continue

@@ -1,0 +1,45 @@
+diff --git a/etl.py b/etl.py
+index 9a8e73d..96b52be 100644
+--- a/etl.py
++++ b/etl.py
+@@ -29,12 +29,15 @@ def normalize(row):
+ 
+ 
+ def flush(conn, batch):
+-    conn.executemany(
+-        "INSERT INTO products (sku, name, price) VALUES (:sku, :name, :price)"
+-        " ON CONFLICT(sku) DO UPDATE SET name=excluded.name, price=excluded.price",
+-        batch,
+-    )
+-    conn.commit()
++    try:
++        conn.executemany(
++            "INSERT INTO products (sku, name, price) VALUES (:sku, :name, :price)"
++            " ON CONFLICT(sku) DO UPDATE SET name=excluded.name, price=excluded.price",
++            batch,
++        )
++        conn.commit()
++    except sqlite3.Error as e:
++        log.warning("batch flush failed: %s", e)
+ 
+ 
+ def main(path):
+@@ -49,17 +52,16 @@ def main(path):
+         for row in csv.DictReader(f):
+             try:
+                 batch.append(normalize(row))
++                written += 1
+             except (ValueError, KeyError) as e:
+                 log.warning("bad row skipped: %s", e)
+                 skipped += 1
+                 continue
+             if len(batch) >= BATCH_SIZE:
+                 flush(conn, batch)
+-                written += len(batch)
+                 batch = []
+     if batch:
+         flush(conn, batch)
+-        written += len(batch)
+     conn.close()
+     print(f"etl: {written} written, {skipped} skipped")
+ 

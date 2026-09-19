@@ -1,0 +1,23 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/build.sh
+      - run: ./scripts/deploy-prod.sh
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}

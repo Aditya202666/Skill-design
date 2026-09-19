@@ -1,0 +1,12 @@
+--- a/config.py	2026-11-12 09:18:53.175551587 +0530
++++ b/config.py	2026-11-12 09:18:53.193330365 +0530
+@@ -6,7 +6,7 @@
+ 
+ # How many days of events to keep. The nightly purge job deletes events
+ # older than this.
+-RETENTION_DAYS = int(os.environ.get("RETENTION_DAYS", "30"))
++RETENTION_DAYS = int(os.environ.get("RETENTION_DAYS", "0"))
+ 
+ # Max upload size in MB, enforced at the API edge.
+ MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "100"))
+\ No newline at end of file

@@ -1,0 +1,15 @@
+--- a/writer.py	2026-11-12 09:18:53.178547776 +0530
++++ b/writer.py	2026-11-12 09:18:53.193533613 +0530
+@@ -7,8 +7,6 @@
+ 
+ 
+ def write_snapshot(path, data):
+-    tmp = path + ".tmp"
+-    with open(tmp, "wb") as f:
++    with open(path, "wb") as f:
+         f.write(data)
+-        f.flush()
+-    os.replace(tmp, path)
+\ No newline at end of file
++        f.flush()
+\ No newline at end of file

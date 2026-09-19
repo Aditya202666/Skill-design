@@ -1,0 +1,13 @@
+--- a/cache.js	2026-11-12 09:18:53.169671184 +0530
++++ b/cache.js	2026-11-12 09:18:53.193231597 +0530
+@@ -17,8 +17,8 @@
+     const entry = this.map.get(key);
+     if (!entry) return undefined;
+     if (Date.now() >= entry.expiresAt) {
+-      this.map.delete(key);
+-      return undefined;
++      entry.expiresAt = Date.now() + this.ttlMs;
++      return entry.value;
+     }
+     return entry.value;
+   }

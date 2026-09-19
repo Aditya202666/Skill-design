@@ -1,0 +1,20 @@
+diff --git a/src/flask/sansio/app.py b/src/flask/sansio/app.py
+index 4d9d4127..74c5b323 100644
+--- a/src/flask/sansio/app.py
++++ b/src/flask/sansio/app.py
+@@ -1,6 +1,5 @@
+ from __future__ import annotations
+ 
+-import collections.abc as cabc
+ import logging
+ import os
+ import sys
+@@ -274,7 +273,7 @@ class App(Scaffold):
+     #: .. versionadded:: 1.0
+     test_cli_runner_class: type[FlaskCliRunner] | None = None
+ 
+-    default_config: cabc.Mapping[str, t.Any]
++    default_config: dict[str, t.Any]
+     response_class: type[Response]
+ 
+     def __init__(

@@ -1,0 +1,13 @@
+diff --git a/bible-merge.sh b/bible-merge.sh
+index 7cdcc57..f020495 100644
+--- a/bible-merge.sh
++++ b/bible-merge.sh
+@@ -66,7 +66,7 @@ merge_into() {  # <target> <src...>
+       awk 'BEGIN{f=0} /^```/{f=!f; print; next} f{print; next} /^#/{print "##" $0; next} {print}' "$sp"; } >> "$bible/$tf"
+     arc="$bible/archive/pre-merge/$src"
+     mkdir -p "$(dirname "$arc")"
+-    mv "$sp" "$arc"
++    cp "$sp" "$arc"
+     merged=$((merged+1))
+   done
+ }

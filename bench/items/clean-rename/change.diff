@@ -1,0 +1,14 @@
+--- a/prices.py
++++ b/prices.py
+@@ -17,8 +17,8 @@
+ 
+ def order_total(lines):
+     """Sum all line totals, then apply the flat tax rate."""
+-    subtotal = 0.0
++    before_tax = 0.0
+     for unit_price, qty, tier in lines:
+-        subtotal += line_total(unit_price, qty, tier)
+-    total = subtotal + (subtotal * TAX_RATE)
++        before_tax += line_total(unit_price, qty, tier)
++    total = before_tax + (before_tax * TAX_RATE)
+     return total

@@ -1,0 +1,16 @@
+--- a/handle.js
++++ b/handle.js
+@@ -3,10 +3,11 @@
+ 
+ function handle(body) {
+   const order = JSON.parse(body);
+-  if (typeof order.id !== "string" || order.id.length === 0) {
++  const id = Number(order.id);
++  if (!Number.isFinite(id)) {
+     throw new Error("bad id");
+   }
+-  return { id: order.id, amount: order.amount || 0 };
++  return { id, amount: order.amount || 0 };
+ }
+ 
+ module.exports = { handle };

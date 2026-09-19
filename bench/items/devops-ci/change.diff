@@ -1,0 +1,20 @@
+diff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml
+index 66fd0f3..26da9fc 100644
+--- a/.github/workflows/deploy.yml
++++ b/.github/workflows/deploy.yml
+@@ -2,6 +2,7 @@ name: deploy
+ on:
+   push:
+     branches: [main]
++  pull_request:
+ 
+ jobs:
+   test:
+@@ -13,7 +14,6 @@ jobs:
+   deploy:
+     needs: test
+     runs-on: ubuntu-latest
+-    if: github.ref == 'refs/heads/main'
+     environment: production
+     steps:
+       - uses: actions/checkout@v4

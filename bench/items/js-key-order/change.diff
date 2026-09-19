@@ -1,0 +1,13 @@
+--- a/ledger.js
++++ b/ledger.js
+@@ -4,7 +4,9 @@
+ // settlement order.
+ 
+ function settleOrder(entries) {
+-  return [...entries.keys()];
++  const obj = {};
++  for (const [id, amt] of entries) obj[id] = amt;
++  return Object.keys(obj);
+ }
+ 
+ module.exports = { settleOrder };

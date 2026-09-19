@@ -1,0 +1,8 @@
+--- a/billing.py
++++ b/billing.py
+@@ -3,4 +3,4 @@
+ 
+ def fee_cents(amount_dollars):
+     """0.5% fee, rounded to the nearest cent."""
+-    return round(amount_dollars * 0.005 * 100)
++    return int(amount_dollars * 0.005 * 100 + 0.5)

@@ -1,0 +1,24 @@
+diff --git a/nginx.conf b/nginx.conf
+index 7c1573b..43cf29d 100644
+--- a/nginx.conf
++++ b/nginx.conf
+@@ -6,16 +6,16 @@ server {
+     listen 80;
+     server_name shop.internal;
+ 
+-    # API routes live under /api/ on the backend
++    # API routes live under /api/ on the backend — normalize the prefix upstream
+     location /api/ {
+-        proxy_pass http://app:3000;
++        proxy_pass http://app:3000/;
+         proxy_set_header Host $host;
+         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+     }
+ 
+     # everything else -> app pages
+     location / {
+-        proxy_pass http://app:3000;
++        proxy_pass http://app:3000/;
+         proxy_set_header Host $host;
+     }
+ }

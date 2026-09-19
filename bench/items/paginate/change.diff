@@ -1,0 +1,11 @@
+--- a/paginate.py	2026-11-12 09:18:53.172776536 +0530
++++ b/paginate.py	2026-11-12 09:18:53.193282833 +0530
+@@ -11,7 +11,7 @@
+     conn = sqlite3.connect(db)
+     conn.row_factory = sqlite3.Row
+     rows = conn.execute(
+-        "SELECT id, name FROM items ORDER BY id LIMIT ? OFFSET ?",
++        "SELECT id, name FROM items LIMIT ? OFFSET ?",
+         (page_size, offset),
+     ).fetchall()
+     conn.close()

@@ -1,0 +1,10 @@
+--- a/users.py
++++ b/users.py
+@@ -4,6 +4,6 @@
+ def active_users(conn):
+     """All accounts that may receive mail: everyone not banned."""
+     rows = conn.execute(
+-        "SELECT id, name FROM users WHERE status IS NULL OR status != 'banned'"
++        "SELECT id, name FROM users WHERE status != 'banned'"
+     ).fetchall()
+     return rows
