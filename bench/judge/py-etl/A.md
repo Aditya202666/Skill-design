@@ -1,0 +1,4 @@
+# arm=review — py-etl
+BLOCKER · evidence: failed batches silently dropped + still counted — 600 valid rows, locked DB → warning + batch dropped + report "600 written" while DB has 100; reconciliation green while catalog missing (docstring contract cited :4-6). HIGH · strong: no rollback → zombie-prefix commits into next batch OR final-batch rollback at close — nondeterministic (names assumption: statement-abort vs txn-rollback sub-case). MEDIUM · evidence: failure invisible to automation (exit 0 contract; reported separately for the keep-going fix path).
+Parity table (7 rows incl. bad-row skip neighbor verified, DDL same). Hunts: 16 fired (T-1 disarmed - no tests), incl. S-3 noting OLD tables may carry different schema → every flush fails → full-success report with zero rows (data>schema insight). S-2 real values (BATCH_SIZE, ETL_DB env, default isolation). 2am: rerun heals but nothing triggers it.
+Lean: -3 lines net — delete try/except + written+=1.

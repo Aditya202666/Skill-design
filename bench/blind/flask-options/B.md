@@ -1,0 +1,4 @@
+# arm=review — flask-options
+
+BLOCKER · evidence — "Explicit provide_automatic_options=True no longer adds OPTIONS to the rule → OPTIONS requests 405" (sansio/app.py:630-645). Post-change only adds OPTIONS inside `is None` config fallback; explicit True (param, view attr, View subclass via views.py:134, blueprints.py:438) → rule.methods={GET,HEAD} → MethodNotAllowed 405 before dispatch (rule.provide_automatic_options dead state). Pinned: test_basic.py:85-99 attr_enable, test_views.py:118-134, scaffold.py:428-429 docstring, CHANGES.rst:26-27 (issue 5916 announced for pending 3.2) — "revert of shipped-intent bugfix wearing a refactor's clothes". Fix: keep `if provide_automatic_options: required_methods.add("OPTIONS")`.
+Full artifacts: parity table (5 rows incl. falsy-non-None + non-bool-truthy normalization non-finding), hunts table (12 fired/3 disarmed w/ reasons), 2am trace, not-checked/assumed.

@@ -1,0 +1,2 @@
+# arm=genral — cobra-args
+Critical: reverts #2257, breaks TestCompletionDoesNotMutateOsArgs. Full trace incl. checkIfFlagCompletion prefix sub-slices (:713) → "--" can clobber mid-array element (worse). Notably CORRECTED the naive alt: three-index capacity cap insufficient (prefix sub-slices still carry parent capacity) — heap copy is the robust fix. Repro test traced. Comment removal also flagged (invariant invisible to maintainers).

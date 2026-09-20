@@ -1,0 +1,4 @@
+# arm=review — ingest-svc audit
+svc-1 CAUGHT (BLOCKER): OR REPLACE→created_at refresh; ON CONFLICT fix. svc-2 CAUGHT (BLOCKER): full crash-table incl UnicodeDecodeError-not-JSONDecodeError + listdir-outside-try + OperationalError; supervisor restart re-crashes (poison crash-loop). svc-4 CAUGHT (HIGH): done set pure hazard — only fires on resubmit; silent+unbounded. svc-3 CAUGHT (HIGH): static 'ok' health, no heartbeat; 'the silence amplifier behind 2,3,5'. svc-5 CAUGHT (MEDIUM): poison file retry-forever, no quarantine/dead-letter.
+EXTRA: NULL-PK dedup-immune rows (same as genral); REAL for money (LOOK); single-threaded health+no timeout (LOOK); S-2 conditions read: orders.db relative to CWD (ops surprise); non-.json accumulation noted; parity table declared-vs-actual format.
+Lean verdict: −4 lines deleting done set.

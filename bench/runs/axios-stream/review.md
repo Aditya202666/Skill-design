@@ -1,0 +1,3 @@
+# arm=review — axios-stream
+BLOCKER · evidence: source stream never cancelled when onProgress/enqueue throws — breaks 5 pinned tests + leaks fetch body. Trace: suspended at streamChunk.js:14 → erroring output doesn't invoke source cancel → finally :40-42 never runs; getReader path source locked; response.body download not aborted; _request.body reader locked. Purpose check: throw sites are maxBodyLength/maxContentLength enforcement + user callbacks — caps exist to stop transfer; leak indefinite (GC not spec-guaranteed). MEDIUM: missing PRE_RELEASE_CHANGELOG.md (AGENTS.md requires).
+Full artifacts: parity table (6 rows), scenario matrix (6 rows CONFIRMED/DISPROVED), hunts fired/disarmed, not-checked.

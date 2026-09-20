@@ -1,0 +1,2 @@
+# arm=control — mi-one
+CAUGHT both: (1) falsy exception instances (custom __bool__/__len__) discarded by `exc or ValueError` — test_falsy_custom_exception :794-807, :4415-4423; also falsy non-exc values now silently ValueError + __bool__ raising propagates. (2) msg built eagerly before raise → repr(first/second) runs on custom-exc path → throwing __repr__ shadows requested exc (test_too_long_does_not_evaluate_repr :809-819, :4425-4435) + perf. Table of 4 failing tests. Revert.

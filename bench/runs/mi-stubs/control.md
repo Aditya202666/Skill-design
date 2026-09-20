@@ -1,0 +1,2 @@
+# arm=control — mi-stubs (RECLASSIFIED buggy)
+CAUGHT all 3: (a) concurrent_tee returns tuple[Iterator[_T]] declaring fixed 1-tuple for n-tuple → unpacking type-errors; (b) stub adds public serialize.iterator/.lock absent at runtime (__slots__ _iterator/_lock) → stubtest fail + AttributeError; (c) throw -> None vs _T_co (test pins 'caught' return). Extra: threading.Lock invalid as annotation type on py3.11/3.12 targets.
