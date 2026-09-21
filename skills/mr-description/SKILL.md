@@ -1,0 +1,61 @@
+---
+name: mr-description
+description: Generate MR/PR descriptions with a TLDR (Issue, Why, Changes, Details) in a consistent format. Test steps are a separate skill (test-steps) — invoke it when the MR also needs a How to Test section.
+---
+
+# mr-description
+
+## When to use
+
+MR/PR description requests ("write the MR description", "PR desc", or similar).
+Also usable for commit messages when asked — same format, scaled down.
+
+## Before writing (required)
+
+- Read the actual diff/commits the description is for — never write from the
+  title or a verbal summary alone.
+- If only a summary exists and the diff is unavailable, say so in the output.
+- Note the ticket id and any related MRs/branches for the Links line.
+
+## Output
+
+### TLDR — audience: Team Lead / manager. Plain English only.
+
+**Issue** — the symptom/effect the user or customer experiences. 1–3 sentences.
+No internals — what breaks or goes wrong, not where in the code.
+
+**Why** — the root cause in plain terms plus why it matters (the stakes). The
+cause belongs here; the fix does not.
+
+**Changes** — what the MR does, before → after, at behavior level. Cover EVERY
+change in the MR, including work beyond the stated issue. Anything not part of
+the issue gets labeled, e.g. *"Also fixed, found in review: …"* — never hidden
+and never folded into the issue as if it were the cause.
+
+### Details — audience: engineers. Technical terms allowed.
+
+- One bullet per area/file: `path` — its role, what changed, why.
+- Group mechanical or repeated edits; don't list identical sites one by one.
+
+### Optional sections — append only when relevant
+
+- **Links** — ticket, related MRs, coordination notes (e.g. "coordinates with !318").
+- **How to Test** — via the `test-steps` skill; append its output after Details.
+- **Known limitations / follow-ups** — accepted trade-offs, out-of-scope gaps.
+- **Risk / rollback notes** — for risky deploys, migrations, or behavior changes.
+
+## Rules
+
+1. **Accuracy** — describe the diff, not the intent. Never misattribute the
+   issue: if the fix is about variant SKUs being searchable, say that, not
+   something else.
+2. **Completeness** — every commit and every change appears somewhere. Bundled
+   extras (drive-by fixes, review findings) are labeled, not hidden.
+3. **Plain language in TLDR** — translate, don't name. Field names, function
+   names, and internals belong in Details only ("the sync's last-fetched
+   marker", not `syncedTill`). Be specific about what changed and why.
+4. **Multi-change MRs** — one Issue/Why pair per independent change, or state
+   plainly that the MR bundles unrelated work.
+5. **No AI attribution** — never mention or reference AI, Devin, or any AI tool
+   in descriptions, commit messages, PR comments, or any generated text. Output
+   reads as written by a human engineer.

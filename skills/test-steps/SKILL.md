@@ -1,0 +1,48 @@
+---
+name: test-steps
+description: Generate How to Test sections for MRs/PRs or standalone test instructions. Two settings — tech level (1=UI only, 2=UI plus read-only logs/DB/queues, 3=full access including DB writes and code) and format (scenarios or steps, default scenarios).
+---
+
+When asked to provide test steps, a How to Test section, testing instructions, or QA scenarios for a change, produce a single `## How to Test` section using the settings below.
+
+## Settings
+
+The user picks both settings per request. If not specified, use the defaults: **tech level 2** and **scenarios**.
+
+### Tech level — what the tester is allowed to touch
+
+- **1 — UI only (non-technical):** The tester can only use what a normal user sees: storefront pages, admin panel, dashboards, notifications. Steps must never mention logs, databases, queues, queries, pods, or code. Write for someone who has never opened a terminal.
+- **2 — UI + read-only internals (default):** The tester can use everything from level 1, plus read-only access to application logs, MySQL/Postgres SELECT queries, Redis/queue inspection, and pod/job status. Steps may name exact log strings, tables, columns, and queue names — but must never require a DB write, a deployment/kubectl action, an endpoint/curl call, or code access.
+- **3 — full access:** The tester has engineering-level access: DB writes, running code/scripts locally, calling endpoints, exec'ing into pods, modifying data. Steps may include INSERT/UPDATE statements, local commands, and curl calls. Still scope every step to the change — do not turn "full access" into a license to rebuild the world.
+
+A step that requires access the level does not grant is a broken step. Rewrite it at the highest level the tester has, or drop it and say what cannot be verified at that level.
+
+### Format — how the checks are written
+
+- **scenarios (default):** Each check is a named scenario with three parts —
+  `Scenario:` what situation is being verified,
+  `Do:` what the tester does (in order, if multiple actions),
+  `Expect:` the observable result that means pass.
+- **steps:** A flat numbered checklist. Each item is one action plus its expected result in a single line: `1. Do X — expect Y`.
+
+Whichever format is used, every check ends with an observable expected result. Never write a check that has no visible pass/fail signal.
+
+## Coverage — what the checks must include
+
+1. **Scope first.** Start the output with two short lists: `In scope` (what the change touches) and `Out of scope — must behave exactly as before` (the neighbors: other resources, other stores, other platforms). Every out-of-scope entry earns at least one check proving it is unchanged.
+2. **Steady state, not only transitions.** For every state a thing can end up in, include a check that it *stays* quiet when the same input runs again — stays deleted, stays empty, stays disabled. Transitioning into a state and remaining in it are different cases; conditional-on-stored-state logic breaks on the second.
+3. **Each expected result uses two signals where available.** The log line AND the stored row AND the downstream effect (or its absence). One metric alone can lie.
+4. **One purpose check at the end.** The real signal still gets through: the true change reaches its consumer (search, dashboard, downstream service). Silence is only success when real changes still arrive.
+5. **Hypothesis where one exists.** If code review produced a suspected break, name the mechanism inside the scenario's `Expect:` — e.g. "likely fails because the condition reads the stored flag". A pass then disproves a real suspicion instead of just observing nothing caught fire.
+
+## Output
+
+One `## How to Test` section, preceded by the scope lists. Write checks a human can follow verbatim; be exact where the tech level allows (exact log strings, exact SQL) since the same section also serves automated readers.
+
+## Rules
+
+1. Scope checks to the changes made — not generic testing of the whole system. Each changed code path gets at least one check that exercises it end-to-end through an observable signal, not only code inspection.
+2. State the chosen settings at the top of the output, e.g. `Settings: tech level 2, scenarios`.
+3. Do not mention environment-specific issues in checks (e.g., type errors that appear only in a local checkout because a submodule or dependency differs). Describe expected results as they hold in CI/production.
+4. If a changed path cannot be verified at the chosen tech level, say so in one line under the section (e.g., "Cannot verify at level 2: cache invalidation needs a Redis write — requires level 3") instead of silently omitting coverage.
+5. Never mention, attribute, or reference AI, Devin, or any AI tool in generated text. The output should read as if written by a human engineer.
