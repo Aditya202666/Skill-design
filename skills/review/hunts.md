@@ -1,0 +1,205 @@
+# hunts.md — the hunt bank
+
+Not a checklist for "does it work" — a set of hunts for "where does it die".
+Each hunt names when it arms, the method, and the artifact it produces.
+A hunt that can't run is `DISARMED: <reason>` in the hunt table — never
+silently skipped.
+
+## S-0 — Change-surface map (always armed)
+
+The substrate every other hunt reads. Before hunting, map:
+
+- **Entry points**: where execution reaches the changed code (routes,
+  handlers, jobs, CLI, hooks, exports, cron, message consumers).
+- **Callers census**: every touched symbol — grep the tree for its callers,
+  including tests, config, string/dynamic references. A change can break
+  code it doesn't touch.
+- **Data flows**: what comes in (and its real shape), what is stored, what
+  goes out, what is logged.
+- **Trust crossings**: user input → internal, service → service, code →
+  data, privileged ↔ unprivileged.
+- **Conditions list**: every config, env var, flag, serialization format,
+  default, driver, and runtime mode the changed code runs under — these are
+  marked for actual reads in S-2.
+- **Load assumption**: one user running a script, or many processes at once?
+  Find it in README/deploy config; state which you assumed.
+
+Produces: the map + the conditions list. On repos too big to read: a hotspot
+map (deep where a mistake costs most) + a written list of what wasn't read.
+
+## P-1 — Parity table (arms on any replaced/modified path)
+
+In **audit mode** (no diff), P-1 re-arms as *declared-vs-actual* parity:
+the contract is the repo's own README/docstring/spec, and the table diffs
+promised behavior against implemented behavior — the same table, same rule
+(every "different" is a decision or a finding).
+
+The most-missed hunt. List every behavior of the old path — including the
+ugly ones; the ugly behaviors are usually load-bearing. For each:
+
+`old behavior | same / different / gone | decision or finding`
+
+Every "different" and "gone" must be a *decision* (stated, justified) or a
+finding. Diff the **observable surface**, not the spec: response shapes,
+ordering, error text/types, warnings-vs-errors, partial results, timestamps
+and counters, skip-vs-stop, commit/rollback boundaries. With enough callers,
+every observable behavior is somebody's contract (Hyrum) — including the
+behaviors nobody meant to promise.
+
+Opening questions: warnings that became errors? skip/continue that became
+stop? partial writes that now roll back? counters/timestamps that move
+differently? error text callers match on? ordering anyone relies on?
+
+## P-2 — Fence pass (arms on any deletion or "simplification")
+
+Every removed guard, check, retry, sleep, version-gate, or comment-referenced
+workaround encodes a forgotten constraint until proven otherwise. For each
+deletion: blame/history (when available), the comment that explained it, the
+tests that pinned it, the callers that needed it. Approve a removal only
+when the fence's original purpose is accounted for or provably obsolete.
+"Because the new code is cleaner" is not accounting.
+
+Suspicious shapes: defensive checks, error swallowing being removed AND
+being added, bounds/limits deleted, a flag or identifier repurposed for new
+behavior (reused flags are loaded weapons), dead-but-reachable code.
+
+## A-1 — Adversarial-input rows (arms on any input-handling)
+
+For every input the new path accepts, generate matrix rows per
+`scenario-matrix.md` — each row names an input AND predicts the break:
+empty / null / missing-key, boundary ±1, malformed/wrong-type, over-limit,
+duplicate, unicode/case/encoding variants, the value that's null today but
+wasn't yesterday, the batch bigger than the one tested. A row with no
+predicted break is a row you didn't understand — mark it and move on; the
+skipped set is reported.
+
+## A-2 — Scale & steady-state rows (arms on writes, loops, caches, retries — and hot paths)
+
+- **Scale**: work per item vs batch limits, N+1 patterns, memory that only
+  grows, per-process state that must be shared, check-then-write races,
+  cost unbounded by input size. "Works on the pilot's data" is not a proof
+  for fifty dirty stores.
+- **Hot paths**: any per-request / per-event path the change makes more
+  expensive or less cacheable — a dedup miss, an extra lookup, a disabled
+  cache, an uncached branch — compounds under real traffic. A change that
+  is correct per-call can still be a regression at rate. On hot paths ask
+  what the change does to cost *and* to downstream load when its
+  mitigation (cache hit, short-circuit, early return) stops working.
+- **Steady state**: the thing that *stays* in its end state — stays deleted,
+  stays empty, stays locked — must stay quiet on every re-run. Logic that
+  reads stored state ("resurrect if deleted_at IS NOT NULL") fires on every
+  row that never changes state. Testing "becomes X" is not testing
+  "remains X". Idempotence is a stasis property.
+- **No ops surface**: if the change is pure computation — no state, no
+  I/O, no re-runs, no rate dimension — say so explicitly
+  (`A-2 DISARMED: pure logic, no ops surface`) rather than hunting where
+  nothing lives. Silence reads as a skipped check; a named disarm is the
+  check.
+
+## S-1 — Silence map (arms whenever the path can fail quietly)
+
+Every `catch`/`except`/`rescue` that only logs, every "warn and continue",
+every fallback, default, `??`, allowlist miss, flag that fell back, every
+log line nobody alerts on — a place bugs go to die quietly. For each one:
+
+- What failure lands here? (name one concrete case)
+- What does the system look like afterwards? (green? stale? partial?)
+- Who would notice, and how long would it take?
+
+A failure that logs where nobody watches is not "handled" — it's deferred
+to a data-quality incident. Where surrounding code swallows errors, the
+correctness bar for the new code goes *up*, not down. The killer shape: a
+soft branch that cannot report which path it took — "feature does nothing"
+and "feature never deployed" producing identical telemetry.
+
+Fail-open vs fail-closed is a *decision*: fail-open is only acceptable when
+it's bounded, observable, and has an exit condition. An implicit fail-open
+(catch → return null) is a finding by default.
+
+## S-2 — Conditions read (arms when the conditions list is non-empty)
+
+The environment is part of the change. Read the *actual* values: server
+variables, config files, env vars, feature flags, serialization settings,
+driver/ORM defaults, collation/charset/timezone, dependency versions —
+never judge against assumed defaults. Assumed defaults are where "works on
+my machine" is born. Where the diff changes config itself: the diff IS the
+conditions read — judge values against what the code expects.
+
+## S-3 — Data > schema (arms on storage/serialization/limits)
+
+The schema declares limits; the data decides which limits are already
+grazed. Ask: max real field length vs declared length, real batch/row sizes
+vs packet/memory limits, NULLs where values assumed and vice versa, sparse
+keys, records that predate the current schema (`CREATE TABLE IF NOT EXISTS`
+means old tables may lack today's columns). Pilot-store bias: proven on one
+clean dataset, generalized to fifty dirty ones.
+
+## B-1 — Blast-radius contract (always armed)
+
+Before hunting inside the change, name what must NOT change — in scope and
+out of scope, in writing: this store but not that store, products but not
+orders, this platform but not the others. "Unchanged" is a testable claim.
+Then verify at least one out-of-scope neighbor: the resource the routing
+condition excludes, the sibling caller, the other platform. The gate's
+`OR`/`AND` is where regressions sneak through. For shared helpers: the
+contract is the *callers census* — a fix for caller A is a change for every
+caller.
+
+## B-2 — Purpose check / second signal (always armed)
+
+"No errors" proves the mechanism, not the purpose. Ask: does the real
+effect still arrive where it's consumed — the event emitted, the row
+downstream, the flag evaluated? One metric can lie (`affectedRows` counted
+matched-as-changed); every expectation worth trusting has two independent
+signals: the log AND the row AND the downstream message (or its absence).
+If only one signal exists, the result is unverified, not passed.
+
+## B-3 — The 2am revert test (arms on deploys, migrations, flags, writes)
+
+Asked and answered on every risky change: Is it revertible at all
+(destructive migrations, emitted side-effects, new-only formats aren't)?
+Is the off-path tested — a rollback path never exercised is a hypothesis,
+not a control? Does the failure mode *grow* while unreverted (retries
+replaying, poisoned data accumulating)? Does anyone but the author know how
+to undo it? What signal detects the need — and is that signal present in
+this change's telemetry?
+
+## C-1 — Contract drift (arms on signature/return/error-shape changes)
+
+Every caller of a changed contract re-checked: arity, types, units,
+ordering, nullability, exception/error vocabulary, timing. The classic
+miss: the fix applied at one call site while the shared function stays
+broken — or the shared function "fixed" for one caller while eleven others
+relied on the old shape.
+
+## C-2 — Timing & concurrency (arms on shared state, async, retries)
+
+Interleavings that break: check-then-write races, event arriving before its
+precondition, retry amplification, timeout absent on network calls, clock
+and timezone assumptions, event-twice on redelivery. These can't be
+proven by reading order — they're hunted by constructing the interleaving.
+
+## T-1 — Test quality (arms when tests exist/change)
+
+A test that can't fail is worse than no test — it launders the bug. Hunt:
+assertions on mocks only, no negative case, assertions after the code under
+test already returned, snapshot tests that bless whatever happened, tests
+that don't cover the change's new predicates. For risky new logic (a
+branch, a parser, money, security, writes) without a test that fails when
+it's wrong: one missing test, named — not "needs more coverage".
+
+## X — Stack hunts (arms per detected ecosystem)
+
+Load `stacks/<name>.md` for each detected stack and run its hunts as
+additional rows. Stacks: `python.md`, `js-ts.md`, `go.md`, `rust.md`,
+`shell.md`, `config-ops.md`, `sql-data.md`. Undetected stack → universal
+hunts only, stated in the table.
+
+## The hunt table (emitted at arming, restated in the report)
+
+```
+| hunt | FIRE / DISARMED:<reason> | produced |
+```
+
+Fired hunts name their artifact; disarmed hunts name their reason. A `.review.md`
+waiver shows as `WAIVED: <reason> <date>` — reported, never silent.
