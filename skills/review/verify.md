@@ -33,6 +33,34 @@ For each candidate:
   exist?
 - Is the severity honest — or inflation to justify the hunt?
 
+## Clearance grades (the asymmetric-evidence fix)
+
+"No case, no finding" has a twin: **no run, no clearance.** Every
+"looks fine / handled / equivalent / disarmed" statement is itself a
+claim, and gets an evidence grade the same way findings do:
+
+| Grade | Meaning | May appear in verdict/MR text as fact? |
+|---|---|---|
+| `executed` | a probe or test ran and its output was seen | yes |
+| `traced` | read through the real code path end to end, callees included | yes, path cited |
+| `reasoned` | derived from knowledge of the API/semantics | no |
+| `assumed` | stated without checking | no — listed under `Not checked / assumed` |
+
+Any clearance below `traced` is listed, not claimed. A review whose
+clearances are mostly `reasoned`/`assumed` has a systematically
+understated residual risk — that is itself reportable.
+
+## The claim ledger
+
+Every behavioral claim made in the report (verdict lines, "same"
+verdicts, hunt disarms, "handles X") lands in a ledger:
+
+`| claim | where asserted | grade | check or owner |`
+
+Claims below `traced` are rewritten as assumptions (named owner + named
+check) or removed — this applies equally to text destined for the MR
+description, where unqualified claims become team knowledge.
+
 ## Dedupe and conflict
 
 Same fault reported by two hunts = one finding, two hunt tags (the
@@ -59,6 +87,16 @@ suspicious-but-equivalent-looking:
 3. **Semantic equivalence ≠ consequence equivalence.** Identical output
    can still drift on timing, memory, lint/type surfaces, or repeat-run
    state — check the non-output rows before calling it clean.
+
+## Probes (scratch-space execution)
+
+Read-only bans edits to the repo, not execution. For every API whose
+async/error semantics a claim depends on — `await` on a non-thenable,
+`_final` vs `_flush` ordering, driver return shapes, real values of a
+runtime comparison — run a one-line probe in scratch space or cite docs.
+A probe that can't run downgrades the clearance to `reasoned` and is
+listed; that is cheaper than a wrong "fine". Never claim `executed`
+without the output.
 
 ## Hostile self-sample
 

@@ -20,9 +20,14 @@ N. <Title> (`path:line`) — SEVERITY · confidence
 
 ## Verdict
 <ship / fix N, M first> — plus:
+Top unchecked assumptions: <the 1-3 highest-risk reasoned/assumed
+clearances — never empty when any exist>
 Hunts: fired <list> · disarmed <list with reasons> · waived <list>
 Not checked / assumed: <honest scope limits — never empty>
 Lean: −<N> lines / <what> (only when a real deletion is proposed)
+
+## Claim ledger (when any claim was graded below `traced`)
+| claim | where | grade | check or owner |
 ```
 
 ## Severity
@@ -50,6 +55,13 @@ consequence, the tag carries the likelihood. A `LOOK` finding never says
 `evidence` (mechanism demonstrated) · `strong` (one named assumption) ·
 `speculative` (LOOK only). The confidence tag is mandatory — a severity
 without confidence is an alarm without a smoke source.
+
+Clearances carry grades too (`verify.md`): `executed` / `traced` /
+`reasoned` / `assumed`. A "fine" statement below `traced` belongs under
+`Not checked / assumed`, never in the verdict line — and the report's
+first lines name the highest-risk unchecked clearances. "Compiles" and
+"typechecks" are evidence of syntax, not behavior; they can't appear as
+a reason for a clearance.
 
 ## Caps
 

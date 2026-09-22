@@ -28,7 +28,16 @@ filled in.
    what was checked. Inventing findings to seem thorough is a failure.
 4. **Every hunt fires or is disarmed in writing.** `FIRE` or
    `DISARMED: <reason>` — a hunt that can't run is reported, not skipped.
-5. **Read-only.** Never modify the thing under review. Suggest; don't edit.
+5. **Read-only on the repo.** Never modify the thing under review.
+   Suggest; don't edit. Probes and scratch scripts run outside the repo —
+   read-only bans edits, not execution.
+6. **Clearances need evidence too.** "No case, no finding" has a twin:
+   no run, no clearance. Every "looks fine / handled / equivalent" claim
+   carries an evidence grade (see `verify.md`); below `traced` it lands
+   under `Not checked / assumed`, never in the verdict.
+7. **Edits after a review restart the passes.** The review is a
+   statement about a specific commit — a post-review mitigation is new
+   code and gets the full matrix (especially its own failure modes).
 
 ## Scope — auto-detect, never ask
 
@@ -59,7 +68,10 @@ excluded neighbor path that must stay unchanged.
 **2. Map.** The change surface: entry points, every touched symbol's callers,
 data in/out, trust-boundary crossings — and the **conditions list**: configs,
 env vars, flags, serialization, defaults it runs under. Targeted reads only;
-never stuff the repo into context.
+never stuff the repo into context. **Scope widens by contract:** touching a
+try/catch, a return contract, an ordering, or a lifecycle boundary puts the
+*entire enclosing function, loop, and callee chain* in scope — a changed
+context on an unchanged line is still a changed behavior.
 
 **3. Hunt.** Armed hunts fire per `hunts.md`. For touched logic, build the
 scenario matrix (`scenario-matrix.md`) — every row carries a predicted
@@ -94,6 +106,11 @@ capped; mechanism and fix direction each; the hunts table; mandatory
 - [ ] Callers census for every changed signature/behavior
 - [ ] Every candidate finding passed `verify.md`'s evidence bar
 - [ ] "What would make me revert this at 2am?" — asked and answered
+- [ ] Every clearance in the verdict carries an evidence grade ≥ traced —
+      reasoned/assumed statements are listed, not claimed
+- [ ] Contract-changing diff → whole enclosing function/callees read,
+      not just the hunk
+- [ ] Any post-review edits re-hunted with the same passes
 - [ ] `Not checked / assumed:` section will be honest, not empty
 
 ## Files

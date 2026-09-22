@@ -63,6 +63,18 @@ Suspicious shapes: defensive checks, error swallowing being removed AND
 being added, bounds/limits deleted, a flag or identifier repurposed for new
 behavior (reused flags are loaded weapons), dead-but-reachable code.
 
+**The un-suppress procedure (arms on a removed or rethrown catch):** a
+catch-all usually exists because something benign and recurring threw and
+someone silenced it — removing it converts latent noise into an outage.
+For each removed swallow: (a) enumerate every throw site inside the
+formerly protected region and construct a normal-operation input that
+reaches each; (b) ask *why* the catch existed — blame/history, and which
+errors reach it in a normal week (name the log query even if it can't be
+run); (c) sequence the fix: repair the benign source first, then
+un-suppress — and flag when the diff does them in reverse order. Deploy-day
+surfacing is a revertability property: the day the suppressor comes off,
+every store that was silently failing fails loudly at once (B-3's row).
+
 ## A-1 — Adversarial-input rows (arms on any input-handling)
 
 For every input the new path accepts, generate matrix rows per
@@ -125,6 +137,16 @@ never judge against assumed defaults. Assumed defaults are where "works on
 my machine" is born. Where the diff changes config itself: the diff IS the
 conditions read — judge values against what the code expects.
 
+**Representation crossing (the same hunt, one layer down):** a logical
+value (a timestamp, a decimal, an id, a boolean) has a different
+representation at each boundary — feed vs driver vs column. Any `===`,
+comparison, dedupe key, `IN (...)`, hash, or `JSON.stringify` match built
+from values that crossed a boundary is a claim, not a fact. Ask for the
+runtime type and exact rendering of each side — a driver `Date` vs an ISO
+string may never compare equal even when they name the same instant.
+Timezone drift, decimal-vs-float, int-vs-string ids, collation (`Blue` =
+`blue`), key order, trailing whitespace, null-vs-empty-vs-missing.
+
 ## S-3 — Data > schema (arms on storage/serialization/limits)
 
 The schema declares limits; the data decides which limits are already
@@ -153,6 +175,18 @@ downstream, the flag evaluated? One metric can lie (`affectedRows` counted
 matched-as-changed); every expectation worth trusting has two independent
 signals: the log AND the row AND the downstream message (or its absence).
 If only one signal exists, the result is unverified, not passed.
+
+**Detector algebra (arms on any check the change adds or relies on):** a
+guard, assertion, reconciliation, health check, or equality-skip is a
+predicate over a domain — confirming it fires on the example case is not
+reviewing it. For each: (1) name the domain's variables (counts by
+category); (2) write the predicate in those variables; (3) find the region
+where the bad event happens and the predicate is false — that region is a
+finding, or the check needs a second independent signal. Worked example:
+`affectedRows < rows` over rows = r+n+L under `REPLACE` (affectedRows =
+2r+n) reduces to `r < L` — blind on incremental syncs where r is large.
+The counter is the message, not the number: prefer the check whose source
+can't lie twice (`Records / Skipped / Warnings`).
 
 ## B-3 — The 2am revert test (arms on deploys, migrations, flags, writes)
 

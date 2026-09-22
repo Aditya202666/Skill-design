@@ -33,3 +33,27 @@ work that can fail without anyone hearing.
 - Node: `process.env` strings vs typed values ("false" is truthy),
   cwd-dependent paths, `path.join` vs URL joining, event-emitter `error`
   events unhandled crash the process.
+
+## Node streams & async semantics (probe territory)
+
+- `await stream.write(x)` awaits a **boolean** (backpressure signal), not
+  completion or error. Real completion needs the write callback,
+  `'drain'`, `stream/promises` `finished`, or `pipeline` — "write errors
+  now fail the run" is false until one of those exists.
+- A stream with no `'error'` listener turns an I/O error into an
+  uncaught exception. Where should the listener live, and does the
+  process survive it?
+- `Transform._flush` vs `Writable._final`: `_final` can run before
+  `_flush`'s async work completes. Never persist state in `_final` when
+  `_flush` does async work — that's a crash-consistency hole.
+- Partial optional chaining: `arr?.[arr.length - 1].x` breaks the chain
+  midway — an empty array gives `arr[-1]` → `undefined` → `undefined.x`
+  throws. Each `?.` guards only the link it's on.
+- `Promise.all` over non-promises (returns immediately, no error path)
+  and over promises already `.catch`-ed into `undefined` (the swallow
+  happened upstream — failures arrive as good results).
+- `finally` chains are skipped for code after a rethrow — later
+  `.finally()` blocks never run once an earlier `await` throws. Check
+  every new throw against the resources opened before it.
+- Timers, sockets, file handles opened before a new throw/early return —
+  each new exit path needs its own cleanup accounting.

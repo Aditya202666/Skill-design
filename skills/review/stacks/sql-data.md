@@ -12,8 +12,21 @@ variables, schema, and driver flags, never assumed defaults.
 - **Partial writes**: batch loop that commits some batches then fails —
   what's the state, who knows, does re-run duplicate or heal?
 - **Affected-rows semantics**: matched vs changed (`FOUND_ROWS` driver
-  flag), `INSERT ... ON DUPLICATE KEY UPDATE` returning 0/1/2 by case —
-  counts that lie to the operator reading them.
+  flag). Per statement: `INSERT ... ON DUPLICATE KEY UPDATE` returns
+  1 insert / 2 update / 0 unchanged (1 with `CLIENT_FOUND_ROWS`);
+  `REPLACE` returns 1 new / 2 replaced; `LOAD DATA ... REPLACE` — use
+  the `Records / Deleted / Skipped / Warnings` counters from the info
+  message, not the row count. Any `<`/`===` check on affectedRows is a
+  predicate over a domain — do the algebra for its blind region before
+  trusting it (a `< rows` guard over `r+n+L` rows reduces to `r < L`).
+- **Driver return shapes**: OkPacket vs result array vs the `info`
+  string — know which shape the wrapper library passes through
+  unchanged, and what `parse` work the caller inherits.
+- **Date/type round-trips**: driver `Date` object vs feed ISO string vs
+  column precision (`DATETIME` vs `DATETIME(3)` truncates millis);
+  session timezone vs `dateStrings: true`; a `===` or dedupe key across
+  those representations can never be equal even when they name the same
+  instant — print both sides from a real row before clearing.
 - **Failure behavior parity**: `LOAD DATA` truncates + warns vs `INSERT`
   strict-mode rejects the whole statement — "both write rows" until one
   over-limit value kills a 10,000-row batch. `sql_mode` strict/lenient is

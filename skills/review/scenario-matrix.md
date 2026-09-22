@@ -57,6 +57,21 @@ runtime/data you don't have — lands in "Not checked", not in findings).
 - **Invariants**: name 1–3 things that must hold before AND after (counts,
   money, permissions, ordering, idempotence). The old implementation is the
   cheapest oracle — where intent is "same behavior", divergence is a bug.
+- **Loop & pagination termination** (for any loop whose exit depends on
+  data): empty first page; exact multiple of page size (last page full,
+  next page empty — a sentinel-equality exit `=== pageSize` has a built-in
+  break here); short page; cursor not advancing (infinite loop); error
+  body inside HTTP 200; no max-iteration/timeout; rate-limit mid-loop;
+  provider changes page size.
+- **Retry replay**: second execution of everything before the failure —
+  each side effect in the re-executed region (writes, publishes, counters,
+  files, markers, external calls) marked idempotent or not; and the
+  inverse — a skip-on-retry guard that can drop a side effect that never
+  happened on attempt one. A value read before the mutation and used to
+  decide the retry is a stale snapshot.
+- **Mid-iteration side-effect failure**: item N fails after items 1..N-1
+  committed — persisted state, who knows, does re-run duplicate or heal,
+  does one bad row stall the whole batch and for how long.
 
 ## What the matrix is not
 
