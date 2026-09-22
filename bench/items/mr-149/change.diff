@@ -1,0 +1,383 @@
+diff --git a/src/controller/importDataToDb.ts b/src/controller/importDataToDb.ts
+index cef9f2e..b15a47b 100644
+--- a/src/controller/importDataToDb.ts
++++ b/src/controller/importDataToDb.ts
+@@ -94,13 +94,15 @@ export async function importDataToDb(
+     gcsReadStream.on("error", (err) =>
+       logger.error(`Error in GCS read stream`, { fileName, err: err?.message })
+     );
++    const transform = new csvTransform(dataConfig, counters);
+     await pipePr(
+       gcsReadStream,
+       split2(),
+       new dataValidator(dataConfig),
+-      new csvTransform(dataConfig, counters)
++      transform
+     );
+ 
++    await transform.saveSyncState();
+     //Updating BulkOperation status to COMPLETED & bulkOperation flag to `false` here.
+     await updateBulkSyncStatus(dataConfig);
+     logger.info("Data Import completed", {
+@@ -303,41 +305,36 @@ class csvTransform extends Transform {
+     processFinalChunk();
+   }
+ 
+-  async _final(
+-    callback: (error?: Error | null | undefined) => void
+-  ): Promise<void> {
+-    try {
+-      //? Adding fallback value as woocommerce categories don't have any date related fields to track the syncedTill
+-      const newResourceState =
+-        this.dataConfig.platform === "custom"
+-          ? {
+-              syncedTill: this.syncedTill || DateTime.now().toISO(),
+-              dataCount: this.dataCount,
+-              bulkOperation: true, // Keeping the value `true`, bcz the bulkOperation is not completed yet.
+-              lastFileName: this.dataConfig.lastFileName,
+-              previousSyncedFile: this.dataConfig.previousSyncedFile,
+-            }
+-          : {
+-              syncedTill: this.syncedTill || DateTime.now().toISO(),
+-              dataCount: this.dataCount,
+-              bulkOperation: true, // Keeping the value `true`, bcz the bulkOperation is not completed yet.
+-            };
+-      if (!isEmpty(this.latestResource)) {
+-        await updateDataToRedis(
+-          `${this.dataConfig.platform}_${this.dataConfig.domainId}_${this.dataConfig.dataSourceId}`,
+-          this.dataConfig.resourceType,
+-          this.latestResource.id
+-        );
+-      }
+-      await UpdateSyncState(this.dataConfig, newResourceState);
+-      callback();
+-    } catch (err: any) {
+-      logger.error(`Error in csvTransforms stream!!!`, {
+-        file: this.dataConfig.fileName,
+-        err: err?.message,
+-      });
+-      callback(err);
++  // Called after the pipeline resolves; _flush already awaits the last batch
++  // upload, so by this point every load has either succeeded or thrown.
++  async saveSyncState(): Promise<void> {
++    //? Adding fallback value as woocommerce categories don't have any date related fields to track the syncedTill
++    const newResourceState =
++      this.dataConfig.platform === "custom"
++        ? {
++            syncedTill:
++              this.syncedTill ||
++              (this.dataCount > 0 ? DateTime.now().toISO() : ""),
++            dataCount: this.dataCount,
++            bulkOperation: true, // Keeping the value `true`, bcz the bulkOperation is not completed yet.
++            lastFileName: this.dataConfig.lastFileName,
++            previousSyncedFile: this.dataConfig.previousSyncedFile,
++          }
++        : {
++            syncedTill:
++              this.syncedTill ||
++              (this.dataCount > 0 ? DateTime.now().toISO() : ""),
++            dataCount: this.dataCount,
++            bulkOperation: true, // Keeping the value `true`, bcz the bulkOperation is not completed yet.
++          };
++    if (!isEmpty(this.latestResource)) {
++      await updateDataToRedis(
++        `${this.dataConfig.platform}_${this.dataConfig.domainId}_${this.dataConfig.dataSourceId}`,
++        this.dataConfig.resourceType,
++        this.latestResource.id
++      );
+     }
++    await UpdateSyncState(this.dataConfig, newResourceState);
+   }
+ }
+ 
+@@ -401,12 +398,31 @@ async function batchDataUploader(
+         currentRecords
+       );
+     } else {
+-      await Db.getTable(resourceType).save(
++      const result: any = await Db.getTable(resourceType).save(
+         dataConfig.domainId,
+         dataSourceId,
+         platform,
+         csvFileName
+       );
++      const affectedRows = result?.affectedRows;
++      logger.info("rows loaded into DB", {
++        csvFileName,
++        domainId,
++        dataSourceId,
++        resourceType,
++        csvRows: currentRecords.length,
++        affectedRows,
++      });
++      // REPLACE counts 2 per replaced row, so a healthy load has
++      // affectedRows >= csv rows; fewer means rows were lost.
++      if (
++        typeof affectedRows === "number" &&
++        affectedRows < currentRecords.length
++      ) {
++        throw new Error(
++          `LOAD DATA lost rows: ${affectedRows} affected for ${currentRecords.length} csv rows in ${csvFileName}`
++        );
++      }
+     }
+     FileSystem.deleteFile(filePath);
+     if (!!isIncremental && ["order", "customer"].includes(resourceType)) {
+@@ -415,6 +431,14 @@ async function batchDataUploader(
+         const exisitingRecord = exisitingRecords.find(
+           (extRec: { [k: string]: any }) => extRec.id == record.id
+         );
++        // Same version already in DB (e.g. a retried job replaying loaded
++        // batches) — the row didn't change, so don't republish its event.
++        if (
++          exisitingRecord &&
++          new Date(exisitingRecord?.updated_at).getTime() ===
++            new Date(record?.updated_at).getTime()
++        )
++          continue;
+         if (platform === Platform.Shopify) {
+           // Publish to dw-event-forge
+           await publishToEventForgeSingleSyncEvent({
+@@ -441,6 +465,13 @@ async function batchDataUploader(
+     }
+     FileSystem.deleteFile(path.join(txtFilePath, txtFileName));
+   } catch (err) {
+-    logger.error("error writing data into DB", { err });
++    logger.error("error writing data into DB", {
++      err,
++      csvFileName,
++      domainId,
++      dataSourceId,
++      resourceType,
++    });
++    throw err;
+   }
+ }
+diff --git a/src/models/accounts.ts b/src/models/accounts.ts
+index bdfab18..f8d0801 100644
+--- a/src/models/accounts.ts
++++ b/src/models/accounts.ts
+@@ -15,7 +15,7 @@ export default class Accounts {
+     if (platform === Platform.Custom) {
+       return new Promise((resolve, reject) => {
+         this.custom_save(domainId, dataSourceId, fileName)
+-          .then(() => resolve("added success..."))
++          .then((data) => resolve(data))
+           .catch((err: any) => reject(err));
+       });
+     }
+diff --git a/src/models/category.ts b/src/models/category.ts
+index 64598c9..05b247d 100644
+--- a/src/models/category.ts
++++ b/src/models/category.ts
+@@ -19,8 +19,8 @@ export default class Category {
+     if (platform === Platform.Woocommerce) {
+       return new Promise((resolve, reject) => {
+         this.woocommerce_save(fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+@@ -29,8 +29,8 @@ export default class Category {
+     } else if (platform === Platform.Magento2) {
+       return new Promise((resolve, reject) => {
+         this.magento2_save(fileName, domainId, dataSourceId)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+@@ -39,8 +39,8 @@ export default class Category {
+     } else if (platform === Platform.Custom) {
+       return new Promise((resolve, reject) => {
+         this.custom_save(fileName, domainId, dataSourceId)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+diff --git a/src/models/contact.ts b/src/models/contact.ts
+index 0105921..7f7310c 100644
+--- a/src/models/contact.ts
++++ b/src/models/contact.ts
+@@ -15,8 +15,8 @@ export default class Contacts {
+     if (platform === Platform.Retention) {
+       return new Promise((resolve, reject) => {
+         this.retention_save(fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+diff --git a/src/models/customCollections.ts b/src/models/customCollections.ts
+index 953268f..0b175ab 100644
+--- a/src/models/customCollections.ts
++++ b/src/models/customCollections.ts
+@@ -15,8 +15,8 @@ export default class CustomCollection {
+     if (platform === Platform.Shopify) {
+       return new Promise((resolve, reject) => {
+         this.shopify_save(domainId, dataSourceId, fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+diff --git a/src/models/customers.ts b/src/models/customers.ts
+index a7890ab..a43ab47 100644
+--- a/src/models/customers.ts
++++ b/src/models/customers.ts
+@@ -15,8 +15,8 @@ export default class Customer {
+     if (platform === Platform.Shopify) {
+       return new Promise((resolve, reject) => {
+         this.shopify_save(domainId, dataSourceId, fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+@@ -25,8 +25,8 @@ export default class Customer {
+     } else if (platform === Platform.Woocommerce) {
+       return new Promise((resolve, reject) => {
+         this.woocommerce_save(fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+@@ -35,8 +35,8 @@ export default class Customer {
+     } else if (platform === Platform.Custom) {
+       return new Promise((resolve, reject) => {
+         this.custom_save(domainId, dataSourceId, fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+@@ -45,8 +45,8 @@ export default class Customer {
+     } else if (platform === Platform.Magento2) {
+       return new Promise((resolve, reject) => {
+         this.magento2_save(domainId, dataSourceId, fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+diff --git a/src/models/orders.ts b/src/models/orders.ts
+index ec81184..df52037 100644
+--- a/src/models/orders.ts
++++ b/src/models/orders.ts
+@@ -15,8 +15,8 @@ export default class Order {
+     if (platform === Platform.Shopify) {
+       return new Promise((resolve, reject) => {
+         this.shopify_save(domainId, dataSourceId, fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+@@ -25,8 +25,8 @@ export default class Order {
+     } else if (platform === Platform.Woocommerce) {
+       return new Promise((resolve, reject) => {
+         this.woocommerce_save(fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+@@ -45,8 +45,8 @@ export default class Order {
+     } else if (platform === Platform.Magento2) {
+       return new Promise((resolve, reject) => {
+         this.magento2_save(domainId, dataSourceId, fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+diff --git a/src/models/products.ts b/src/models/products.ts
+index 22ff01d..4132e6e 100644
+--- a/src/models/products.ts
++++ b/src/models/products.ts
+@@ -18,8 +18,8 @@ export default class Product {
+     if (platform === Platform.Shopify) {
+       return new Promise((resolve, reject) => {
+         this.shopify_save(domainId, dataSourceId, fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+@@ -28,8 +28,8 @@ export default class Product {
+     } else if (platform === Platform.Woocommerce) {
+       return new Promise((resolve, reject) => {
+         this.woocommerce_save(fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+@@ -38,8 +38,8 @@ export default class Product {
+     } else if (platform === Platform.Custom) {
+       return new Promise((resolve, reject) => {
+         this.custom_save(domainId, dataSourceId, fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+@@ -48,8 +48,8 @@ export default class Product {
+     } else if (platform === Platform.Magento2) {
+       return new Promise((resolve, reject) => {
+         this.magento2_save(domainId, dataSourceId, fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);
+diff --git a/src/models/smartCollections.ts b/src/models/smartCollections.ts
+index 2b6eb26..2624c2b 100644
+--- a/src/models/smartCollections.ts
++++ b/src/models/smartCollections.ts
+@@ -15,8 +15,8 @@ export default class SmartCollection {
+     if (platform === Platform.Shopify) {
+       return new Promise((resolve, reject) => {
+         this.shopify_save(domainId, dataSourceId, fileName)
+-          .then(() => {
+-            resolve(`added success...`);
++          .then((data) => {
++            resolve(data);
+           })
+           .catch((err: any) => {
+             reject(err);

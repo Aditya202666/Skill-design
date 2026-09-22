@@ -1,0 +1,25 @@
+diff --git a/src/models/products.ts b/src/models/products.ts
+index 307ba5e..22ff01d 100644
+--- a/src/models/products.ts
++++ b/src/models/products.ts
+@@ -306,13 +306,18 @@ export default class Product {
+     const setCols = recordCols.filter((c) => c !== "id");
+ 
+     // updated_at must precede the column writes (SET evaluates left to
+-    // right); deleted_at = NULL resurrects products that re-appear in feed
++    // right); deleted_at = NULL resurrects products that re-appear in feed.
++    // The deleted_at term must require the INCOMING value to be null too —
++    // a feed that maps deleted_at to a truthy value keeps stored
++    // deleted_at NOT NULL on every still-deleted row, which would bump
++    // updated_at (and emit an event) on every import.
+     const changed = setCols
+       .map((c) => `NOT (${c} <=> VALUES(${c}))`)
+       .join(" OR ");
++    const resurrect = `deleted_at IS NOT NULL AND VALUES(deleted_at) IS NULL`;
+     const sql = `INSERT IGNORE INTO ${table} (${allCols.join(", ")}) VALUES ?
+       ON DUPLICATE KEY UPDATE
+-        updated_at = IF(${changed} OR deleted_at IS NOT NULL, VALUES(updated_at), updated_at),
++        updated_at = IF(${changed} OR ${resurrect}, VALUES(updated_at), updated_at),
+         deleted_at = NULL,
+         ${setCols.map((c) => `${c} = VALUES(${c})`).join(", ")}`;
+ 

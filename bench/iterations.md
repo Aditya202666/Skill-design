@@ -54,3 +54,33 @@ returning 304 → clients re-download bodies → cache-hit ratio and
 bandwidth quietly degrade") and the A-2 hunt fired on the per-request
 path explicitly. On pure-logic items the new disarm rule produces a
 named "no ops surface" line instead of silence.
+
+## iter6 — gap-analysis round 1 (real-world misses: MR !318 / !149)
+
+Source: review-gaps-analysis.md — 8 TL findings the skill missed on two
+real MRs (3 execution misses, 3 pure gaps, 2 both). Adopted:
+
+- SKILL.md: standing rules 6 (clearances need evidence grades) + 7
+  (post-review edits restart passes); Pass 2 whole-scope reading
+  (touch contract/error/lifecycle → whole enclosing function in scope);
+  read-only clarified (scratch probes allowed); 3 operative-list items.
+- hunts.md: P-2 un-suppress procedure (throw-site enumeration +
+  benign-source + fix-order + deploy-day surfacing → B-3); B-2 detector
+  algebra (predicate over domain variables, false-negative region);
+  S-2 representation crossing (runtime types at feed/driver/DB layers).
+- verify.md: clearance evidence grades table (executed/traced/reasoned/
+  assumed); claim ledger; probes section.
+- output.md: "Top unchecked assumptions" block; claim-ledger table;
+  clearance-grade rule; "compiles/typechecks ≠ behavior".
+- scenario-matrix.md: loop/pagination termination rows; retry-replay
+  rows (incl. stale-snapshot read-before-write); mid-iteration
+  side-effect failure.
+- stacks/js-ts.md: node-streams section (await write=bool, _final vs
+  _flush, partial ?., Promise.all non-promises, skipped finally).
+- stacks/sql-data.md: per-statement affectedRows semantics, driver
+  return shapes, Date/type round-trips.
+
+Round 2 deferred: H-6 crash-consistency, H-7 cleanup parity, H-8
+dormant-path activation, failure-lifecycle extension to S-1.
+Acceptance: replay MR 318/149 diffs — each TL finding must surface
+under a named hunt; clean-change control must produce no new findings.
