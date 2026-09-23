@@ -56,6 +56,12 @@ and never folded into the issue as if it were the cause.
    marker", not `syncedTill`). Be specific about what changed and why.
 4. **Multi-change MRs** — one Issue/Why pair per independent change, or state
    plainly that the MR bundles unrelated work.
-5. **No AI attribution** — never mention or reference AI, Devin, or any AI tool
+5. **Claims need evidence** — every behavioral claim ("write failures now fail
+   the run", "the marker stays put on failure") must be traced through the
+   actual code path or labeled as an assumption with an owner and a named
+   check. Anything depending on code outside the diff — downstream services,
+   consumers, queue config — is an assumption by default: "assumed: X, owner:
+   Y, check: Z". An unqualified claim becomes team knowledge once written.
+6. **No AI attribution** — never mention or reference AI, Devin, or any AI tool
    in descriptions, commit messages, PR comments, or any generated text. Output
    reads as written by a human engineer.

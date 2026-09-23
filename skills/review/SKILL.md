@@ -52,6 +52,11 @@ Degrade gracefully and **say so**: no git → audit the named set; no tests →
 test-hunt disarmed; unknown stack → universal hunts only; >~400 changed lines
 or a big repo → hotspot map + a written skip-list, never pretend full reads.
 
+**Multiple diffs supplied** (sibling MRs/branches sharing a policy): review
+each, then the interaction matrix — ships-A-only / ships-B-only / both /
+reverse order. Do they double-handle or contradict? Is a shared status or
+vocabulary used differently on each side? Which deploy order is safe?
+
 ## The hunting loop — six passes
 
 **0. Arming.** Detect mode + ecosystem. Read the repo's own law first:
@@ -99,6 +104,18 @@ capped; mechanism and fix direction each; the hunts table; mandatory
 - [ ] Conditions actually read: real config/env/flags/defaults cited, not assumed
 - [ ] Every soft branch (catch-continue, fallback, default, `??`): named
       failure + resulting state + who notices
+- [ ] Every new loud failure: alert owner, retry fit, exit condition,
+      accumulation, granularity — answered, not implied
+- [ ] Every removed swallow: each throw site in the formerly protected
+      region given a normal-operation input that reaches it
+- [ ] Crash-consistency: persisted state named for a death between each
+      pair of writes (data/state/status/publish)
+- [ ] Every newly-activated failure handler: evidence it has run, or its
+      body reviewed as new code
+- [ ] Every new exit path: cleanup parity per branch (streams/files/locks/
+      timers opened before it)
+- [ ] Every check added or relied on: predicate written in domain variables,
+      false-negative region found or stated none
 - [ ] Steady-state row: the thing that *stays* in its end state stays quiet
       on re-run — not just the thing that transitions
 - [ ] Purpose check: the real downstream effect still arrives — not merely

@@ -23,6 +23,11 @@ waive:
 arms:
   - name: tenant-isolation
     hunt: every query path must carry tenant_id — a missing one is BLOCKER
+
+boundaries:
+  - "state.lastFileName written by dw-normalizer, not this repo"
+  - "FAILED_IN_* statuses have no alert owner — operator watches /admin/queues"
+  - "events consumed idempotently by downstream automations"
 ```
 
 ## Rules
@@ -35,6 +40,11 @@ arms:
   decision on record, not a missing row.
 - `arms:` adds project hunts — each must name a check a reviewer can
   actually perform (a rule, not an aspiration).
+- `boundaries:` records repo-boundary facts the code can't show — what
+  downstream services write/read, which statuses have alert owners, which
+  consumers are idempotent. The review grades claims against these as
+  `traced` at most until verified in the other repo — they are named
+  assumptions with owners, not facts.
 - Malformed rows are ignored with a note in `Not checked / assumed:`.
 - The file tunes *which* hunts run and *what* context is true; it cannot
   waive the evidence contract, the output contract, or the verify pass.

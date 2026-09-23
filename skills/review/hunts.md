@@ -128,6 +128,22 @@ Fail-open vs fail-closed is a *decision*: fail-open is only acceptable when
 it's bounded, observable, and has an exit condition. An implicit fail-open
 (catch → return null) is a finding by default.
 
+**Failure lifecycle (arms on silent-to-loud conversions — a new throw,
+rethrow, rollback, or activated retry):** a loud failure is the start of a
+lifecycle, not the end of a story. For each new loud failure, answer:
+- Who is told? (the alert owner — a status field nobody watches is not one)
+- Does it retry, and is retry *sensible*? (deterministic failure retried N
+  times is wasted load; transient failure un-retried is wasted reliability —
+  check backoff/jitter/cap vs the failure's actual transience)
+- What's the exit condition? (a poison row that fails every run is a stall
+  until a human notices — a fail-closed decision with no exit is unfinished)
+- What accumulates? (files, rows, retries, queue depth)
+- What's the granularity? (one bad row vs a 10,000-row batch vs head-of-line
+  blocking for other tenants)
+**Telemetry priors:** for every removed swallow or new alert, name the log
+query or dashboard that would give the base rate — run it if access exists,
+otherwise write the exact query under `Not checked / assumed`.
+
 ## S-2 — Conditions read (arms when the conditions list is non-empty)
 
 The environment is part of the change. Read the *actual* values: server
@@ -196,9 +212,36 @@ Is the off-path tested — a rollback path never exercised is a hypothesis,
 not a control? Does the failure mode *grow* while unreverted (retries
 replaying, poisoned data accumulating)? Does anyone but the author know how
 to undo it? What signal detects the need — and is that signal present in
-this change's telemetry?
+this change's telemetry? **Deploy-day surfacing:** when a suppressor comes
+off, every consumer that was silently failing starts failing loudly on the
+same day — expect the alert/retry burst and say so in the revert answer.
 
-## C-1 — Contract drift (arms on signature/return/error-shape changes)
+## D-1 — Crash-consistency (arms on writes to state/markers/status relative to data writes)
+
+When a change moves *when* state is written relative to *what* is written:
+for each adjacent pair (data write → state write → status write → publish),
+ask what's persisted if the process dies *between* them — and whether the
+existing retry can recover that state. The stream `_final`-vs-`_flush`
+ordering and "row committed, event owed" are this class: persisted state
+must always be interpretable by the next run.
+
+## D-2 — Dormant-path activation (arms on routing failures into pre-existing handlers)
+
+A change that newly routes failures into an existing handler — rollback,
+`FAILED_*` status, DLQ, alert path — activates code that may never have
+run under real conditions. For each activated handler: find evidence it
+has executed (a test, a logged prod run). No evidence = treat it as new,
+unreviewed code and review its body — dormant handlers carry their own
+latent bugs, and they run for the first time exactly when something is
+already wrong.
+
+## D-3 — Cleanup parity on new exit paths (arms on a new throw, early return, or failure branch)
+
+Every resource opened before the new exit — streams, temp files, locks,
+connections, timers — must be closed or removed on that path, checked
+*per branch*, not per function. The old `finally` coverage must be
+re-verified against each new exit. Include partial artifacts: a file
+left in `downloads/` on a failure path accumulates silently.
 
 Every caller of a changed contract re-checked: arity, types, units,
 ordering, nullability, exception/error vocabulary, timing. The classic
