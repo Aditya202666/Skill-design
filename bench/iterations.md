@@ -84,3 +84,23 @@ Round 2 deferred: H-6 crash-consistency, H-7 cleanup parity, H-8
 dormant-path activation, failure-lifecycle extension to S-1.
 Acceptance: replay MR 318/149 diffs — each TL finding must surface
 under a named hunt; clean-change control must produce no new findings.
+
+## iter7 — gap-analysis rounds 2+3 (adopted remaining hunts)
+
+Round 2 (new hunts): D-1 crash-consistency (persisted state if death
+lands between data/state/status/publish writes), D-2 dormant-path
+activation (handler with no run-evidence = new code), D-3 cleanup parity
+per new exit branch; S-1 extended with the failure-lifecycle questions
+(alert owner / retry fit / exit / accumulation / granularity) + telemetry
+priors (name the log query even when you can't run it); B-3 deploy-day
+surfacing line.
+
+Round 3 (conditional/infra): sibling-MR interaction matrix (scope note,
+arms only when multiple diffs supplied); `.review.md` `boundaries:`
+field for repo-boundary facts (graded traced-at-most until verified);
+mr-description rule 5 — behavioral claims need traced evidence or
+assumption+owner label; operative list +7 items.
+
+Naming: H-6→D-1, H-7→D-3, H-8→D-2 (fit the existing letter scheme).
+H-5 folded into A-2/matrix rows (iter6); H-13→scope note; H-14→S-1 note;
+H-15→claim ledger (iter6).

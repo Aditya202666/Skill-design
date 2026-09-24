@@ -39,3 +39,16 @@ clean change produced no invented findings. The three new artifacts all
 fired: claim ledger (11 graded claims in mr-149), top-unchecked-
 assumptions block, graded disarms. Round 2 hunts (H-6/H-7/H-8) partially
 covered already — H-7 cleanup parity produced mr-149 F4.
+
+## iter7 verification replay (D-1/D-2/D-3 + lifecycle + ledger)
+
+mr-149 v2: everything iter6 caught PLUS a new HIGH the TL and iter6 both
+missed — `domain_id.` typo in customers.ts column lists (dormant-path
+activation found it: silent corruption becomes loud on deploy day).
+D-3 produced the append-accumulate file finding; D-1 verified the
+_final/_flush fix; B-3 deploy-day burst explicitly staffed.
+Controls: clean-rename → ship, 0 findings · str-strip → caught, honest
+disarms. No manufactured findings; no artifact bloat.
+Verdict: iter7 hunts verified — adopt. Remaining open items are the
+conditional/infra notes (telemetry priors need access; sibling-MR needs
+multi-diff supply).
