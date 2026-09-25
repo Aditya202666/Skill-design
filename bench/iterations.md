@@ -125,3 +125,13 @@ Adopted:
 
 NOT adopted (user-declined): the re-entry hard gate — the user drives
 re-review of fix commits manually.
+
+## coder skill — born (2026-11-13)
+
+Write-time sibling to review: 7 checks (contract-before-code, new-exit
+cleanup, capability-change consumer sweep, check-domain passing case,
+dead-guard firing case, probe-or-own-it, complete-not-small), evidence
+grades unified with review (executed/traced/reasoned/assumed), done-claim
+discipline, boundary block. R&D: coder-skill-plan.md. Enforcement:
+description trigger + AGENTS.md line in the two work repos (uncommitted —
+repo branches are mid-MR).
