@@ -23,7 +23,8 @@ N. <Title> (`path:line`) — SEVERITY · confidence
 Top unchecked assumptions: <the 1-3 highest-risk reasoned/assumed
 clearances — never empty when any exist>
 Hunts: fired <list> · disarmed <list with reasons> · waived <list>
-Not checked / assumed: <honest scope limits — never empty>
+Not checked / assumed: <honest scope limits — never empty; each entry
+carries an owner and a named check — an un-owned assumption is a finding>
 Lean: −<N> lines / <what> (only when a real deletion is proposed)
 
 ## Claim ledger (when any claim was graded below `traced`)

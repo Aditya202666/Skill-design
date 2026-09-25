@@ -64,11 +64,18 @@ runtime/data you don't have — lands in "Not checked", not in findings).
   body inside HTTP 200; no max-iteration/timeout; rate-limit mid-loop;
   provider changes page size.
 - **Retry replay**: second execution of everything before the failure —
-  each side effect in the re-executed region (writes, publishes, counters,
-  files, markers, external calls) marked idempotent or not; and the
-  inverse — a skip-on-retry guard that can drop a side effect that never
-  happened on attempt one. A value read before the mutation and used to
-  decide the retry is a stale snapshot.
+  enumerate *every* artifact the retried region writes (scratch files,
+  temp files, counters, id-lists, partial DB writes — not just the
+  obvious one), and ask of each: does attempt N+1 start clean or inherit
+  attempt N's leftovers? The composition matters more than any single
+  artifact. Plus the inverse — a skip-on-retry guard that can drop a
+  side effect that never happened on attempt one. A value read before
+  the mutation and used to decide the retry is a stale snapshot.
+- **Activation pairs**: for each new check/guard/throw the diff adds,
+  name the other changed or new paths it now executes for the first
+  time — then run one row where both fire. Two correct-looking changes
+  compose into a deterministic failure when fix A only matters once
+  fix B works.
 - **Mid-iteration side-effect failure**: item N fails after items 1..N-1
   committed — persisted state, who knows, does re-run duplicate or heal,
   does one bad row stall the whole batch and for how long.

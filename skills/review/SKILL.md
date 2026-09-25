@@ -128,6 +128,8 @@ capped; mechanism and fix direction each; the hunts table; mandatory
 - [ ] Contract-changing diff → whole enclosing function/callees read,
       not just the hunk
 - [ ] Any post-review edits re-hunted with the same passes
+- [ ] Sibling-site sweep: a fix for N sites of the same bug names all N —
+      handled or explicitly deferred in writing
 - [ ] `Not checked / assumed:` section will be honest, not empty
 
 ## Files

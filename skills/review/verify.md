@@ -46,6 +46,15 @@ claim, and gets an evidence grade the same way findings do:
 | `reasoned` | derived from knowledge of the API/semantics | no |
 | `assumed` | stated without checking | no — listed under `Not checked / assumed` |
 
+**Artifact-first clause:** a claim about an external artifact's *shape* —
+driver result fields, API response shapes, config keys, enum values,
+queue payloads — cannot be graded `reasoned` when the artifact itself is
+reachable (vendored source, `@types`, installed package, a live URL
+in-repo, a runnable probe). An open doubt that costs one probe is an
+unfinished check, not an assumption to note: run it, or flag it as a
+finding. `assumed` rows must carry an owner and a named check — an
+un-owned assumption is a finding.
+
 Any clearance below `traced` is listed, not claimed. A review whose
 clearances are mostly `reasoned`/`assumed` has a systematically
 understated residual risk — that is itself reportable.

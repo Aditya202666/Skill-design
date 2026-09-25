@@ -104,3 +104,24 @@ assumption+owner label; operative list +7 items.
 Naming: H-6→D-1, H-7→D-3, H-8→D-2 (fit the existing letter scheme).
 H-5 folded into A-2/matrix rows (iter6); H-13→scope note; H-14→S-1 note;
 H-15→claim ledger (iter6).
+
+## iter8 — gap-analysis round 2 (fix-commit misses: ENGG-3248/3246 follow-ups)
+
+Source: review-gaps-analysis-2.md + replays on bd3e207/43e4e04 proving
+the iter7 skill already caught every miss when invoked — the hole was
+re-entry enforcement (user-owned; not adopted as a gate).
+
+Adopted:
+- hunts.md: new P-3 rejection-surface hunt — a value newly able to fail
+  needs a handler at creation time; enumerate where the failure lands at
+  the earliest moment it can fire; sweep EVERY sibling site.
+- scenario-matrix.md: activation-pairs row (each new check names the
+  changed paths it first executes + one both-fire row); retry-replay row
+  extended to enumerate every artifact the retried region writes.
+- verify.md: artifact-first clause — shape claims about a reachable
+  artifact can't grade `reasoned`; un-owned assumption = finding.
+- output.md: Not-checked entries must carry owner + named check.
+- SKILL.md: sibling-site sweep operative item.
+
+NOT adopted (user-declined): the re-entry hard gate — the user drives
+re-review of fix commits manually.

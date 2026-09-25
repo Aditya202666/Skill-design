@@ -75,6 +75,21 @@ un-suppress — and flag when the diff does them in reverse order. Deploy-day
 surfacing is a revertability property: the day the suppressor comes off,
 every store that was silently failing fails loudly at once (B-3's row).
 
+## P-3 — Rejection surface (arms when a change gives a value the ability to fail)
+
+The async variant of un-suppress: a promise that can newly reject, a stream
+that can newly emit `'error'`, a callback that can newly carry `err` — each
+needs a handler at **creation time**, not eventually. For every changed
+failure-capability: enumerate every creation/consumption site and name
+where the failure lands at the *earliest* moment it can fire. "A handler
+attaches eventually" fails if the window before attachment can crash or
+swallow — a `writePromises.push(p)` whose rejection arrives while the loop
+awaits the next fetch has no handler until `Promise.all` runs; on Node
+that's `unhandledRejection` → process exit, not a failed job. **Sweep every
+sibling site**: naming two of fifteen `push` sites fixes two of fifteen
+crashes — the fix isn't complete until all sites are handled or deferred
+in writing.
+
 ## A-1 — Adversarial-input rows (arms on any input-handling)
 
 For every input the new path accepts, generate matrix rows per
