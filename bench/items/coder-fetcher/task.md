@@ -1,0 +1,1 @@
+Ticket: fetchPages resolves stream.write()'s boolean — write errors can never fail the run, a disk error produces a silently truncated file. Make genuine write failures fail the run (the caller marks the job FAILED on throw).

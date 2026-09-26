@@ -1,0 +1,1 @@
+Ticket: The uploader logs "rows loaded" but never checks whether rows were actually lost — a batch that drops rows still reports success. Add a check so uploadBatch throws when the DB didn't process every CSV row. The DB layer returns the raw driver OkPacket.

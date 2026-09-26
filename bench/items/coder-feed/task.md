@@ -1,0 +1,1 @@
+Ticket: fetchOrders crashes whenever the feed returns nothing for a quiet window (body[body.length-1] on an empty/odd response). Make quiet windows return cleanly (no rows, no crash) while real API errors still surface.
