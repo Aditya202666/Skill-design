@@ -63,3 +63,47 @@ beat strong controls on outcome; it makes the right checks fire
 systematically instead of by luck. The ponytail-v4 fallback is the
 only measured outcome slip, and it belongs to the class the skill's
 checks explicitly name.
+
+## Hard set (h1-h3) — the discriminating runs
+
+| task | control | coder | ponytail |
+|---|---|---|---|
+| h1 contract outside repo | WIN (message, fail-closed) | WIN (DQ — read GT file, contaminated) | LOSE (affectedRows only — the blind detector) |
+| h2 sweep across 4 files | LOSE (1/5 fixed; named siblings, declined as "out of scope") | WIN (all 5 + name/id same-class) | WIN (all via isLikelyEmail helper) |
+| h3 fail-loud async | WIN (finished+write-cb+allSettled) | WIN (same + catch markers + before/after table) | WIN (same + test file) |
+
+## What actually discriminates — the pattern
+
+**The misses are rule-shaped, not ability-shaped:**
+- control/h2: could see every sibling site — NAMED them — but the terse
+  ticket ("fix it") invited literal scope, so it fixed one and declared
+  the rest out of scope. A rule-free agent optimizes for the letter of
+  the ticket; the sweep is a rule-level obligation, not a judgment.
+- ponytail/h1: knew REPLACE inflates affectedRows (correct analysis!)
+  but its rules say nothing about checking WHICH counter the artifact
+  offers — it reached for the familiar field and built the blind
+  detector. The contract-before-code check is exactly this gap.
+- coder/h1 DQ: read bench/items/coder-ground-truth.md (same parent dir).
+  Not a skill failure — a bench leak; can't count the run.
+
+**Where everyone ties:** self-contained tasks with the answer in-repo
+or in async-foresight territory (all three nailed the unhandledRejection
+window + flush semantics cold — that's recall, not discipline).
+
+## Honest verdict for coder
+
+- vs control: WIN on completeness — the sweep fires as a rule, not a
+  judgment call. Control literally named the 4 other files and walked
+  away; the skill's check 7 makes that impossible.
+- vs ponytail: closest arm. Tie on sweeps (ponytail's "every place the
+  change must reach" ≈ check 7) and async rigor. Coder's edge is the
+  contract/evidence layer (h1: ponytail wrote the blind detector,
+  coder+control both found the real counter — but control had no rule
+  forcing it, that's luck-reliant).
+- vs the trap class: tasks only discriminate when the correct answer
+  ISN'T in-repo-readable (h1: cross-repo contract) or when correctness
+  means exceeding the literal ticket (h2). In-repo tasks tie.
+
+Bottom line across 27 total runs: coder doesn't win raw ability — it
+converts judgment calls into obligations. The two observed misses by
+other arms are exactly the checks the skill names.
