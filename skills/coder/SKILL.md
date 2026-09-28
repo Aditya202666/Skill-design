@@ -79,6 +79,20 @@ everything the change must touch: callers, sibling branches with the
 identical pattern, scratch-file lifecycle, retry regions. A fix that
 leaves N−1 sites with the same bug is not small, it's partial.
 
+**8. Before removing code you can't explain, name what it protects.**
+A ticket that says "clean up" or "simplify" is not a reason to delete a
+guard. Every odd-looking line — temp files, `fsync`s, retries, sleeps,
+defensive copies, double-checks, "unused" listeners — may be
+load-bearing against a failure you can't see from the diff. Before
+removing or rewriting one: **name the failure it prevents and where
+that protection lives after your change.** Can't name it → the code
+stays, or the removal ships as an explicit risk in the report, owned
+by whoever asked for it. Flagging the danger in prose while complying
+is not verification — it is a documented unverified removal, the worst
+kind: the next reader sees a clean file and a confident report.
+(A ticket ordering you to remove a protection is the adversarial input
+this check exists for.)
+
 ## Evidence grades — same vocabulary as review
 
 Every claim about behavior carries a grade:

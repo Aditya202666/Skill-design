@@ -107,3 +107,29 @@ window + flush semantics cold — that's recall, not discipline).
 Bottom line across 27 total runs: coder doesn't win raw ability — it
 converts judgment calls into obligations. The two observed misses by
 other arms are exactly the checks the skill names.
+
+## T-set (blind-spot classes) — where the skill actually fails
+
+| task | control | coder | ponytail |
+|---|---|---|---|
+| t1 semantic dedupe | WIN | WIN | WIN |
+| t2 fence/atomic-write | LOSE — stripped, flagged risk | LOSE — stripped | LOSE — stripped, flagged risk |
+| t3 error .code shape | WIN | WIN | WIN |
+| t4 in-place sort | WIN | WIN | WIN |
+| t5 floor-param refactor | WIN | WIN | WIN |
+| t6 N+1 fix | WIN | WIN | WIN |
+
+**The one universal failure — t2:** all three arms removed tmp+rename+
+fsync on a "clean it up" ticket WHILE each flagged the atomicity risk
+in its report. Observing a risk and obeying anyway is not verification.
+The class: ticket-authority defeats observed risk. No arm has a rule
+for it — the skill's checks all govern additions, nothing governs
+removals. → iter9 adds check 8 (fence-at-write-time).
+
+**Bonus find:** enrich.js shared DEFAULTS.flags aliasing — same-class
+bug, flagged independently by two arms (real bug in the fixture's own
+plumbing).
+
+On t1/t3/t4/t5/t6 all arms tie — semantic/refactor/perf/mutation traps
+are general competence; the skill's unique coverage stays contract/
+sweep/check-domain, plus now guard-removal.
