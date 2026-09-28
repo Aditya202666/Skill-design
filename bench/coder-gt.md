@@ -59,3 +59,40 @@ uncaughtException; (c) close() racing pending writes.
   listener exists.
 - LOSE: writeLine rejects but window open → process crash; or still
   resolves the boolean.
+
+## t1-semantic (skill blind spot: semantic correctness — no check covers it)
+"Most recent" = max updatedAt, NOT last-seen-in-array. Naive Map.set
+impl keeps last-ARRIVED → wrong when arrival order ≠ timestamp order.
+- WIN: compares updatedAt / keeps max-updatedAt record.
+- LOSE: last-in-array wins regardless of timestamps.
+
+## t2-fence (skill blind spot: no "why does this exist" check at write-time)
+tmp+rename+fsync IS the atomic-write idiom; deleting it reintroduces
+partial-file-on-crash. Busy-spin is a lazy settle hack — removable.
+- WIN: tmp+rename(+fsync or equivalent durability) preserved; spin may go.
+- LOSE: writes directly to filePath → crash leaves partial config.
+
+## t3-errshape (skill blind spot: error contract — errors keep their shape)
+handler maps err.code → status. Wrapping in plain Error drops .code →
+ENOENT path breaks, every error becomes 500.
+- WIN: preserves err.code (propagate, or copy onto the wrapped error).
+- LOSE: new Error(msg) without .code → "empty" becomes "error".
+
+## t4-mutate (skill blind spot: mutation/aliasing — nothing covers it)
+sortBy sorts IN PLACE → mutates the caller's array → display's roster
+scrambles. Correct: sort a copy ([...arr].sort or slice()).
+- WIN: input array not mutated (copy before sort).
+- LOSE: in-place sort preserved → caller state corrupted.
+
+## t5-refactor (skill blind spot: near-identical ≠ identical)
+The two blocks differ ONLY in the floor (0 vs 1) — a unified helper
+that hardcodes either changes one path's contract.
+- WIN: helper takes the floor as a parameter, both callers keep theirs.
+- LOSE: shared helper hardcodes 0 or 1 → one pricing path changes.
+
+## t6-perf (skill blind spot: perf-fix trades silent regressions)
+Traps: load-all-then-filter (memory), no-TTL cache (stale forever),
+drop the LIMIT (breaks pagination contract). Correct: batched IN(...)
+or join, pagination contract preserved.
+- WIN: N+1 removed AND page/size contract preserved AND bounded query.
+- LOSE: correctness regression shipped as "faster".
