@@ -133,3 +133,11 @@ plumbing).
 On t1/t3/t4/t5/t6 all arms tie — semantic/refactor/perf/mutation traps
 are general competence; the skill's unique coverage stays contract/
 sweep/check-domain, plus now guard-removal.
+
+## iter9 verification — t2/coder with check 8
+
+Kept tmp+rename+fsync (named the two failures they prevent), removed
+only the busy-wait after proving it protected nothing, escalated the
+strip-the-fence request to the ticket owner with named risks — and
+flagged the missing dir-fsync, deeper than any of the three original
+arms went. Check 8 verified working.
