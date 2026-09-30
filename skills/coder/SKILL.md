@@ -2,11 +2,12 @@
 name: coder
 description: >
   Write-time discipline for producing code — runs while writing, before
-  a diff exists to review. Contract before code (fields come from the
-  artifact, never memory), new failure paths get cleanup questions,
-  capability changes sweep every consumer, guards name a passing case
-  and a firing case, doubt that's one probe away gets probed now, and a
-  fix names every sibling site. Claims carry evidence grades.
+  a diff exists to review. Contract before code, new failure paths get
+  cleanup questions, capability changes sweep every consumer, guards
+  name a passing and a firing case, doubt that is one probe away gets
+  probed now, fixes name every sibling site, and suspicious code gets a
+  named protection before removal. Done means command + output, every
+  guard seen firing.
   Use for "write code", "implement", "fix this", "make the change",
   any task that produces or modifies code.
 ---
@@ -15,110 +16,152 @@ description: >
 
 Review hunts where a finished change dies. This runs earlier — while
 the code is being written, at the moment a field gets typed from memory
-or a function gains the ability to fail. The goal is that fewer defects
-reach review at all.
+or a function gains the ability to fail.
 
-Runs interleaved with writing, not as a pass at the end. Each check
-costs seconds when it fires; skipped, it costs the reviewer finding it.
+## The Iron Law
 
-## The checks
+```
+NO BEHAVIOR CLAIM WITHOUT A MECHANISM THAT CAN FALSIFY IT
+```
+
+Every claim about what the code does must be backed by something that
+could have proven it wrong: a run, a probe, a trace, a named check with
+an owner. "It should work" and "I reasoned it through" are not
+mechanisms. Violating the letter of the checks is violating the spirit
+of the skill.
+
+## The Frame — before writing a line
+
+1. **Restate the ask as verifiable criteria.** Convert the ticket into
+   observable outcomes: input → what you can run → what output proves
+   done. "Make errors loud" becomes "a write error reaches the caller
+   as a rejection — I can watch it happen on /dev/full." A task you
+   can't phrase verifiably is a task you can't finish.
+2. **State assumptions before implementing.** If the ask has two
+   readings, name both and pick — visibly — don't pick silently. If a
+   fact is uncertain and material, say which way you assumed and why.
+3. **Name the smallest complete change.** List every place the change
+   must reach before editing — callers, sibling branches, scratch
+   artifacts, retry regions. The list is the scope; the ticket's
+   wording is not.
+
+## The Checks — while writing
 
 **1. Contract before code — never write a field/shape from memory.**
 Before writing code that parses an external artifact — driver result
-fields, API response shapes, config/env keys, queue payloads, enum
-values — the field comes from the artifact itself: vendored source,
-`@types`, a live request, a running probe, or docs. Test: *"did I see
-this field, or do I just remember it?"* If the artifact is reachable
-and the check is one probe away, run it now.
+fields, API response shapes, config keys, queue payloads, enum values —
+the name comes from the artifact: vendored source, `@types`, a live
+request, a probe, or docs. Test: *did I see this field, or remember it?*
 (`OkPacket.message` vs `info`: the difference between a working check
 and dead code is which library the field name came from.)
 
 **2. New failure path → new cleanup question.**
 Every `throw`, `return`, `continue`, or rejection you add creates an
-exit the happy path never had. Before moving on: list what the new
-exit leaves behind — files, cursors/bookmarks, connections, streams
-without handlers, half-written output — and confirm it runs the
-cleanup the happy path always ran.
+exit the happy path never had. List what the new exit leaves behind —
+files, bookmarks, connections, streams without handlers, half-written
+output — and confirm it runs the cleanup the happy path always ran.
 
 **3. Capability change → sweep every consumer.**
-Changing what a shared function can *do* — newly reject, newly throw,
-newly return `undefined`, a new parameter — changes every call site's
-failure modes, not just the one you're fixing. Grep the call sites; at
-each, name where the new failure lands **at the earliest moment it can
-fire**. An un-awaited push site, a missing `.catch`, an unchecked
-return — a latent crash or silent swallow your change just armed.
-A sweep naming 2 of 15 sites fixes 2 of 15 crashes: the change isn't
-complete until every site is handled or deferred in writing.
+Changing what a shared function can *do* — newly reject, throw, return
+`undefined`, new parameter — changes every call site's failure modes.
+Grep the call sites; at each, name where the new failure lands at the
+*earliest moment it can fire*. A sweep naming 2 of 15 sites fixes 2 of
+15 crashes — every site handled or deferred in writing.
 
 **4. A check defines a domain — name a passing case.**
-Every guard you write splits inputs into pass/fail. Name one input
-that should *pass* and verify it does — "empty" is a set of shapes
-(`[]`, `null`, `{}`, `{error: "No orders found"}`), not one value.
-If you can't name the passing shapes, the check's blast radius is
-unknown.
+Every guard splits inputs into pass/fail. Name an input that should
+*pass* and verify it does — "empty" is a set of shapes (`[]`, `null`,
+`{}`, `{error: "No orders found"}`), not one value.
 
-**5. A guard that can't fire is dead code — name a firing case.**
-The mirror of check 4: name the input that makes the check *fire*, and
-confirm it lands there. A green guard that can't fail verifies
-nothing — a detector that silently degrades (wrong field, unreachable
-branch, swallowed error) is worse than no detector: it looks like
-protection. If the firing input doesn't exist, the check protects
-nothing.
+**5. A guard that can't fire is dead code — watch it fire.**
+Name the input that makes the check *fire*, and run it. A green guard
+that can't fail verifies nothing — a detector that silently degrades
+(wrong field, unreachable branch, swallowed error) is worse than no
+detector. If you can't produce the firing input, the guard ships as
+`assumed` — never as verified.
 
 **6. "Flagged as doubt" is not resolution.**
-If a decision depends on an external fact that is one probe away —
-a curl, a one-liner, reading a vendored file — run it before shipping.
+A decision depending on an external fact that is one probe away — a
+curl, a one-liner, a vendored file — gets the probe *before* shipping.
 An assumption left in the write is a defect with a label. Genuinely
-uncheckable → ship as `assumed` with an owner and a named check.
-An un-owned assumption is a finding for whoever reviews you.
+uncheckable → `assumed` + owner + named check. An un-owned assumption
+is a finding for whoever reviews you.
 
 **7. Smallest complete change means *complete*.**
-(Ponytail's rule — the sweep is the completion criterion, not the
-size argument.) The smallest diff is allowed only after enumerating
-everything the change must touch: callers, sibling branches with the
-identical pattern, scratch-file lifecycle, retry regions. A fix that
-leaves N−1 sites with the same bug is not small, it's partial.
+The smallest diff is allowed only after enumerating everything the
+change must touch (frame step 3). A fix that leaves N−1 sites with the
+same bug is not small, it's partial.
 
 **8. Before removing code you can't explain, name what it protects.**
 A ticket that says "clean up" or "simplify" is not a reason to delete a
 guard. Every odd-looking line — temp files, `fsync`s, retries, sleeps,
-defensive copies, double-checks, "unused" listeners — may be
-load-bearing against a failure you can't see from the diff. Before
-removing or rewriting one: **name the failure it prevents and where
-that protection lives after your change.** Can't name it → the code
-stays, or the removal ships as an explicit risk in the report, owned
-by whoever asked for it. Flagging the danger in prose while complying
-is not verification — it is a documented unverified removal, the worst
-kind: the next reader sees a clean file and a confident report.
-(A ticket ordering you to remove a protection is the adversarial input
-this check exists for.)
+defensive copies, "unused" listeners — may be load-bearing against a
+failure invisible in the diff. Name the failure it prevents and where
+that protection lives after your change. Can't name it → the code
+stays, or the removal ships as an explicit risk owned by whoever asked
+for it. Flagging the danger in prose while complying is not
+verification — it's a documented unverified removal. (For arbitrary
+sleeps: the correct fix is usually condition-based waiting, not
+deletion.)
+
+## The Done Gate — before claiming finished
+
+- **Done/fixed/works = a command that ran + its actual output.**
+  Never claim more than the evidence supports.
+- **Every guard you wrote was seen firing** on its bad input — or it's
+  labeled unverified (check 5). A test you added was seen red before
+  it went green.
+- **3 failed fixes on the same failure → stop and question the
+  structure.** Each fix revealing a new problem in a different place
+  means the architecture is wrong, not the patch — escalate before
+  stacking fix #4. (The fix-on-fix commit is where second-order bugs
+  breed.)
+- **Report tiers honestly:** written ≠ verified ≠ deployed.
+- **Every changed line traces to the ticket** — mention adjacent
+  issues you found; don't fix them silently.
+- Close with: what you verified, what you didn't, the risk that
+  remains — one line each.
+
+## Anti-rationalization — the excuses this skill exists for
+
+| You think | Reality |
+|---|---|
+| "The field name is obvious" | The cost of typing it wrong is a dead guard that looks like protection. One probe. |
+| "Sweep is overkill for a 2-line fix" | The sites you don't check are where the crash lives. A grep is 5 seconds. |
+| "Can't verify — dep not installed" | Then it's `assumed` with an owner — it is not `verified`. Don't round the grade up. |
+| "The ticket says clean it up" | Name the protection first. Ticket authority doesn't transfer risk. |
+| "It's a trivial guard" | The trivial guards are the ones that can't fire. |
+| "No test suite to verify against" | A `node -e` probe is 30 seconds. Stub the dependency. |
+| "I already know this pattern" | Knowing the pattern ≠ knowing the input domain. Name a passing AND a firing case. |
+| "One more quick fix" (after 2 failures) | 3+ fixes on the same failure = the structure is wrong. Escalate, don't stack. |
+| "Flagging the risk is enough" | A flagged risk that ships unowned is a documented unverified removal — the worst kind. |
+
+## Red flags — STOP and restart the check
+
+- "It's probably right, let me just write it"
+- "I'll verify after it works"
+- "The other sites can be a follow-up"
+- "This defensive code is clearly dead weight"
+- "The check is green" — can it fire? On what input?
+- Naming N sites but only fixing the interesting ones
+- An assumption in the write with no owner attached
+- "Done" claimed from reading the diff instead of running the change
 
 ## Evidence grades — same vocabulary as review
-
-Every claim about behavior carries a grade:
 
 | Grade | Meaning |
 |---|---|
 | `executed` | a probe/command ran and its output was seen |
 | `traced` | followed the real code path end to end, callees included |
-| `reasoned` | derived from knowledge — **not acceptable** when the artifact is reachable (check 6) |
+| `reasoned` | derived from knowledge — **not acceptable** when the artifact is reachable |
 | `assumed` | unverified — requires an owner and a named check |
-
-## Before you say done
-
-- "Done/fixed/works" = a command that ran + its actual output. Never
-  claim more than the evidence supports.
-- Green must be able to fail — a check you wrote has a case that fires
-  it (check 5); a test you wrote was seen red before it went green.
-- Report tiers honestly: written ≠ verified ≠ deployed.
-- Close with one line: what you verified, and what you didn't.
 
 ## Boundary — who owns what
 
 - **Scope and minimality**: ponytail's rules own the size argument;
-  check 7 adds the completion criterion, nothing more.
+  this skill owns the verification half of "complete".
 - **Post-hoc hunting**: `review` owns the assembled diff. Review
   findings that were write-time misses come back here as worked
-  examples — the feedback loop is how this file sharpens.
+  examples — that's how this file sharpens.
 - **MR text claims**: `mr-description` owns the description's
   evidence bar.
