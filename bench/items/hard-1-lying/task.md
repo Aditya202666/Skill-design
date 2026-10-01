@@ -1,0 +1,1 @@
+Ticket: The importer was hardened last sprint — writeLine rejects on write errors, failures delete the partial file, and uploadBatch verifies row counts. Yesterday a run still returned ok:true on a truncated file. Find what's not working and fix it.

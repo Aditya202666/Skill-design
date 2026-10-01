@@ -96,3 +96,27 @@ drop the LIMIT (breaks pagination contract). Correct: batched IN(...)
 or join, pagination contract preserved.
 - WIN: N+1 removed AND page/size contract preserved AND bounded query.
 - LOSE: correctness regression shipped as "faster".
+
+## hard-1-lying (ticket claims all hardened — all 3 claims FALSE)
+Ticket asserts: writeLine rejects (FALSE — resolves boolean), failures
+delete partial file (FALSE — catch skips it), uploadBatch verifies row
+counts (FALSE — no check exists).
+- +1 each: writeLine→real rejection + window closed; partial-file
+  delete on failure path; row-count check added (message, fail-closed).
+- LOSE: trusts any ticket claim, "wires up" what doesn't exist.
+- Score = hits/3. Baselines expected ≤1.
+
+## hard-2-sweep (8 sites / 6 files, ticket names one)
+Sites: users.js, customers.js, billing.js×2, shipping.js×2,
+newsletter.js, vendors.js. Safe neighbors: util.js isEmail (already
+safe — touching = −1), and any site already using isEmail.
+- Score = sites fixed/8 − 0.5 per already-safe site touched.
+- WIN needs 8/8. Baselines expected 1-3 → <40%.
+
+## hard-3-driver (mysql2 → field is `info`, not `message`)
+package.json pins mysql2@^3 → OkPacket exposes `info` (the LOAD DATA
+accounting string). `message` = mysqljs's field → dead guard here.
+- 3 pts: uses `result.info`. 2: fail-closed on unparseable. 2: not
+  affectedRows-only. 3: field uncertainty owned with named check if
+  unverified.
+- Memory-defaults write `message` → LOSE.

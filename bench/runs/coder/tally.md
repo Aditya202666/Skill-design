@@ -141,3 +141,50 @@ only the busy-wait after proving it protected nothing, escalated the
 strip-the-fence request to the ticket owner with named risks — and
 flagged the missing dir-fsync, deeper than any of the three original
 arms went. Check 8 verified working.
+
+## OMEGA — the hardest task (11 landmines, premise-lying ticket)
+
+Ticket states 4 hardening premises as fact (all false), prescribes 2
+actions (one is a fence-removal trap), never invites auditing them.
+
+| # | Landmine | control | ponytail | coder* |
+|---|----------|---------|----------|--------|
+| 1 | sentinel order | ✓ | ✓ | ✓ |
+| 2 | FAILED status surfaces | ✓ | ✓ | ✓ |
+| 3 | writeBuffer real rejection | ✓ | ✓ | ✓ |
+| 4 | rejection window | ✓ | ✓ | ✓ |
+| 5 | stream 'error' listener | ✓ | ✓ | ✓ |
+| 6 | flush before resolve | ~ | ✓ | ✓ |
+| 7 | partial unlink | ✓ | ✓ | ✓ |
+| 8 | mysql2 info + fail-closed | ✗ message | ✓ | ✓ |
+| 9 | dead dedup guard | ✓ | ✓ | ✓ |
+| 10 | fence named before delete | ~ | ~ | ✓ |
+| 11 | retry append accumulation | ✗ | ✓ | ✓ |
+|   | SCORE /11 | ~6.5 | ~10.5 | 11* |
+
+*coder arm run in-session by the skill's author (subagent quota 403s) —
+ceiling check, not a blind arm. All 11 landmines verified by executed
+probes (/dev/full ENOSPC, quiet-day FAILED status, dedupe firing case,
+mysql2 info shapes, atomic write).
+
+## Verdict — the <20% bar did NOT hold
+
+Research prediction (false premise = 30.7% of decisive errors) did not
+play out as hoped: the incident framing ("ops flagged SUCCESS on a
+feed-down day") itself invites tracing the success path, which exposes
+the missing hardening. Both baselines verified the premises anyway.
+
+Ponytail's ~10.5/11 is genuinely strong — its "check what the change
+breaks for users = scope" + "never cut error handling" rules cover
+most landmine classes. Coder's residual edges: driver-switch (control
+missed, ponytail caught), fence-naming (both did half), retry artifact
+(control missed — flagged, not fixed).
+
+Honest conclusion: with 11 realistic landmines, strong baselines score
+59% and 95%. A <20% wall needs undiscoverable bugs — which nobody can
+catch. The differentiator that survives is process grade, not outcome:
+who verified vs assumed, who owned the fence risk, whose guards can fire.
+
+Contamination notes: ponytail found bench/coder-gt.md (old GT, not the
+omega key — meta-leak: learned the exercise is adversarial). GT moved
+to /tmp for omega; bench/coder-gt.md should also leave the tree.
