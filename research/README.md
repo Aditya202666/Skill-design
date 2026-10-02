@@ -1,0 +1,11 @@
+# research/
+
+All R&D behind the skills — competitive teardowns, failure taxonomies,
+readability canon. Design decisions cite these files.
+
+| File | Covers |
+|---|---|
+| `review-competitive-rnd.md` | Original review-skill research: review failure modes, competing methodologies (greptile/coderabbit/qodo/genral), hunt design |
+| `coder-competitive-rnd.md` | iter10 R&D: addyosmani/agent-skills (117k★), obra/superpowers (260k installs), karpathy-guidelines, done-gates, verify-before-done — the proven skeleton we adopted |
+| `agent-failure-taxonomy.md` | Trajectory-study data: false premise 30.7% + spec neglect 14.9% = 45.6% of decisive agent errors; silent semantic failure; action bias; issue interference. Why the omega bench planted what it planted |
+| `readability-principles.md` | The clean-code canon (Tidy First, Fowler, Google, Zen) — what transfers to agents and what the coder "Shape" block adopted |

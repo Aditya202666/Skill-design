@@ -1,0 +1,81 @@
+# Skills Design — benchmark & design repository
+
+Companion repo to the live global skills in `~/.config/devin/skills/`.
+This is where skills are designed, versioned, benchmarked, and iterated.
+
+## The skills
+
+| Skill | Lives at (live) | Versioned copy | Owns |
+|---|---|---|---|
+| `review` | `~/.config/devin/skills/review/` | `skills/review/` | Post-hoc diff/change-set hunting |
+| `coder` | `~/.config/devin/skills/coder/` | `skills/coder/` | Write-time verification discipline |
+| `mr-description` | `~/.config/devin/skills/mr-description/` | `skills/mr-description/` | MR/PR description evidence bar |
+| `test-steps` | `~/.config/devin/skills/test-steps/` | `skills/test-steps/` | How-to-test generation |
+| `genral` | `~/.config/devin/skills/genral/` | `skills/genral/` | Baseline general-review arm |
+
+Sync rule: live and versioned copies are mirrors — copy the whole dir
+after every edit (`cp -r ~/.config/devin/skills/<name> skills/<name>`),
+never edit only one side. They are duplicated, not symlinked, by
+design (see REPORT.md).
+
+## Directory map
+
+- `skills/` — versioned copies of the live skills
+- `research/` — all R&D: `review-competitive-rnd.md` (original review
+  teardown), `coder-competitive-rnd.md` (addyosmani/obra/karpathy/
+  done-gates), `agent-failure-taxonomy.md` (trajectory studies —
+  false premise 30.7% + spec neglect 14.9% of decisive errors),
+  `readability-principles.md` (Tidy First / Fowler / Google canon)
+- `bench/` — the benchmark harness
+  - `bench/items/<task>/` — fixture repos (`repo/`, per-arm
+    `repo-<arm>/`), `task.md`, `change.diff`
+  - `bench/items/<task>/ground-truth.md` — the answer key
+  - `bench/runs/` — collected run reports + `coder/tally.md`
+  - `bench/replay-results.md` — review replays against the real MRs
+- Design/analysis docs at root: `design.md`, `coder-skill-plan.md`,
+  `gap-assessment*.md`, `REPORT.md`, `benchmark-report.md`,
+  `competitive-matrix.md`, `review-gaps-analysis*.md`
+
+## Benchmark rules (learned the hard way)
+
+- **Ground truth NEVER inside `repo-$a` dirs** — agents read sibling
+  files mid-run. During a run the key lives outside the repo tree;
+  commit it into `items/<task>/` after scoring.
+- **Per-arm repo copies** — never share `repo/` between arms; agents
+  clobber each other.
+- **Rebuild pristine fixtures from seeds before each wave** — earlier
+  arms leave finished work behind; verify content, not just mtime.
+- **Terse tickets, no hints** — hinting the trap makes the test
+  non-discriminating.
+- **Landmines outside the repo** discriminate; traps findable by
+  reading the repo get found by every competent arm.
+- **Score the produced code against the key, not the report** — agents
+  overclaim verification; audit final file state + run probes.
+- **Watch for rate limits mid-wave** — a killed run may have partially
+  written before dying; reruns need re-pristined fixtures.
+- Blame-investigation principle: trace the failure before classifying
+  it — a "miss" is often a contaminated fixture, not a skill gap.
+
+## R&D log
+
+- `d3e563b` review skill research + competitive teardown
+- `2977b19` review iter8 (P-3 rejection surface, activation pairs,
+  artifact-first, sibling sweep, owner-required assumptions)
+- `b1dde0e` coder built (7 checks + evidence grades)
+- `74e0368` coder iter9 (check 8 — name the protection)
+- `677a687` coder iter10 (restructure on proven skeleton: Iron Law,
+  Frame, anti-rationalization table, red flags, 3-fix escalation)
+- `88c9c73` omega bench (11 landmines; control 6.5, ponytail 10.5,
+  coder 11 — <20% bar unreachable when incident framing invites audit)
+- iter11 (this commit): readability block added to coder (flat-over-
+  nested, name-over-comment, constants hoisted, one level of
+  abstraction, return-the-expression, delete>add, house style)
+
+## Working conventions
+
+- Commit messages: terse, lowercase, colon-separated, no AI
+  attribution — match `git log`.
+- Honest scoring over flattering: report what the arms actually did,
+  including the ones that beat the skill.
+- Every claim about a skill's behavior gets a bench number or an
+  "unverified" tag — same evidence bar the skills impose.

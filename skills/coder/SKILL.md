@@ -104,6 +104,31 @@ verification — it's a documented unverified removal. (For arbitrary
 sleeps: the correct fix is usually condition-based waiting, not
 deletion.)
 
+## The Shape — clean while you write
+
+Verification decides *whether* the code works; these decide *whether
+the code stays readable* — apply at the keystroke, not as a later pass:
+
+- **Flat over nested** — guard clauses take preconditions out at the
+  top; the happy path runs at one indent level. (More than ~4 guards
+  means the complexity wants partitioning, not another guard.)
+- **Return the expression** — `if (x) return true; return false` is
+  `return x`. Control flow that restates the expression is noise.
+- **Name over comment** — names say *what*, comments only *why* —
+  one line, only where the code can't show it.
+- **Constants named and hoisted** — no magic literals scattered mid-
+  function; the number gets a name at the top.
+- **One level of abstraction per function** — orchestration and detail
+  don't mix in the same body.
+- **Delete > add; no speculative anything** — no abstraction before
+  the third use, no "for later" parameters, no configurability not
+  asked for. Every line is a liability.
+- **Match the codebase's own conventions** — house style beats your
+  taste; a second pattern in one file doubles the reader's load.
+
+Minimality's deep rules live in ponytail — these are the correctness-
+adjacent subset, not a restatement.
+
 ## The Done Gate — before claiming finished
 
 - **Done/fixed/works = a command that ran + its actual output.**
