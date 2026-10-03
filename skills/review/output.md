@@ -2,34 +2,49 @@
 
 A review's job is to be acted on. Noise is not thoroughness — a review
 that's one-third waste gets ignored even when it caught the real bug.
-Every output obeys this contract.
+The report is BLUF-ordered: the reader can stop after any layer and
+still hold the most important thing.
 
 ## Structure
 
 ```
+VERDICT: <ship | fix N, M first | rework> — one line, the decision first
+
 What this change does: <2–3 sentences, plain English>
+Top unchecked assumptions: <the 1–3 highest-risk reasoned/assumed
+clearances — omit when none exist>
 
-## Findings
+## Findings index
+| # | severity | file:line | what it is | effort |
 
-N. <Title> (`path:line`) — SEVERITY · confidence
+## Findings — ordered BLOCKER → HIGH → MEDIUM → LOOK
+
+N. <Title> (`path:line`) — SEVERITY · confidence · effort
    What:   one sentence — what this is.
    Break:  the concrete input/situation → the wrong result → the mechanism.
    Evidence: the read that proves it (the lines, the trace).
    Fix:    smallest change that works (deletion beats addition).
    Notices: who finds out and how — mandatory on silence/risk findings.
 
-## Verdict
-<ship / fix N, M first> — plus:
-Top unchecked assumptions: <the 1-3 highest-risk reasoned/assumed
-clearances — never empty when any exist>
+## Coverage
 Hunts: fired <list> · disarmed <list with reasons> · waived <list>
-Not checked / assumed: <honest scope limits — never empty; each entry
-carries an owner and a named check — an un-owned assumption is a finding>
+Not checked / assumed: <scope limits — never empty; each entry carries
+an owner and a named check — an un-owned assumption is a finding>
+Held back: <N smaller findings — when the caps apply>
+Claim ledger: | claim | where | grade | check or owner |  (when any
+claim graded below `traced`)
+Solid: <verified-good pattern worth keeping — one line, omit when
+nothing notable>
 Lean: −<N> lines / <what> (only when a real deletion is proposed)
-
-## Claim ledger (when any claim was graded below `traced`)
-| claim | where | grade | check or owner |
 ```
+
+## The finding filter — what earns a number
+
+A numbered finding needs **all three**: a code location (`path:line`),
+a concrete action that fixes it, and significance worth the reader's
+individual attention. Anything missing one is a note under Coverage —
+locatable but not actionable goes as a `Not checked` item; actionable
+but trivial goes in `Held back`. Observations are not findings.
 
 ## Severity
 
@@ -48,14 +63,18 @@ If it needs a rare input, environment, or timing, MEDIUM — no matter how
 bad the outcome is when it lands. Severity answers "how likely and how
 silent"; consequence answers "how bad" — the finding's text carries the
 consequence, the tag carries the likelihood. A `LOOK` finding never says
-"bug". Findings are numbered across all groups so the user can say
+"bug". Numbers are stable across the report so the user can say
 "fix 2 and 5".
 
-## Confidence
+## Confidence + effort
 
-`evidence` (mechanism demonstrated) · `strong` (one named assumption) ·
-`speculative` (LOOK only). The confidence tag is mandatory — a severity
-without confidence is an alarm without a smoke source.
+- **Confidence** (mandatory): `evidence` (mechanism demonstrated) ·
+  `strong` (one named assumption) · `speculative` (LOOK only). A
+  severity without confidence is an alarm without a smoke source.
+- **Effort**: `quick` (a guard line, a rename, a deleted line) ·
+  `moderate` (a few lines, a restructured branch) · `heavy` (new
+  machinery, cross-file work). It answers "what now" — quick wins into
+  this change, heavy lifts flagged as follow-up candidates.
 
 Clearances carry grades too (`verify.md`): `executed` / `traced` /
 `reasoned` / `assumed`. A "fine" statement below `traced` belongs under
@@ -67,16 +86,16 @@ a reason for a clearance.
 ## Caps
 
 LOOK ≤3 · MEDIUM ≤5 · HIGH/BLOCKER uncapped (they're real or they're not
-findings). If more exist: "held back N smaller findings" — say how many.
-A clean change: `Looks good. Checked: <what you actually checked>.` — and
-nothing else. No laundry list to seem busy.
+findings). If more exist: `Held back: N smaller findings` — say how many.
+A clean change: `VERDICT: ship — checked: <what you actually checked>.`
+— and nothing else. No laundry list to seem busy.
 
 ## Proportionality
 
 Artifacts scale with the change, not with the template. A one-line diff
-gets one-line parity and matrix entries — the tables exist to serve the
-findings, never the reverse. When the whole change fits on one screen,
-the report should too.
+gets a verdict, a one-line index row, and a one-line coverage block —
+the layers exist to serve the decision, never the reverse. When the
+whole change fits on one screen, the report should too.
 
 Every artifact row must carry content or be cut. A hunt/matrix line that
 says only "fired" or names the artifact is bookkeeping noise — the reader
@@ -93,5 +112,6 @@ either sees the parity row and its verdict, or the row doesn't exist.
 
 ## Audit mode additions
 
-For repo audits: `What this repo does:` + assumed load first; findings
-grouped the same way; `Not checked:` names which parts weren't read.
+For repo audits: `What this repo does:` + assumed load after the verdict;
+findings grouped the same way; `Not checked:` names which parts weren't
+read.

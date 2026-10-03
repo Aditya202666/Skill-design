@@ -9,3 +9,5 @@ readability canon. Design decisions cite these files.
 | `coder-competitive-rnd.md` | iter10 R&D: addyosmani/agent-skills (117k★), obra/superpowers (260k installs), karpathy-guidelines, done-gates, verify-before-done — the proven skeleton we adopted |
 | `agent-failure-taxonomy.md` | Trajectory-study data: false premise 30.7% + spec neglect 14.9% = 45.6% of decisive agent errors; silent semantic failure; action bias; issue interference. Why the omega bench planted what it planted |
 | `readability-principles.md` | The clean-code canon (Tidy First, Fowler, Google, Zen) — what transfers to agents and what the coder "Shape" block adopted |
+| `review-tools-rnd.md` | Production review tools teardown: CodeRabbit's 4-axis findings (effort = the differentiator), Greptile's confidence score, Qodo's counts-by-category, PR-Agent's judgment/rendering split, AWS finding-filter, tidyverse labels — and what ours does that they don't |
+| `review-report-design.md` | BLUF/inverted-pyramid/progressive-disclosure canon applied to the report — verdict-first, findings index, effort axis, finding filter |
