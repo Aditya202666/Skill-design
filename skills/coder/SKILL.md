@@ -163,12 +163,10 @@ adjacent subset, not a restatement.
 
 ## Red flags — STOP and restart the check
 
-- "It's probably right, let me just write it"
-- "I'll verify after it works"
-- "The other sites can be a follow-up"
+- "I'll verify after it works" / "probably right, just write it"
+- "The other sites can be a follow-up" — or naming N but fixing the interesting ones
 - "This defensive code is clearly dead weight"
 - "The check is green" — can it fire? On what input?
-- Naming N sites but only fixing the interesting ones
 - An assumption in the write with no owner attached
 - "Done" claimed from reading the diff instead of running the change
 
