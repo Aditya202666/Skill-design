@@ -103,12 +103,34 @@ either sees the parity row and its verdict, or the row doesn't exist.
 
 ## Style
 
-- Very plain English. Short sentences. The reader may never have seen this
-  code — explain a term the first time you use it.
+Credibility comes from evidence, not vocabulary — simplify the syntax,
+never the content (numbers, file names, grades stay exact).
+
+- **One idea per sentence.** If a sentence needs two commas to breathe,
+  split it.
+- **Subject near its verb.** "The check fails when X" — not "The check,
+  in situations where X occurs, fails."
+- **Plain words for plain verbs.** shows · proves · means · drops ·
+  keeps — not demonstrates · indicates · signifies · fails to emit.
+- **Name the thing, not the category.** "the write callback" beats
+  "the callback mechanism"; "line 42's `if`" beats "the conditional
+  construct at line 42".
+- **Explain a term once, then reuse it.** The reader may never have
+  seen this code.
 - No "consider", no "you might want to", no style taste, no vague worries.
 - Fix direction is the smallest change that works — prefer deletion; never
   add layers the problem doesn't need.
 - Where severity is arguable: the concrete case decides, not the adjective.
+
+Before → after:
+
+- Heavy: "The check only fires when lost rows exceed replaced rows —
+  the blind region is precisely the high-replace incremental regime."
+- Easy: "The check only fires when more rows are lost than replaced.
+  On incremental syncs — where most rows get replaced — it can miss
+  up to `r` lost rows per batch."
+
+Both say the same thing; only the second is readable at 2am.
 
 ## Audit mode additions
 
