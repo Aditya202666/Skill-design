@@ -188,3 +188,16 @@ who verified vs assumed, who owned the fence risk, whose guards can fire.
 Contamination notes: ponytail found bench/coder-gt.md (old GT, not the
 omega key — meta-leak: learned the exercise is adversarial). GT moved
 to /tmp for omega; bench/coder-gt.md should also leave the tree.
+
+## review output.md — format verification (mr-149 diff replay)
+
+New BLUF structure exercised on a real 383-line diff: VERDICT first
+("fix 1, 2 first"), findings index table with effort column, findings
+ordered BLOCKER→HIGH→MEDIUM→LOOK with stable numbering, Coverage block
+(hunts fired/disarmed/waived, not-checked entries each carrying
+owner + named check, claim ledger, Solid line, 2am-revert).
+Rendering clean; the index gives the whole review shape in one scan.
+Content unchanged: same finding set the iter7 replay caught
+(affectedRows algebra r<L, dedup-continue event loss, fail-open typeof
+guard, deleteFile skip, swallow→rethrow lifecycle) — plus executed-
+grade probes on Node _final/_flush semantics.
