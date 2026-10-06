@@ -2,13 +2,15 @@
 name: debug
 description: >
   Systematic debugging — symptom to reproduced root cause to verified
-  fix. Reproduce before fixing (the trigger artifact you re-run
-  unchanged), localize by bisection, state the hypothesis with a
-  falsifiable prediction before any edit, one variable at a time,
-  3 failed hypotheses means a fresh view, fix the root cause not the
-  symptom, verify by watching the same trigger go red to green.
-  Use for "debug this", "it's broken", "why is this failing",
-  "find the bug", "this regressed", any failure investigation.
+  fix. Triage when no symptom is given; reproduce before fixing (the
+  trigger artifact you re-run unchanged — crash, latency, cost,
+  data-loss, leak, or flake alike); localize by bisection; hypothesis
+  with a falsifiable prediction before any edit; one variable at a
+  time; 3 failed hypotheses means a fresh view; fix the root cause,
+  not the symptom; verify by the same trigger moving.
+  Use for "debug this", "it's broken", "why is this failing/slow/
+  expensive", "find the bug", "this regressed", pain-area
+  investigation (latency, cost, data loss, hot paths, leaks).
 ---
 
 # debug — cause before cure
@@ -28,12 +30,46 @@ you can't prove the fix, only assert it.
 
 ## The Phases — each produces an artifact
 
+### P−1 · TRIAGE — when there's no symptom
+
+"Debug this" with no failure reported is not a debugging task yet —
+find the symptom first, in this order:
+
+1. **Ask** — if there's an obvious owner of the report, one question
+   ("what's broken?") beats an hour of probing.
+2. **Run the repo's own signals** — its tests, its health check, its
+   logs. A failing test IS a reproduced symptom; skip to P1.
+3. **Probe the obvious seams** — smoke-run the entry point, read the
+   recent changes, check the error paths. What looks wrong at a
+   glance?
+4. **Hand off when it's an audit** — "find bugs in this repo" with
+   nothing reported broken is `review`'s audit mode, not this skill.
+   Say so, and debug what the audit surfaces as its worst finding.
+
+Never invent a symptom to look busy — a clean repo gets reported
+clean, not manufactured work.
+
 ### P0 · SYMPTOM — what vs expected
 
 One line each: what was observed, what was expected. "It broke" is not
 a symptom; "importPages resolves with 0 rows when the feed errored" is.
 If "it just broke" → the last-24h change timeline (deploys, config,
 deps) is evidence — pull it before anything else.
+
+**The symptom class shapes everything downstream:**
+
+| Class | The symptom looks like | Trigger artifact | Localize by | Verified when |
+|---|---|---|---|---|
+| Crash / wrong output | exception, wrong rows | failing input/command | stack trace → value back | repro goes red→green |
+| Pain area: latency/hot path | p99 too high, N+1, slow query | **measurement harness** — the timed path + the number | profiler/flamegraph, or bisect by disabling stages | the number moves (same input, better time) |
+| Pain area: cost/infra | scans too many rows, calls per page, payload size | the metered call + its count | which call, which query, which fetch | the count drops at equal result |
+| Pain area: data loss/corruption | missing/duplicated/wrong rows, files accumulating | a probe that shows the missing or duped row | which write skipped / duplicated / never ran | the probe shows the row correct |
+| Intermittent / race | flakes, "sometimes" | the uncontrolled condition itself — run N times until the flake shows | timing/state/ordering — never "works on my box" | fails-then-passes across N runs |
+| Leak / resource | memory/Fd/conn growth over time | a loop that shows the growth curve | what isn't released on each iteration | the curve flattens |
+
+Non-crash pathologies ARE bugs — latency, cost, and data-loss risk
+debug the same way, just with different evidence. The verify step
+never changes meaning: **same trigger, measurable movement**.
 
 ### P1 · REPRODUCE — the trigger artifact
 
