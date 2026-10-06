@@ -11,3 +11,4 @@ readability canon. Design decisions cite these files.
 | `readability-principles.md` | The clean-code canon (Tidy First, Fowler, Google, Zen) — what transfers to agents and what the coder "Shape" block adopted |
 | `review-tools-rnd.md` | Production review tools teardown: CodeRabbit's 4-axis findings (effort = the differentiator), Greptile's confidence score, Qodo's counts-by-category, PR-Agent's judgment/rendering split, AWS finding-filter, tidyverse labels — and what ours does that they don't |
 | `review-report-design.md` | BLUF/inverted-pyramid/progressive-disclosure canon applied to the report — verdict-first, findings index, effort axis, finding filter |
+| `debug-skill-rnd.md` | Debug-skill R&D: Agans' 9 Rules, Zeller's scientific method (hypothesis→predict→test), Debug2Fix (+20% from debuggers), agent-loop canon — converged requirements |
