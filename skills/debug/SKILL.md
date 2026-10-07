@@ -100,6 +100,26 @@ Bisect to one line, layer, or boundary:
   often the answer.
 - Comment-out or minimal-input narrowing when the path is long.
 
+**The repo edge is not the search-space edge.** The value was last
+right somewhere and first wrong somewhere — that pair brackets the
+fault, and the bracket may cross a repo, a service, or a dependency:
+
+- **Follow the value through the boundary** — when the trail hits an
+  API call, queue message, shared table, or library boundary, it
+  continues on the other side. "Not my repo" is not a stopping point.
+- **Capture the boundary artifact** — the *actual* payload, row, or
+  message crossing the wire, not the contract you assume. One real
+  response body outranks ten docs.
+- **The other side might be a dependency** — `node_modules`, vendored
+  source, the lockfile version. Reading it is in-scope (the `info`/
+  `message` field bug lived in the driver's OkPacket, not the repo).
+- **Or the environment itself** — env vars, deploy config, feature
+  flags, secrets. "Check the plug": the trivially-assumed layer is
+  where the embarrassing bugs live.
+- **Reproduce at the boundary** — probe the real API/queue/DB where
+  you can; where the other side is unreachable, the gap becomes an
+  `assumed` + owner + named probe — never a silently-guessed contract.
+
 ### P3 · HYPOTHESIZE — cause + prediction, before any edit
 
 State it out loud: "the bug is X because Y — if I'm right, Z should
