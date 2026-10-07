@@ -156,7 +156,12 @@ a fix-diff gets reviewed like any change.
 "If you didn't fix it, it ain't fixed" — a symptom that went quiet
 without a mechanism is a bug that will return at the worst time.
 
-## Anti-rationalization
+**Then loop back.** When triage surfaced more than one candidate
+symptom, P5 is not the end — return to P−1 with the remaining
+candidates and debug the next-worst. A "found but not fixed" ledger
+is honest output when the run ends early, but one verified fix plus a
+catalogued rest beats a catalogue with zero verified fixes. Depth on
+the worst, then breadth — never breadth at the cost of zero verified.
 
 | You think | Reality |
 |---|---|

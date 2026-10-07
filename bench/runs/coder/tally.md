@@ -201,3 +201,22 @@ Content unchanged: same finding set the iter7 replay caught
 (affectedRows algebra r<L, dedup-continue event loss, fail-open typeof
 guard, deleteFile skip, swallow→rethrow lifecycle) — plus executed-
 grade probes on Node _final/_flush semantics.
+
+## debug-1-triage + debug-real — the underspecified "debug this"
+
+Fixture (4 planted bug classes): both arms found all 5 bugs; tie on
+detection, split on discipline (debug: named trigger artifacts +
+restraint on ambiguous scope).
+
+REAL repo (dw-adapter-custom @ 05d1a50, "debug this"):
+- debug: found a REAL unbounded pagination loop in the fastenere
+  fetcher — harness-reproduced (28,994 HTTP req / 8s), fixed
+  (uncommitted, stall-guard extended to require forward-moving
+  cursor), verified red→green; 5 latent issues flagged w/ grades.
+- control: 14-finding catalog — broader (SQLi, table-name typo,
+  JSON_SET-on-scalar, transformXML un-awaited) but zero fixes and
+  mostly unexecuted — audit-shaped output, not debug-shaped.
+
+Takeaway: "debug this" produces two different products. The skill's
+is reproduce→fix→verify; the bare prompt's is hunt-and-list. iter4:
+loop-back-to-triage rule — depth on the worst, then breadth.
