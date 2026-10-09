@@ -1,16 +1,15 @@
 ---
 name: debug
 description: >
-  Systematic debugging — symptom to reproduced root cause to verified
-  fix. Triage when no symptom is given; reproduce before fixing (the
-  trigger artifact you re-run unchanged — crash, latency, cost,
-  data-loss, leak, or flake alike); localize by bisection; hypothesis
-  with a falsifiable prediction before any edit; one variable at a
-  time; 3 failed hypotheses means a fresh view; fix the root cause,
-  not the symptom; verify by the same trigger moving.
-  Use for "debug this", "it's broken", "why is this failing/slow/
-  expensive", "find the bug", "this regressed", pain-area
-  investigation (latency, cost, data loss, hot paths, leaks).
+  Systematic debugging — two modes. SURVEY (default): hunt the repo's
+  top bugs with real evidence — a catalog of locations, mechanisms,
+  probe-backed proof, and suggested fixes; never edits code. DEEP
+  (a specific issue is given): symptom → trigger artifact → bisect →
+  hypothesis with falsifiable prediction → fix every contributing
+  cause → verify the same trigger moves. Use for "debug this",
+  "it's broken", "why is this failing/slow/expensive", "find the
+  bugs", "this regressed", pain-area investigation (latency, cost,
+  data loss, hot paths, leaks).
 ---
 
 # debug — cause before cure
@@ -30,24 +29,33 @@ you can't prove the fix, only assert it.
 
 ## The Phases — each produces an artifact
 
-### P−1 · TRIAGE — when there's no symptom
+### P−1 · TRIAGE — two modes, pick by what you were given
 
-"Debug this" with no failure reported is not a debugging task yet —
-find the symptom first, in this order:
+**Mode A — SURVEY (default: "debug this", a repo, no named issue).**
+Hunt the bugs, don't fix them:
 
-1. **Ask** — if there's an obvious owner of the report, one question
-   ("what's broken?") beats an hour of probing.
-2. **Run the repo's own signals** — its tests, its health check, its
-   logs. A failing test IS a reproduced symptom; skip to P1.
-3. **Probe the obvious seams** — smoke-run the entry point, read the
-   recent changes, check the error paths. What looks wrong at a
-   glance?
-4. **Hand off when it's an audit** — "find bugs in this repo" with
-   nothing reported broken is `review`'s audit mode, not this skill.
-   Say so, and debug what the audit surfaces as its worst finding.
+1. **Run the repo's own signals** — tests, health checks, lint,
+   entry-point smoke run. A failing test IS a reproduced symptom.
+2. **Probe the seams** — recent changes, error paths, the risky
+   patterns (loops, callbacks, string-vs-type, mutation, pagination,
+   serialization). Scratch probes are allowed and encouraged —
+   execute, don't just read.
+3. **Deliver the catalog** — at least the top 5 real findings (or all
+   if fewer exist), ranked by severity. Each row: location, the
+   mechanism in one line, the **evidence** (probe output or traced
+   path — never a vibe), a suggested fix, and its confidence grade.
+4. **Survey changes no code** — findings ship as a report; the
+   suggested fix is a recommendation, not an edit. Fixes happen when
+   the owner picks one and says "debug that" (Mode B) — or hands the
+   catalog to `review` for a full audit pass.
+5. **Never invent findings** — a clean repo reports clean. Fewer than
+   5 verified > 5 padded.
 
-Never invent a symptom to look busy — a clean repo gets reported
-clean, not manufactured work.
+**Mode B — DEEP (a specific symptom/issue is given: "debug the
+empty-file bug", "why does X crash").** The full pipeline below — and
+one issue can be **multi-cause**: enumerate the contributing causes,
+verify each independently; a fix that silences cause #1 while #2
+still fires is a partial fix.
 
 ### P0 · SYMPTOM — what vs expected
 
@@ -156,12 +164,12 @@ a fix-diff gets reviewed like any change.
 "If you didn't fix it, it ain't fixed" — a symptom that went quiet
 without a mechanism is a bug that will return at the worst time.
 
-**Then loop back.** When triage surfaced more than one candidate
-symptom, P5 is not the end — return to P−1 with the remaining
-candidates and debug the next-worst. A "found but not fixed" ledger
-is honest output when the run ends early, but one verified fix plus a
-catalogued rest beats a catalogue with zero verified fixes. Depth on
-the worst, then breadth — never breadth at the cost of zero verified.
+**Then loop back.** Deep mode with more than one contributing cause
+doesn't end at the first fix — each cause gets its own verified fix
+(or an owned reason it's deferred), because a fix that silences #1
+while #2 still fires is partial. And a deep run that surfaced
+adjacent bugs along the way reports them in the survey format — found
+is found, fixed or not.
 
 | You think | Reality |
 |---|---|
