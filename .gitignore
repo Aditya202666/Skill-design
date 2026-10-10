@@ -3,3 +3,4 @@ bench/repos/
 __pycache__/
 *.pyc
 bench/items/debug-real/repo-*/
+bench/items/debug-bulk/repo-*/
