@@ -220,3 +220,21 @@ REAL repo (dw-adapter-custom @ 05d1a50, "debug this"):
 Takeaway: "debug this" produces two different products. The skill's
 is reproduce→fix→verify; the bare prompt's is hunt-and-list. iter4:
 loop-back-to-triage rule — depth on the worst, then breadth.
+
+## debug survey-mode — dw-bulk-saver @ master 58159fe
+
+23 ranked findings, every one carrying an evidence grade; real MySQL 8
++ Redis 7 in docker for `executed` claims. No code modified.
+
+Headline: #1 Critical = the `domain_id.` (period-not-comma) typo in
+customers.ts LOAD DATA — verified verbatim against real MySQL
+(ERROR 1054). The exact bug the TL and the iter6 review replay missed;
+found ON MASTER, unfixed. #2 = the swallowed-DB-error→COMPLETED class
+(the MR bug). Plus syncedTill watermark regression, JSON_SET-on-scalar
+status loss, SQLi via interpolated values, no-auth admin endpoints,
+intra-batch CSV column mis-mapping.
+
+Triage showed real judgment: no test infra → used `git log`/branches
+(unmerged fix branches corroborate several findings); tested-and-
+REJECTED hypotheses reported honestly (gs:// prefix, ioredis keys,
+_final ordering — a hypothesis that dies is progress).
