@@ -238,3 +238,14 @@ Triage showed real judgment: no test infra → used `git log`/branches
 (unmerged fix branches corroborate several findings); tested-and-
 REJECTED hypotheses reported honestly (gs:// prefix, ioredis keys,
 _final ordering — a hypothesis that dies is progress).
+
+## debug survey MISS — debezium/REPLACE duplication (dw-bulk-saver)
+
+User-verified check: survey #12 caught pubsub republish-on-retry, but
+the WRITE-side duplication was missed — LOAD DATA REPLACE on unchanged
+rows emits DELETE+INSERT binlog events → debezium emits dup "changed"
+events. Fixed on beta via custom_upsert (ENGG-3223, not on master).
+
+The bug is invisible in the repo's own semantics — correct end-state,
+wrong for the trail-reader. iter6: side-effect-reader clause added to
+the boundary-hunting block.

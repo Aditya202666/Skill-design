@@ -127,6 +127,12 @@ fault, and the bracket may cross a repo, a service, or a dependency:
 - **Reproduce at the boundary** — probe the real API/queue/DB where
   you can; where the other side is unreachable, the gap becomes an
   `assumed` + owner + named probe — never a silently-guessed contract.
+- **Writes have side-effect readers** — a write that lands the right
+  end-state can still be wrong for whoever reads the *trail*: binlog/
+  CDC consumers (a `REPLACE` on an unchanged row emits DELETE+INSERT
+  events), audit tables, triggers, replication. Ask what sees the
+  write itself — a retry or re-import that rewrites identical rows is
+  duplicate events downstream, correct rows or not.
 
 ### P3 · HYPOTHESIZE — cause + prediction, before any edit
 
