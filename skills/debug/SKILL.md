@@ -39,7 +39,13 @@ Hunt the bugs, don't fix them:
 2. **Probe the seams** — recent changes, error paths, the risky
    patterns (loops, callbacks, string-vs-type, mutation, pagination,
    serialization). Scratch probes are allowed and encouraged —
-   execute, don't just read.
+   execute, don't just read. The seams that produce outages:
+   liveness-vs-work (pod healthy, queue dead — listeners that never
+   started, consumers that never subscribed), cursor discipline
+   (bookmark moved before work confirmed, boundary skips), lifecycle
+   order (singleton before connect, missing 'error' listener,
+   restart-once watchers), unbounded outbound calls (no timeout),
+   and un-lived messages (no ack/nack/done).
 3. **Deliver the catalog** — at least the top 5 real findings (or all
    if fewer exist), ranked by severity. Each row: location, the
    mechanism in one line, the **evidence** (probe output or traced

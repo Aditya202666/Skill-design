@@ -104,6 +104,24 @@ verification — it's a documented unverified removal. (For arbitrary
 sleeps: the correct fix is usually condition-based waiting, not
 deletion.)
 
+**9. Resources have a lifecycle — bound, ordered, acknowledged.**
+- A new outbound call carries a **timeout** and an answer for "what
+  when it fails" — a hung call renews a lock, blocks a queue, or
+  crashes the process on Node ≥15.
+- **Order matters**: connect before the singleton is stored, the
+  `'error'` listener before the emitter is used, the subscription
+  restart-loop unbounded or alarmed (retry-once = dead forever).
+- **Consumed messages get their lifecycle** — every message ends in
+  exactly one of ack / nack / done(); a thrown handler that skips the
+  nack is a poisoned queue, a skipped done() is a slot held forever.
+- **Cursors record results, not attempts** — the bookmark moves
+  *after* the work it tracks is confirmed, and its boundary semantics
+  (`>` vs `>=`, a token that can't advance, reset-on-empty) choose
+  which values get silently skipped.
+- **Empty/error input is not a wipe** — "nothing arrived" must never
+  become "delete everything". An empty feed, a parse failure, a
+  renamed column: verify the destructive outcome can't fire on it.
+
 ## The Shape — clean while you write
 
 Verification decides *whether* the code works; these decide *whether

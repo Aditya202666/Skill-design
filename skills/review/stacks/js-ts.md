@@ -34,6 +34,33 @@ work that can fail without anyone hearing.
   cwd-dependent paths, `path.join` vs URL joining, event-emitter `error`
   events unhandled crash the process.
 
+## Lifecycle order & client setup (the outage audit's classes)
+
+- **Singleton stored before `connect()` resolves** — every call lands in
+  the client's offline queue forever; the service looks alive, work is
+  dead. Order: connect → then store.
+- **`'error'` listener must exist before the emitter is used/stored** —
+  a failed reconnect emits 'error' on every retry; no listener = throw.
+- **Restart-once watchers** — a change-stream/subscription that retries
+  once and gives up is dead forever after the first blip; a restart
+  loop is only real if it's unbounded or alarmed.
+- **Cached failure never expires** — a token/credential fetch cached
+  on first failure serves the failure forever; negative results need
+  their own TTL or retry path.
+- **Message lifecycle** — every consumed message gets exactly one of
+  ack/nack/done(); "neither" = a stall, a thrown handler that skips the
+  nack branch = a poisoned queue, done() skipped = slot held forever.
+- **Outbound calls** — every HTTP/SDK call carries a timeout and an
+  answer for "what when it fails": one hung call renews a lock forever,
+  blocks the queue, or crashes unhandled on Node ≥15.
+- **Process-level handlers** — `unhandledRejection` that logs-and-
+  continues leaves zombies `/health` still passes; `don't exit`
+  policies convert crashes into silent stalls. Express 4 doesn't
+  catch async middleware rejections — each needs `.catch` wiring.
+- **The framework's default handler hides it** — Bull's built-in
+  dummy error handler swallows every Redis error; a queue that stops
+  being picked up with zero logs is this class.
+
 ## Node streams & async semantics (probe territory)
 
 - `await stream.write(x)` awaits a **boolean** (backpressure signal), not

@@ -100,6 +100,12 @@ wasn't yesterday, the batch bigger than the one tested. A row with no
 predicted break is a row you didn't understand — mark it and move on; the
 skipped set is reported.
 
+**Silent-wipe rows (always include):** the empty/missing/renamed input —
+what does it *destroy*? An empty or cut-off feed, a parse error, a renamed
+column, a failed fetch that returns "nothing" — if "nothing arrived"
+becomes "delete/zero/wipe everything", that's a destructive-semantics bug,
+not an edge case. The empty input's blast radius is a mandatory row.
+
 ## A-2 — Scale & steady-state rows (arms on writes, loops, caches, retries — and hot paths)
 
 - **Scale**: work per item vs batch limits, N+1 patterns, memory that only
@@ -117,6 +123,12 @@ skipped set is reported.
   reads stored state ("resurrect if deleted_at IS NOT NULL") fires on every
   row that never changes state. Testing "becomes X" is not testing
   "remains X". Idempotence is a stasis property.
+- **Retry/lockout poisoning**: does a failure install a lock, cooldown,
+  or poison-loop that outlives the failure? A failed first import that
+  locks the store for a day, one error imposing a 12-hour cooldown, a
+  poison message with no dead-letter looping forever, a job purged
+  because the queue was slow. The failure's *aftermath* is a resource —
+  hunt what it leaves held.
 - **No ops surface**: if the change is pure computation — no state, no
   I/O, no re-runs, no rate dimension — say so explicitly
   (`A-2 DISARMED: pure logic, no ops surface`) rather than hunting where
@@ -159,6 +171,14 @@ lifecycle, not the end of a story. For each new loud failure, answer:
 query or dashboard that would give the base rate — run it if access exists,
 otherwise write the exact query under `Not checked / assumed`.
 
+**Liveness-vs-work (the outage shape):** a health/readiness check that
+measures the *process* while the *work* is dead — listeners that failed to
+start, a consumer that never subscribed, a subscription that log-only
+errored. Wherever the change touches startup, consumers, or health
+endpoints: is there a path where the pod reports healthy and the queue is
+dead? And what compares the *data's* truth against the status's claim — a
+check that was removed and never replaced is a finding, not history.
+
 ## S-2 — Conditions read (arms when the conditions list is non-empty)
 
 The environment is part of the change. Read the *actual* values: server
@@ -167,6 +187,13 @@ driver/ORM defaults, collation/charset/timezone, dependency versions —
 never judge against assumed defaults. Assumed defaults are where "works on
 my machine" is born. Where the diff changes config itself: the diff IS the
 conditions read — judge values against what the code expects.
+
+**Config-vs-reality:** every configured *name* is a claim it exists — the
+queue the autoscaler watches, the bucket, the topic, the memory limit the
+scheduler thinks the pod has vs the cgroup that actually kills it, the
+timeout a caller assumes vs the default the library applies. A declared
+name/limit that doesn't match runtime is an environment bug wearing config
+clothes — verify the referent exists, not just the spelling.
 
 **Representation crossing (the same hunt, one layer down):** a logical
 value (a timestamp, a decimal, an id, a boolean) has a different
@@ -263,6 +290,24 @@ ordering, nullability, exception/error vocabulary, timing. The classic
 miss: the fix applied at one call site while the shared function stays
 broken — or the shared function "fixed" for one caller while eleven others
 relied on the old shape.
+
+## D-4 — Cursor & checkpoint discipline (arms on any watermark, bookmark, page token, or "already-seen" marker)
+
+The cursor must record the *result*, never the *attempt*:
+
+- **Moves before confirmed**: bookmark advanced before the save
+  succeeds; a webhook/feed/page marked "seen" before processing ran.
+  A failure between mark and work = silent skip, permanently.
+- **Boundary semantics**: `>` vs `>=` (same-second updates skipped),
+  mid-run mutation (rows changing while the page is read fall
+  through), a page token that never advances (the same first N
+  fetched forever), a reset-to-zero path (empty response = start
+  over). The comparison's *shape* skips boundary values intent never
+  chose.
+- **The cursor's other readers**: who else reads/writes the same
+  watermark — a second job, a backfill, a manual re-run.
+
+A cursor is a write with semantics — hunt it like one.
 
 ## C-2 — Timing & concurrency (arms on shared state, async, retries)
 
