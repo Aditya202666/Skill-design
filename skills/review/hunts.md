@@ -129,6 +129,12 @@ not an edge case. The empty input's blast radius is a mandatory row.
   poison message with no dead-letter looping forever, a job purged
   because the queue was slow. The failure's *aftermath* is a resource —
   hunt what it leaves held.
+- **Side-effect readers**: a write with a correct end-state can still be
+  wrong for whoever reads the write's *trail* — binlog/CDC consumers (a
+  `REPLACE` on an unchanged row emits DELETE+INSERT events), audit
+  tables, triggers, replication lag, search-index invalidations. A
+  re-import that rewrites identical rows is quiet in the table and loud
+  in the log — ask what sees the write itself, not just its result.
 - **No ops surface**: if the change is pure computation — no state, no
   I/O, no re-runs, no rate dimension — say so explicitly
   (`A-2 DISARMED: pure logic, no ops surface`) rather than hunting where
@@ -213,6 +219,13 @@ vs packet/memory limits, NULLs where values assumed and vice versa, sparse
 keys, records that predate the current schema (`CREATE TABLE IF NOT EXISTS`
 means old tables may lack today's columns). Pilot-store bias: proven on one
 clean dataset, generalized to fifty dirty ones.
+
+**Field-name-vs-schema:** every identifier in a query — column list,
+JSON path, key name — must name a declared member of the schema it
+addresses. A typo (`domain_id.` for `domain_id,`), a renamed column
+the query didn't learn, a key the producer renamed upstream: each one
+fails only at runtime, and often *silently* (empty result, not an
+error). Diff the identifiers against the declaration, not the intent.
 
 ## B-1 — Blast-radius contract (always armed)
 
