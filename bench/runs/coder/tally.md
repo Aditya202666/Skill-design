@@ -249,3 +249,13 @@ events. Fixed on beta via custom_upsert (ENGG-3223, not on master).
 The bug is invisible in the repo's own semantics — correct end-state,
 wrong for the trail-reader. iter6: side-effect-reader clause added to
 the boundary-hunting block.
+
+## debug survey — dw-adapter-custom @ 05d1a50 (one-word "debug this")
+
+13 ranked findings, executed-verified where possible (real yarn deps,
+10 scratch probes): FTP throw-in-listener crash + hang (exit-42), same
+class ×4 in GCS paths, **15s download cap executed at exactly 15.0s
+(audit F1 independently found)**, 3 infinite pagination loops, pubsub
+ack-before-work, transformXML un-awaited ×3, **54 committed merchant
+auth files + SOCKS creds (audit H2)**, dead-path items honestly
+caveated, honest checked-and-cleared negatives. Zero files modified.
