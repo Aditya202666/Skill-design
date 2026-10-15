@@ -306,3 +306,42 @@ which files/dirs were read vs skipped is invisible, so the reader
 can't tell a 60%-read survey from a 100%-read one. iter7: survey
 report carries a coverage map (read: N files/dirs list; skipped:
 list) — an honest scope bound like review's "Not checked".
+
+## survey rerun (iter7 coverage-ledger armed) — dw-adapter-custom
+
+Coverage: 50/50 src files read (ledger rendered — partial: migrations,
+vendored deps; skipped: dw-event-manager empty submodule + reasons).
+Findings: ~25 vs 13 on the previous pass.
+
+Prior misses now caught (8/12):
+- accountOnly string[]-vs-int skip (executed) — was miss #3
+- SQLi domainId surface — now with enumerated reachable routes
+- herbdoc silent-empty→success (executed) + writeDataToFile {} rows
+- test-data TypeError, XmlParser attribute-drops, validateCredentials
+  ftp leak, FTP file-cursor `>` boundary skips (new D-4 class!)
+
+New finds this run (beyond prior control+survey):
+- **12 of 14 streamFetch writeStreams lack 'error' listeners** — the
+  ENGG-3248 fix covered only 2 of 14 branches; the sweep-check
+  answered "is the fix complete" = no.
+- FTP-cursor boundary skips; getFtpZipFile hang + zip first-entry wins
+  + shared unzipped/ collision; busy-guard inconsistency; pubsubOpts
+  silently ignored; RFC2822-into-VARCHAR(50); P.map undefined→mysql
+  bind; sftp.end() leaks; processSyncQueue bull promisify crash;
+  lastSyncedAt ownership (assumed + owner).
+
+Still missed (4/12 + 2 partial):
+- back-populate undefined event fields (idb.stream bypasses fixRows —
+  needs vendored-dep knowledge: stream() skips camelize)
+- JSON_SET-on-scalar FAILED-status loss (needs live MySQL or the
+  documented semantic — found in bulk-saver, not re-derived here)
+- fastenere non-advancing-cursor loop (the deep-run's bug — survey
+  found 3 other loops + the missing-listener sweep but not this one)
+- customAddToSyncQueue object-.replace crash (touched the function via
+  the regex/JSON-parse observation but the TypeError not named)
+- deleteUnwantedFiles subscribe/data race; back-populate.ts:52
+  destructure-outside-try (partial)
+
+Verdict: coverage ledger works; breadth roughly doubled. Remaining
+misses are honest limits — vendored-dep internals, live-MySQL
+semantics, and one loop variant needing a harness insight.
