@@ -259,3 +259,50 @@ class ×4 in GCS paths, **15s download cap executed at exactly 15.0s
 ack-before-work, transformXML un-awaited ×3, **54 committed merchant
 auth files + SOCKS creds (audit H2)**, dead-path items honestly
 caveated, honest checked-and-cleared negatives. Zero files modified.
+
+## survey misses — dw-adapter-custom (survey 13 findings vs control 14)
+
+MISSED by survey, found by control arm (same commit):
+1. back-populate publishes events with orderId/createdAt=undefined —
+   idb.stream() bypasses fixRows → snake_case rows, camelCase reads
+   (executed by control). Silent wrong-field class.
+2. customAddToSyncQueue: bulk_operation_status[entity].replace throws
+   when stored status is {status,err} object → scheduler can NEVER
+   re-enqueue that entity (executed: success:false).
+3. accountOnly* skip never fires — string[] vs numeric dataSourceId
+   (executed: ['653'].includes(653)=false) → jobs enqueued for
+   account-only sources → TypeError → FAILED every cron tick.
+4. updateBulkOperationStatus JSON_SET-on-scalar no-op → FAILED status
+   never persisted when $.entity is a bare string (executed in the
+   dw-bulk-saver run; same code shape exists here).
+5. getActiveDataSources interpolates ${domainId} raw — reachable via
+   POST /:domainId/backPopulate/publishEvents (SQLi surface).
+6. moment() TZ shift — Z/offset updatedAt rewritten server-local as
+   next start_from (executed: 10:00Z → 15:30 IST).
+7. The fastenere non-advancing-cursor loop — the deep-run's bug, on
+   the SAME commit (stall guard covers missing updatedAt only).
+   Survey found 3 other loop domains but not this one.
+8. Herbdoc + 3 more HTTP branches' silent-empty→success class
+   (throwHttpErrors:false, non-array bodies, choiceFurniture writes
+   {error} as a data row); writeDataToFile non-object → "{}" rows;
+   CBD future-date → empty upload → success.
+9. back-populate.ts:52 — dataSources?.[0] destructured outside try →
+   unhandled 500 on unknown domain.
+10. getCustomOrdersStatusForClient TypeError on unmapped ds (executed).
+11. XmlParser: only matches tags alone-on-a-line — attributes on the
+    tag = silently dropped records (silent data-loss class).
+12. validateCredentials: orderFilePath-only path fails + throw-in-
+    handler; deleteUnwantedFiles subscribe/data race.
+
+WHY MISSED — the survey's seams prioritized: recent-commit classes
+(ENGG-3248 shapes) + FTP/GCS/pagination/pubsub. The misses cluster in
+deeper files: queue/utils, producers, models/datasources JSON_SET,
+back-populate — dirs the seam-scan didn't reach. Two misses are the
+SAME classes the survey proved elsewhere (JSON_SET, fastenere loop) —
+the sibling-sweep didn't re-fire inside this repo's files.
+
+SKILL GAP found: the survey report has no file-coverage ledger —
+which files/dirs were read vs skipped is invisible, so the reader
+can't tell a 60%-read survey from a 100%-read one. iter7: survey
+report carries a coverage map (read: N files/dirs list; skipped:
+list) — an honest scope bound like review's "Not checked".

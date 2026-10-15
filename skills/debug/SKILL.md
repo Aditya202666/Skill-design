@@ -50,6 +50,10 @@ Hunt the bugs, don't fix them:
    if fewer exist), ranked by severity. Each row: location, the
    mechanism in one line, the **evidence** (probe output or traced
    path — never a vibe), a suggested fix, and its confidence grade.
+   **The report ends with a coverage ledger**: files/dirs actually
+   read vs skipped — a 60%-read survey masquerading as complete is
+   worse than an honest partial (the reader can't see the un-scanned
+   surface). Skipped dirs carry a one-word reason.
 4. **Survey changes no code** — findings ship as a report; the
    suggested fix is a recommendation, not an edit. Fixes happen when
    the owner picks one and says "debug that" (Mode B) — or hands the
