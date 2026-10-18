@@ -25,7 +25,8 @@ design (see REPORT.md).
   teardown), `coder-competitive-rnd.md` (addyosmani/obra/karpathy/
   done-gates), `agent-failure-taxonomy.md` (trajectory studies —
   false premise 30.7% + spec neglect 14.9% of decisive errors),
-  `readability-principles.md` (Tidy First / Fowler / Google canon)
+  `readability-principles.md` (Tidy First / Fowler / Google canon),
+  `debug-skill-rnd.md`, `executor-skill-rnd.md`
 - `bench/` — the benchmark harness
   - `bench/items/<task>/` — fixture repos (`repo/`, per-arm
     `repo-<arm>/`), `task.md`, `change.diff`
@@ -33,8 +34,9 @@ design (see REPORT.md).
   - `bench/runs/` — collected run reports + `coder/tally.md`
   - `bench/replay-results.md` — review replays against the real MRs
 - Design/analysis docs at root: `design.md`, `coder-skill-plan.md`,
-  `gap-assessment*.md`, `REPORT.md`, `benchmark-report.md`,
-  `competitive-matrix.md`, `review-gaps-analysis*.md`
+  `executor-skill-plan.md`, `gap-assessment*.md`, `REPORT.md`,
+  `benchmark-report.md`, `competitive-matrix.md`,
+  `review-gaps-analysis*.md`
 
 ## Benchmark rules (learned the hard way)
 

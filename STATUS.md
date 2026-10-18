@@ -80,9 +80,12 @@ decide → plan → write → debug → review → test → describe → ship
 2. **GT hygiene** — move all ground truth out of the repo tree.
 3. **`plan` skill** — the #2 gap (multi-slice decomposition); builds
    when tickets outgrow Frame's scope.
-4. **`test` skill** — thin, infra-conditional.
-5. Ship checklist → fold into review's verdict tail.
-6. **Real-world cadence** — every real MR/debug gets logged as bench
+4. **`executor` skill** — spec→obligation coverage across domains;
+   plan + R&D done (`executor-skill-plan.md`,
+   `research/executor-skill-rnd.md`), bench fixtures next.
+5. **`test` skill** — thin, infra-conditional.
+6. Ship checklist → fold into review's verdict tail.
+7. **Real-world cadence** — every real MR/debug gets logged as bench
    data; every real miss becomes a named class.
 
 ## The honest summary
