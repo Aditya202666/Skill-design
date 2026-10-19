@@ -220,6 +220,8 @@ is found, fixed or not.
 
 - **`coder`** owns the fix-writing (contract, sweeps, fences).
 - **`review`** owns the fix-diff (hunts it like any change).
+- **`executor`** owns spec coverage — a fix verified against its
+  trigger can still leave stated requirements unreconciled.
 - This skill ends where the diff begins — and a fix that's really a
   feature (the "bug" was never intended behavior) escalates, it
   doesn't get coded.

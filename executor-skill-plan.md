@@ -252,3 +252,16 @@ the repo tree during runs. All existing bench rules apply.
    split only if it grows (review's precedent).
 7. **Rollout boundary lines** — one-liners for coder/review/debug
    Boundary sections at ship time (convention, cheap).
+
+## Decisions (2026-11-16)
+
+- Name: **`executor`** · Modes: **EXECUTE + RECONCILE** · Ledger:
+  **file + todos mirror** (file when the task can span compaction;
+  todos always mirror) · Global-rule backstop: **yes**.
+- Iron Law: `NO DONE CLAIM WITHOUT EVERY OBLIGATION MAPPED TO
+  EVIDENCE` (coder-consistent phrasing).
+- Built: `skills/executor/SKILL.md` (~195 lines, single file) —
+  synced live; boundary lines added to coder/debug/review.
+- Status: **built, unbenchmarked** — fixtures per §7 next; every
+  claim about its behavior gets a bench number or an "unverified"
+  tag.

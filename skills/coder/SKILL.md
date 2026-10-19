@@ -204,5 +204,8 @@ adjacent subset, not a restatement.
 - **Post-hoc hunting**: `review` owns the assembled diff. Review
   findings that were write-time misses come back here as worked
   examples — that's how this file sharpens.
+- **Spec coverage**: `executor` owns the obligation ledger — this
+  skill proves the lines are right; executor proves the ask was
+  covered.
 - **MR text claims**: `mr-description` owns the description's
   evidence bar.

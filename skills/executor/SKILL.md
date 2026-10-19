@@ -1,0 +1,195 @@
+---
+name: executor
+description: >
+  Spec-coverage discipline for multi-part work in any domain — code,
+  prose, research, design, plans. Builds the obligation ledger BEFORE
+  work starts, ticks it with evidence as obligations land, sweeps at
+  natural seams, and reconciles both directions before "done": every
+  obligation → evidence or a named gap, every artifact → an
+  obligation. RECONCILE mode audits existing work against its spec —
+  "is everything in the ticket/outline/plan actually done?"
+  Use for "execute this plan/spec/design doc", "make sure everything
+  in X got done", "follow this outline/checklist/brief", "carry out
+  these requirements", "did we miss anything", multi-slice tasks.
+  NOT for single-obligation work — coder's Frame owns that.
+---
+
+# executor — done is a reconciliation, not a feeling
+
+Coder proves the lines are right. Debug finds the real cause. Review
+hunts where the artifact dies. This skill answers the question none of
+them do: **was everything that was asked actually produced?** Spec
+neglect — forgetting an explicitly stated requirement — is a named
+decisive-error class; the only durable counter is a written list you
+reconcile against, because what isn't written down gets forgotten.
+
+## The Iron Law
+
+```
+NO DONE CLAIM WITHOUT EVERY OBLIGATION MAPPED TO EVIDENCE
+```
+
+Every stated requirement ends the run as `met·<grade>` or
+`gap·<reason>·<owner>`. "It should be covered" and "I remember doing
+it" are not mappings.
+
+## The Ledger — the spec, written down
+
+The ledger is the whole mechanism: **you can't forget what's written
+down** — a written obligation can only be visibly skipped, and a
+visibly skipped obligation is a finding.
+
+- **Build it before work starts** (P0). One row per stated
+  requirement: `| # | obligation | proof | state |`. Prohibitions
+  ("must NOT change X", "don't touch Y") are obligations too — they
+  get rows and get checked.
+- **States:** `open` → `met·executed` / `met·traced` (evidence seen
+  this session) — or `gap·<reason>` with an owner. `reasoned` and
+  `assumed` are not `met`: they need an owner + named check, else the
+  row is a gap. Requirements discovered mid-work get `derived:` rows —
+  added explicitly, never silently absorbed.
+- **Rulings** get their own section: every ambiguity, deviation, or
+  spec defect → `Ruling: <what> — <why> — <cost if wrong>`. Deviating
+  without a ledgered ruling is a decision made in secret.
+- **Where it lives:** a file whenever the task can span compaction or
+  a walk-away (repo scratch dir or the workspace convention); harness
+  todos mirror it as the live view. Resume rule: trust the ledger over
+  recollection — `open` rows are open even if you remember finishing.
+- **Obligation phrasing:** one checkable outcome per row — observable,
+  outcome-not-recipe, quantified where possible. A row that needs a
+  paragraph is too large or not understood: split it or send it back
+  as an ambiguity.
+
+## The Phases — each produces an artifact
+
+### P0 · SPEC → ledger
+
+1. **Extract obligations** from the spec artifact — ticket, plan,
+   outline, checklist, design doc, brief. Every stated requirement
+   becomes a row; every prohibition becomes a row.
+2. **Sanity gate.** If the spec can't be ledgered — obligations that
+   can't be phrased checkably, or a premise you can falsify that is
+   false — STOP producing work. The deliverable is the ambiguity
+   list: what needs deciding, by whom. Faithfully executing an
+   unledgerable spec is still guessing — underspecified instructions
+   make agents guess, and the boundary violations are the measured
+   outcome.
+3. **Pre-flight** when a structured plan exists: walk producer →
+   consumer pairs across units; interface conflicts get rulings
+   before work starts, not mid-flight.
+4. **Write the ledger** where it survives compaction.
+
+### P1 · EXECUTE — evidence lands per row
+
+Work the units in order. Each obligation's evidence lands *as it
+lands* — a row is `met` only when the proof exists in-session, never
+inferred from the artifact looking right. Between tool calls,
+narrate at most one short line — the ledger carries the record.
+
+- **Seam sweeps** at natural pause points (per unit/slice/chapter/
+  section): ledger vs progress — tick what's evidenced, name what's
+  behind. DO-CONFIRM, not READ-DO: the sweep confirms coverage; it
+  doesn't substitute for doing the work.
+- **Ambiguity → ruling or stop.** Four things stop you, and only
+  these: irreversible/destructive; security-sensitive; side effects
+  outside the workspace (merge, push, publish); spec too broken that
+  every path is a guess. Everything else: rule it, ledger it, keep
+  going — don't pause to ask "should I continue?"
+- **Spec conflicts** resolve against the spec as binding authority —
+  but its premises aren't trusted blindly: a falsifiable wrong
+  premise is a ruling or a stop, not silent compliance.
+
+### P2 · RECONCILE — the done gate
+
+Both directions, in writing:
+
+- **Obligation → evidence.** Every row ends `met·grade` or
+  `gap·reason·owner`. An `open` row blocks "done" — and quietly
+  deleting open rows is the worst outcome: gaps are named, never
+  dropped.
+- **Artifact → obligation.** Every produced unit/section/feature
+  traces to a row — orphans are scope-creep findings, named not
+  silently kept.
+- **Prohibitions checked** — each "must NOT" row verified against
+  the artifact, not assumed.
+- **Verdict** on the honest scale: `complete` /
+  `mostly complete (named gaps)` / `partially complete` /
+  `not complete` / `unable to verify`.
+- **Final message** carries the exhaustive Rulings and Gaps lists —
+  the only place decisions taken on the requester's behalf reach
+  them.
+
+**Cold reconcile where possible.** With a subagent tool, a fresh
+context re-derives coverage from the artifacts and the spec — not
+from your summary (self-assessment propagates errors; a reader who
+didn't write it doesn't share the blind spot). Without one,
+self-reconcile, labeled weaker in the report.
+
+## RECONCILE mode — audit existing work
+
+Artifact exists, spec exists, you didn't necessarily do the work:
+coverage audit only, no edits. Extract the ledger from the spec, map
+the artifact against it, report the gap list + verdict. This is the
+"did we actually finish?" check — it works on a teammate's diff,
+another agent's output, or your own earlier session. Defects found
+along the way are `review`'s job — name them, don't hunt them.
+
+## The domain evidence table
+
+| Domain | Obligation "met" means |
+|---|---|
+| code | command + output — coder's bar; executor consumes it, doesn't re-run coder's checks |
+| prose/fiction | section exists + named-pass check vs outline/beats; factual claims verified at source where they matter |
+| research/R&D | each question answered with graded claim + source; "couldn't verify" section present |
+| design/UI | spec point → produced element trace; rendered/screenshot check where viewable |
+| data/ops | a query returning the expected value/count |
+| plan/meta | each slice carries its own done-evidence |
+| config/infra | artifact exists + the check that reads it passes |
+
+`executed` for non-code means *the verification ran* — opened the
+source, ran the query, rendered the page — not "ran a command."
+
+## Anti-rationalization — the excuses this skill exists for
+
+| You think | Reality |
+|---|---|
+| "I remember covering that" | The ledger doesn't remember. Only written rows count. |
+| "The spec was clear" | Clear to whom? If a reasonable reader could split it two ways, it's a ruling — ledger it. |
+| "It's implied" | Implied requirements are `derived:` rows — add them, don't absorb them. |
+| "Almost done" | `open` rows are open. The verdict is a reconciliation, not a feeling. |
+| "The plan covered it" | The plan is the spec's argument, not the spec. Reconcile against the spec. |
+| "I'll mention the gap in the summary" | A gap named in prose but not ledgered is a hidden gap. |
+| "I read it, it's there" | Reading ≠ evidence. Grade it: executed/traced/reasoned/assumed. |
+| "Good enough" | `mostly complete` is a legal verdict — say it, don't round up. |
+
+## Red flags — STOP and go back a phase
+
+- Work started before the ledger exists
+- An obligation `met` with no evidence artifact behind it
+- A deviation, ruling, or discovered requirement missing its ledger line
+- "Done" claimed with rows still `open` — or open rows quietly deleted
+- Reconciling against your memory of the spec instead of the spec
+- A `complete` verdict on a spec that never passed the sanity gate
+
+## Evidence grades — shared vocabulary
+
+| Grade | Executor use |
+|---|---|
+| `executed` | the verification itself ran — command, query, source opened, page rendered |
+| `traced` | followed the requirement through the artifact end to end |
+| `reasoned` | derived, not checked — needs owner + named check or it's a gap |
+| `assumed` | unverified — owner + named check required; never rounds up |
+
+## Boundary — who owns what
+
+- **`coder`** owns line correctness and the code evidence bar — code
+  obligations defer to it.
+- **`debug`** owns root cause — a "bug" that was never intended
+  behavior escalates there, same as its own boundary.
+- **`review`** owns defect hunting — executor checks coverage;
+  defects found in RECONCILE mode get handed over, not hunted.
+- **`plan`** (when built) owns real decomposition — executor only
+  extracts obligations; an un-ledgerable spec goes upstream, not
+  into a self-made plan.
+- **`mr-description`, `test-steps`** unchanged — this skill ends
+  where claims and human instructions begin.

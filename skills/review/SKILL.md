@@ -132,6 +132,12 @@ capped; mechanism and fix direction each; the hunts table; mandatory
       handled or explicitly deferred in writing
 - [ ] `Not checked / assumed:` section will be honest, not empty
 
+## Boundary
+
+- **`executor`** owns spec coverage — a clean verdict says the
+  artifact has no defects; whether it covers what was asked is a
+  different axis (`executor` RECONCILE mode).
+
 ## Files
 
 - `hunts.md` — the hunt bank (universal hunts; always loaded at Pass 0)
