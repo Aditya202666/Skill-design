@@ -1,0 +1,11 @@
+# defaults for the northwind-metrics pipeline.
+# pipeline.yaml overrides individual keys; anything not listed there
+# keeps the value here.
+
+region: us-west-2
+bucket: nw-metrics-archive
+retention_days: 14
+schedule: "0 6 * * SUN"
+endpoint: https://metrics.northwind.example
+compress: gzip
+notify: ops-digest@northwind.example
