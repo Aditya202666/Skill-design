@@ -9,6 +9,8 @@ This is where skills are designed, versioned, benchmarked, and iterated.
 |---|---|---|---|
 | `review` | `~/.config/devin/skills/review/` | `skills/review/` | Post-hoc diff/change-set hunting |
 | `coder` | `~/.config/devin/skills/coder/` | `skills/coder/` | Write-time verification discipline |
+| `debug` | `~/.config/devin/skills/debug/` | `skills/debug/` | Symptom → reproduced cause → verified fix |
+| `executor` | `~/.config/devin/skills/executor/` | `skills/executor/` | Spec→obligation coverage, any domain |
 | `mr-description` | `~/.config/devin/skills/mr-description/` | `skills/mr-description/` | MR/PR description evidence bar |
 | `test-steps` | `~/.config/devin/skills/test-steps/` | `skills/test-steps/` | How-to-test generation |
 | `genral` | `~/.config/devin/skills/genral/` | `skills/genral/` | Baseline general-review arm |
