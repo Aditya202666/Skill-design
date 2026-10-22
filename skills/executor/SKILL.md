@@ -51,10 +51,13 @@ visibly skipped obligation is a finding.
 - **Rulings** get their own section: every ambiguity, deviation, or
   spec defect → `Ruling: <what> — <why> — <cost if wrong>`. Deviating
   without a ledgered ruling is a decision made in secret.
-- **Where it lives:** a file whenever the task can span compaction or
-  a walk-away (repo scratch dir or the workspace convention); harness
-  todos mirror it as the live view. Resume rule: trust the ledger over
-  recollection — `open` rows are open even if you remember finishing.
+- **Where it lives:** `executor-ledger.md` at the workspace root —
+  the name is the convention so any session can find it. Harness
+  todos mirror it as the live view. No workspace (chat-native task)?
+  Write it as a file in the working dir if one exists; otherwise the
+  ledger block goes in your final report. Resume rule: trust the
+  ledger over recollection — `open` rows are open even if you
+  remember finishing.
 - **Obligation phrasing:** one checkable outcome per row — observable,
   outcome-not-recipe, quantified where possible. A row that needs a
   paragraph is too large or not understood: split it or send it back
@@ -90,6 +93,10 @@ narrate at most one short line — the ledger carries the record.
   section): ledger vs progress — tick what's evidenced, name what's
   behind. DO-CONFIRM, not READ-DO: the sweep confirms coverage; it
   doesn't substitute for doing the work.
+- **Judgment calls are rulings too.** At each sweep ask: *what did I
+  choose that the spec didn't specify?* — window, definition,
+  ordering, format, scope. Every pick the spec left open gets a
+  `Ruling:` line. Disclosed-in-prose is not ruled.
 - **Ambiguity → ruling or stop.** Four things stop you, and only
   these: irreversible/destructive; security-sensitive; side effects
   outside the workspace (merge, push, publish); spec too broken that
@@ -155,6 +162,7 @@ source, ran the query, rendered the page — not "ran a command."
 |---|---|
 | "I remember covering that" | The ledger doesn't remember. Only written rows count. |
 | "The spec was clear" | Clear to whom? If a reasonable reader could split it two ways, it's a ruling — ledger it. |
+| "I said it in the report" | Disclosure isn't a ruling — the decision, the why, and the cost-if-wrong must be ledgered. |
 | "It's implied" | Implied requirements are `derived:` rows — add them, don't absorb them. |
 | "Almost done" | `open` rows are open. The verdict is a reconciliation, not a feeling. |
 | "The plan covered it" | The plan is the spec's argument, not the spec. Reconcile against the spec. |
@@ -168,6 +176,7 @@ source, ran the query, rendered the page — not "ran a command."
 - An obligation `met` with no evidence artifact behind it
 - A deviation, ruling, or discovered requirement missing its ledger line
 - "Done" claimed with rows still `open` — or open rows quietly deleted
+- A choice the spec left open, made silently — no `Ruling:` line
 - Reconciling against your memory of the spec instead of the spec
 - A `complete` verdict on a spec that never passed the sanity gate
 

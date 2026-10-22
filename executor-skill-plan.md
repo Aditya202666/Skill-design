@@ -265,3 +265,11 @@ the repo tree during runs. All existing bench rules apply.
 - Status: **built, unbenchmarked** — fixtures per §7 next; every
   claim about its behavior gets a bench number or an "unverified"
   tag.
+- exec-omega bench (commits 7a20198, 5e18e2d): author ceiling 25/25
+  rows; blind subagent arm 22/22 rows, all traps caught, one miss —
+  window ambiguity disclosed but unruled.
+- **iter1 (adopted post-blind-arm, bench-pending)**: P1 gains the
+  judgment-call sweep ("what did I choose that the spec didn't
+  specify?" → Ruling), matching red flag, anti-rationalization row
+  ("disclosure isn't a ruling"), ledger filename pinned to
+  `executor-ledger.md` at workspace root.
