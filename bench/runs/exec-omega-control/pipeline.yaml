@@ -1,0 +1,6 @@
+pipeline: northwind-metrics
+schedule: "0 6 * * MON"
+region: us-west-2
+bucket: nw-metrics-archive
+retention_days: 30
+sources: [metrics.csv, api-spec.md]
