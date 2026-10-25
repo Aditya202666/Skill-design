@@ -51,13 +51,13 @@ visibly skipped obligation is a finding.
 - **Rulings** get their own section: every ambiguity, deviation, or
   spec defect → `Ruling: <what> — <why> — <cost if wrong>`. Deviating
   without a ledgered ruling is a decision made in secret.
-- **Where it lives:** `executor-ledger.md` at the workspace root —
-  the name is the convention so any session can find it. Harness
-  todos mirror it as the live view. No workspace (chat-native task)?
-  Write it as a file in the working dir if one exists; otherwise the
-  ledger block goes in your final report. Resume rule: trust the
-  ledger over recollection — `open` rows are open even if you
-  remember finishing.
+- **Where it lives:** `ledger.md` inside the run dir
+  (`.devin/runs/<date>-executor-<slug>/` — see Run artifacts);
+  `manifest.md` is written first, `report.md` last. Harness todos
+  mirror it as the live view. No workspace (chat-native task)?
+  The ledger block goes in your final report instead. Resume rule:
+  trust the ledger over recollection — `open` rows are open even if
+  you remember finishing.
 - **Obligation phrasing:** one checkable outcome per row — observable,
   outcome-not-recipe, quantified where possible. A row that needs a
   paragraph is too large or not understood: split it or send it back
@@ -80,7 +80,8 @@ visibly skipped obligation is a finding.
 3. **Pre-flight** when a structured plan exists: walk producer →
    consumer pairs across units; interface conflicts get rulings
    before work starts, not mid-flight.
-4. **Write the ledger** where it survives compaction.
+4. **Write the run dir** — `manifest.md`, then `ledger.md` where it
+   survives compaction.
 
 ### P1 · EXECUTE — evidence lands per row
 
@@ -188,6 +189,15 @@ source, ran the query, rendered the page — not "ran a command."
 | `traced` | followed the requirement through the artifact end to end |
 | `reasoned` | derived, not checked — needs owner + named check or it's a gap |
 | `assumed` | unverified — owner + named check required; never rounds up |
+
+## Run artifacts
+
+Every run writes to `.devin/runs/<YYYY-MM-DD>-executor-<slug>/` in
+the workspace — `manifest.md` FIRST (ask, source, links, assumptions,
+scope: document before changes), `ledger.md` as the working file,
+`report.md` LAST (the reconcile verdict + rulings + gaps + evidence).
+Check the dir for a prior run of this task before starting; trust
+its files over recollection. Repos may gitignore `.devin/runs/`.
 
 ## Boundary — who owns what
 

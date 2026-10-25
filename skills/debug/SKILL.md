@@ -216,6 +216,15 @@ is found, fixed or not.
 | `reasoned` | theory — hypotheses start here and must move up or die |
 | `assumed` | an unchecked belief — owns an owner + named check |
 
+## Run artifacts
+
+Every run writes to `.devin/runs/<YYYY-MM-DD>-debug-<slug>/` in the
+workspace — `manifest.md` FIRST (symptom, trigger, links, assumptions,
+scope), the trigger artifact and `coverage.md` as working files,
+`report.md` LAST (verdict + evidence + coverage ledger). Check the
+dir for a prior run of this task before starting; trust its files
+over recollection. Repos may gitignore `.devin/runs/`.
+
 ## Boundary
 
 - **`coder`** owns the fix-writing (contract, sweeps, fences).

@@ -132,6 +132,15 @@ capped; mechanism and fix direction each; the hunts table; mandatory
       handled or explicitly deferred in writing
 - [ ] `Not checked / assumed:` section will be honest, not empty
 
+## Run artifacts
+
+Every run writes to `.devin/runs/<YYYY-MM-DD>-review-<slug>/` in the
+workspace — `manifest.md` FIRST (scope, diff pointer, links,
+assumptions), `hunt-table.md` when hunts exceed response size,
+`report.md` LAST (findings per `output.md` + verdict + not-checked).
+Check the dir for a prior run of this task before starting; trust
+its files over recollection. Repos may gitignore `.devin/runs/`.
+
 ## Boundary
 
 - **`executor`** owns spec coverage — a clean verdict says the

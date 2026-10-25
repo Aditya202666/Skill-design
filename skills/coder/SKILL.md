@@ -197,6 +197,15 @@ adjacent subset, not a restatement.
 | `reasoned` | derived from knowledge — **not acceptable** when the artifact is reachable |
 | `assumed` | unverified — requires an owner and a named check |
 
+## Run artifacts
+
+Every run writes to `.devin/runs/<YYYY-MM-DD>-coder-<slug>/` in the
+workspace — `manifest.md` FIRST (ask, source, links, assumptions,
+scope: document before changes), `report.md` LAST (evidence tiers +
+what wasn't checked + risks). Check the dir for a prior run of this
+task before starting; trust its files over recollection. Repos may
+gitignore `.devin/runs/`.
+
 ## Boundary — who owns what
 
 - **Scope and minimality**: ponytail's rules own the size argument;
