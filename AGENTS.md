@@ -36,8 +36,9 @@ design (see REPORT.md).
   - `bench/runs/` — collected run reports + `coder/tally.md`
   - `bench/replay-results.md` — review replays against the real MRs
 - Design/analysis docs at root: `design.md`, `coder-skill-plan.md`,
-  `executor-skill-plan.md`, `gap-assessment*.md`, `REPORT.md`,
-  `benchmark-report.md`, `competitive-matrix.md`,
+  `executor-skill-plan.md`, `run-artifacts-convention.md` (`.devin/runs/`
+  manifest/report convention for verification skills), `gap-assessment*.md`,
+  `REPORT.md`, `benchmark-report.md`, `competitive-matrix.md`,
   `review-gaps-analysis*.md`
 
 ## Benchmark rules (learned the hard way)
