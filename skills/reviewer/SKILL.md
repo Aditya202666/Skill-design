@@ -143,9 +143,9 @@ its files over recollection. Repos may gitignore `.devin/runs/`.
 
 ## Boundary
 
-- **`reconciler`** owns spec coverage — a clean verdict says the
+- **`executor-reconciler`** owns spec coverage — a clean verdict says the
   artifact has no defects; whether it covers what was asked is a
-  different axis (`reconciler`).
+  different axis (`executor-reconciler`).
 
 ## Files
 

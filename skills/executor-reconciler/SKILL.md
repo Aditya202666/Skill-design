@@ -1,5 +1,5 @@
 ---
-name: reconciler
+name: executor-reconciler
 description: >
   Coverage audit — checks whether existing work actually delivered
   what its spec/plan/outline/brief asked for, in any domain. Extracts
@@ -11,7 +11,7 @@ description: >
   your own earlier work, a teammate's output, or another agent's.
 ---
 
-# reconciler — was everything asked actually produced?
+# executor-reconciler — was everything asked actually produced?
 
 The audit arm of spec coverage: an artifact exists, a spec exists,
 you didn't necessarily do the work — map one against the other and
@@ -74,7 +74,7 @@ source, ran the query — not "ran a command."
 
 ## Run artifacts
 
-Every run writes to `.devin/runs/<YYYY-MM-DD>-reconciler-<slug>/` in
+Every run writes to `.devin/runs/<YYYY-MM-DD>-executor-reconciler-<slug>/` in
 the workspace — `manifest.md` FIRST (spec pointer, artifact pointer,
 links, assumptions), `ledger.md` as the working file (obligation rows
 + evidence found), `report.md` LAST (gap list + verdict + orphans).
@@ -85,7 +85,7 @@ you don't fix. Repos may gitignore `.devin/runs/`.
 
 - **`executor`** owns executing a spec forward — this skill audits
   backward; it never produces the artifact.
-- **`reviewer`** owns defect hunting — reconciler checks coverage;
+- **`reviewer`** owns defect hunting — executor-reconciler checks coverage;
   defects found get handed over.
 - **`debugger-deep`** owns root cause — a "bug" that was never
   intended behavior escalates there.

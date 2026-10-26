@@ -192,7 +192,7 @@ trust its files over recollection. Repos may gitignore `.devin/runs/`.
 
 - **`coder`** owns the fix-writing (contract, sweeps, fences).
 - **`reviewer`** owns the fix-diff (hunts it like any change).
-- **`executor`/`reconciler`** own spec coverage — a fix verified
+- **`executor`/`executor-reconciler`** own spec coverage — a fix verified
   against its trigger can still leave stated requirements
   unreconciled.
 - This skill ends where the diff begins — and a fix that's really a

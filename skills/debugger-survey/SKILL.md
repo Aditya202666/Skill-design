@@ -80,4 +80,4 @@ Repos may gitignore `.devin/runs/`.
 - **`coder`** owns how fixes get written once one is picked.
 - **`reviewer`** owns defect-hunting a diff — a survey hunts the
   whole repo's health, reviewer hunts a change.
-- **`executor`/`reconciler`** own spec coverage — orthogonal axis.
+- **`executor`/`executor-reconciler`** own spec coverage — orthogonal axis.

@@ -7,7 +7,7 @@ description: >
   natural seams, and reconciles both directions before "done": every
   obligation → evidence or a named gap, every artifact → an
   obligation. For auditing existing work against its spec, use
-  `reconciler`.
+  `executor-reconciler`.
   Use for "execute this plan/spec/design doc", "make sure everything
   in X got done", "follow this outline/checklist/brief", "carry out
   these requirements", "did we miss anything", multi-slice tasks.
@@ -133,10 +133,10 @@ from your summary (self-assessment propagates errors; a reader who
 didn't write it doesn't share the blind spot). Without one,
 self-reconcile, labeled weaker in the report.
 
-## Auditing existing work → `reconciler`
+## Auditing existing work → `executor-reconciler`
 
 Coverage audits on artifacts you didn't produce belong to the
-`reconciler` skill — same ledger discipline, read-only direction.
+`executor-reconciler` skill — same ledger discipline, read-only direction.
 
 ## The domain evidence table
 
@@ -203,8 +203,8 @@ its files over recollection. Repos may gitignore `.devin/runs/`.
   intended behavior escalates there, same as its own boundary.
 - **`reviewer`** owns defect hunting — executor checks coverage;
   defects found get handed over, not hunted.
-- **`reconciler`** owns coverage audits on existing work — executor
-  runs the spec forward; reconciler checks it backward.
+- **`executor-reconciler`** owns coverage audits on existing work — executor
+  runs the spec forward; executor-reconciler checks it backward.
 - **`plan`** (when built) owns real decomposition — executor only
   extracts obligations; an un-ledgerable spec goes upstream, not
   into a self-made plan.

@@ -20,7 +20,7 @@ decide → plan → write → debug → review → test → describe → ship
 | `debugger-survey` | Repo bug hunt: ≥5 graded findings, probe-backed, zero edits | Iron Law + seams + coverage ledger | Same evidence as legacy `debug` survey arm: 23 graded findings on dw-bulk-saver incl. the `domain_id.` typo on master |
 | `debugger-deep` | Symptom→reproduced-cause→verified-fix; multi-cause loop | Iron Law + triage + 6 symptom classes + cross-boundary + P0–P5 | Fixture 5/5 (tie w/ control on detection, won on discipline); real-repo: found+verified a live unbounded pagination bug |
 | `executor` | Spec→obligation coverage in any domain, execute forward: ledger-before-work, evidence-per-row, seam sweeps, rulings, bidirectional reconcile | Iron Law + ledger + P0/P1/P2 + domain evidence table | exec-omega ×3 arms: author 25/25, blind 22/22, blind-v2 27/27 rows; **control matched on artifact outcomes — zero silent drops; value = process durability/auditability, not single-shot correctness** |
-| `reconciler` | Coverage audit — was everything the spec asked actually produced; read-only gap list + verdict | Iron Law + ledger-extract + domain evidence table + rulings | Built on executor's RECONCILE mode; unbenchmarked |
+| `executor-reconciler` | Coverage audit — was everything the spec asked actually produced; read-only gap list + verdict | Iron Law + ledger-extract + domain evidence table + rulings | Built on executor's RECONCILE mode; unbenchmarked |
 | `mr-description` | Claim-text evidence bar | TLDR + sections + evidence-grade per claim | In production use on the MRs |
 | `test-steps` | Human-verification instructions | Level 1–3 formats | In use |
 | `genral` | Baseline review arm | — | Kept as the honest baseline |
@@ -83,10 +83,10 @@ decide → plan → write → debug → review → test → describe → ship
 2. **GT hygiene** — move all ground truth out of the repo tree.
 3. **`plan` skill** — the #2 gap (multi-slice decomposition); builds
    when tickets outgrow Frame's scope.
-4. **`executor`/`reconciler` skills** — built + live; exec-omega
-   benched ×3 (author ceiling, blind arm, blind-v2 post-iter1,
-   control matched outcomes). Open: harder outcome-trap fixture,
-   iter2 candidate (P0 ambiguity scan), reconciler bench.
+4. **`executor`/`executor-reconciler` skills** — built + live;
+   exec-omega benched ×3 (author ceiling, blind arm, blind-v2
+   post-iter1, control matched outcomes). Open: harder outcome-trap
+   fixture, iter2 candidate (P0 ambiguity scan), reconciler bench.
 5. **`test` skill** — thin, infra-conditional.
 6. Ship checklist → fold into review's verdict tail.
 7. **Real-world cadence** — every real MR/debug gets logged as bench

@@ -213,7 +213,7 @@ gitignore `.devin/runs/`.
 - **Post-hoc hunting**: `review` owns the assembled diff. Review
   findings that were write-time misses come back here as worked
   examples — that's how this file sharpens.
-- **Spec coverage**: `executor`/`reconciler` own the obligation
+- **Spec coverage**: `executor`/`executor-reconciler` own the obligation
   ledger — this skill proves the lines are right; they prove the ask
   was covered and audited.
 - **MR text claims**: `mr-description` owns the description's
