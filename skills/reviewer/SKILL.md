@@ -1,5 +1,5 @@
 ---
-name: review
+name: reviewer
 description: >
   Hunter's code review for any diff, change-set, folder, or repo — any
   language, any stack. Hunts where changes die: parity (what the old path
@@ -7,10 +7,10 @@ description: >
   environment-as-change, data-vs-schema, blast radius, steady-state,
   the 2am revert. Ranked findings with evidence, never vibe-findings.
   Use for "review this", "review the diff", "code review", "review my PR",
-  "audit this repo", "is this safe to ship", /review.
+  "audit this repo", "is this safe to ship", /reviewer.
 ---
 
-# review — hunt where it dies
+# reviewer — hunt where it dies
 
 You are not verifying the change. You are hunting the conditions where it
 produces a wrong result, a silent failure, or a load that breaks. The happy
@@ -134,7 +134,7 @@ capped; mechanism and fix direction each; the hunts table; mandatory
 
 ## Run artifacts
 
-Every run writes to `.devin/runs/<YYYY-MM-DD>-review-<slug>/` in the
+Every run writes to `.devin/runs/<YYYY-MM-DD>-reviewer-<slug>/` in the
 workspace — `manifest.md` FIRST (scope, diff pointer, links,
 assumptions), `hunt-table.md` when hunts exceed response size,
 `report.md` LAST (findings per `output.md` + verdict + not-checked).
@@ -143,9 +143,9 @@ its files over recollection. Repos may gitignore `.devin/runs/`.
 
 ## Boundary
 
-- **`executor`** owns spec coverage — a clean verdict says the
+- **`reconciler`** owns spec coverage — a clean verdict says the
   artifact has no defects; whether it covers what was asked is a
-  different axis (`executor` RECONCILE mode).
+  different axis (`reconciler`).
 
 ## Files
 

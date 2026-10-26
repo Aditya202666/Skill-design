@@ -1,18 +1,15 @@
 ---
-name: debug
+name: debugger-deep
 description: >
-  Systematic debugging — two modes. SURVEY (default): hunt the repo's
-  top bugs with real evidence — a catalog of locations, mechanisms,
-  probe-backed proof, and suggested fixes; never edits code. DEEP
-  (a specific issue is given): symptom → trigger artifact → bisect →
-  hypothesis with falsifiable prediction → fix every contributing
-  cause → verify the same trigger moves. Use for "debug this",
-  "it's broken", "why is this failing/slow/expensive", "find the
-  bugs", "this regressed", pain-area investigation (latency, cost,
-  data loss, hot paths, leaks).
+  Root-cause debugging for a specific issue — symptom → trigger
+  artifact → bisect → hypothesis with falsifiable prediction → fix
+  every contributing cause → verify the same trigger moves. Use for
+  "debug this", "it's broken", "why is this failing/slow/expensive",
+  "this regressed", "fix the empty-file bug". Survey-style repo hunts
+  (no named issue) belong to debugger-survey.
 ---
 
-# debug — cause before cure
+# debugger-deep — cause before cure
 
 Coder governs how fixes get written. This governs what the fix should
 be: a fix you can't watch fix the trigger is a guess that shipped.
@@ -29,41 +26,7 @@ you can't prove the fix, only assert it.
 
 ## The Phases — each produces an artifact
 
-### P−1 · TRIAGE — two modes, pick by what you were given
-
-**Mode A — SURVEY (default: "debug this", a repo, no named issue).**
-Hunt the bugs, don't fix them:
-
-1. **Run the repo's own signals** — tests, health checks, lint,
-   entry-point smoke run. A failing test IS a reproduced symptom.
-2. **Probe the seams** — recent changes, error paths, the risky
-   patterns (loops, callbacks, string-vs-type, mutation, pagination,
-   serialization). Scratch probes are allowed and encouraged —
-   execute, don't just read. The seams that produce outages:
-   liveness-vs-work (pod healthy, queue dead — listeners that never
-   started, consumers that never subscribed), cursor discipline
-   (bookmark moved before work confirmed, boundary skips), lifecycle
-   order (singleton before connect, missing 'error' listener,
-   restart-once watchers), unbounded outbound calls (no timeout),
-   and un-lived messages (no ack/nack/done).
-3. **Deliver the catalog** — at least the top 5 real findings (or all
-   if fewer exist), ranked by severity. Each row: location, the
-   mechanism in one line, the **evidence** (probe output or traced
-   path — never a vibe), a suggested fix, and its confidence grade.
-   **The report ends with a coverage ledger**: files/dirs actually
-   read vs skipped — a 60%-read survey masquerading as complete is
-   worse than an honest partial (the reader can't see the un-scanned
-   surface). Skipped dirs carry a one-word reason.
-4. **Survey changes no code** — findings ship as a report; the
-   suggested fix is a recommendation, not an edit. Fixes happen when
-   the owner picks one and says "debug that" (Mode B) — or hands the
-   catalog to `review` for a full audit pass.
-5. **Never invent findings** — a clean repo reports clean. Fewer than
-   5 verified > 5 padded.
-
-**Mode B — DEEP (a specific symptom/issue is given: "debug the
-empty-file bug", "why does X crash").** The full pipeline below — and
-one issue can be **multi-cause**: enumerate the contributing causes,
+One issue can be **multi-cause**: enumerate the contributing causes,
 verify each independently; a fix that silences cause #1 while #2
 still fires is a partial fix.
 
@@ -174,8 +137,8 @@ design before stacking hypothesis #4.
 
 Re-run the exact trigger artifact unchanged. It must fail on the old
 code and pass on the new — both directions. Then the blast-radius
-question: did the fix break a neighbor? That's the `review` handoff —
-a fix-diff gets reviewed like any change.
+question: did the fix break a neighbor? That's the `reviewer` handoff
+— a fix-diff gets reviewed like any change.
 
 "If you didn't fix it, it ain't fixed" — a symptom that went quiet
 without a mechanism is a bug that will return at the worst time.
@@ -218,19 +181,20 @@ is found, fixed or not.
 
 ## Run artifacts
 
-Every run writes to `.devin/runs/<YYYY-MM-DD>-debug-<slug>/` in the
-workspace — `manifest.md` FIRST (symptom, trigger, links, assumptions,
-scope), the trigger artifact and `coverage.md` as working files,
-`report.md` LAST (verdict + evidence + coverage ledger). Check the
-dir for a prior run of this task before starting; trust its files
-over recollection. Repos may gitignore `.devin/runs/`.
+Every run writes to `.devin/runs/<YYYY-MM-DD>-debugger-deep-<slug>/`
+in the workspace — `manifest.md` FIRST (symptom, trigger, links,
+assumptions, scope), the trigger artifact and `coverage.md` as
+working files, `report.md` LAST (verdict + evidence + coverage
+ledger). Check the dir for a prior run of this task before starting;
+trust its files over recollection. Repos may gitignore `.devin/runs/`.
 
 ## Boundary
 
 - **`coder`** owns the fix-writing (contract, sweeps, fences).
-- **`review`** owns the fix-diff (hunts it like any change).
-- **`executor`** owns spec coverage — a fix verified against its
-  trigger can still leave stated requirements unreconciled.
+- **`reviewer`** owns the fix-diff (hunts it like any change).
+- **`executor`/`reconciler`** own spec coverage — a fix verified
+  against its trigger can still leave stated requirements
+  unreconciled.
 - This skill ends where the diff begins — and a fix that's really a
   feature (the "bug" was never intended behavior) escalates, it
   doesn't get coded.

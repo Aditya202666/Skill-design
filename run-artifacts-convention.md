@@ -5,10 +5,11 @@ trail inside the workspace. Purpose: debugging, audit, resume,
 cross-skill traceability — and the same anti-forgetting mechanism as
 the executor ledger: **what isn't written down gets forgotten.**
 
-Scope: `review`, `coder`, `debug`, `executor`. Text-producing skills
-(`mr-description`, `test-steps`) stay response-only — their output IS
-the deliverable. `ponytail` is a mode overlay, exempt. `genral` is a
-bench arm, exempt.
+Scope: `reviewer`, `coder`, `debugger-survey`, `debugger-deep`,
+`executor`, `reconciler`. Text-producing skills (`mr-description`,
+`test-steps`) stay response-only — their output IS the deliverable.
+`ponytail` is a mode overlay, exempt. `genral` is a bench arm,
+exempt.
 
 ## Layout
 
@@ -63,8 +64,10 @@ every run greppable: `grep -r "verdict:" .devin/runs/`.
 | Skill | Working artifact(s) in run dir |
 |---|---|
 | executor | `ledger.md` (obligation rows, rulings, gaps) |
-| debug | trigger artifact path, `coverage.md` (survey coverage ledger) |
-| review | `hunt-table.md` (when hunts exceed response size) |
+| reconciler | `ledger.md` (obligation rows + evidence found) |
+| debugger-deep | trigger artifact path, `coverage.md` |
+| debugger-survey | `coverage.md` (coverage ledger + probe notes) |
+| reviewer | `hunt-table.md` (when hunts exceed response size) |
 | coder | none required — manifest + report suffice |
 
 ## Resume rule

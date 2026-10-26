@@ -6,8 +6,8 @@ description: >
   work starts, ticks it with evidence as obligations land, sweeps at
   natural seams, and reconciles both directions before "done": every
   obligation → evidence or a named gap, every artifact → an
-  obligation. RECONCILE mode audits existing work against its spec —
-  "is everything in the ticket/outline/plan actually done?"
+  obligation. For auditing existing work against its spec, use
+  `reconciler`.
   Use for "execute this plan/spec/design doc", "make sure everything
   in X got done", "follow this outline/checklist/brief", "carry out
   these requirements", "did we miss anything", multi-slice tasks.
@@ -133,14 +133,10 @@ from your summary (self-assessment propagates errors; a reader who
 didn't write it doesn't share the blind spot). Without one,
 self-reconcile, labeled weaker in the report.
 
-## RECONCILE mode — audit existing work
+## Auditing existing work → `reconciler`
 
-Artifact exists, spec exists, you didn't necessarily do the work:
-coverage audit only, no edits. Extract the ledger from the spec, map
-the artifact against it, report the gap list + verdict. This is the
-"did we actually finish?" check — it works on a teammate's diff,
-another agent's output, or your own earlier session. Defects found
-along the way are `review`'s job — name them, don't hunt them.
+Coverage audits on artifacts you didn't produce belong to the
+`reconciler` skill — same ledger discipline, read-only direction.
 
 ## The domain evidence table
 
@@ -203,10 +199,12 @@ its files over recollection. Repos may gitignore `.devin/runs/`.
 
 - **`coder`** owns line correctness and the code evidence bar — code
   obligations defer to it.
-- **`debug`** owns root cause — a "bug" that was never intended
-  behavior escalates there, same as its own boundary.
-- **`review`** owns defect hunting — executor checks coverage;
-  defects found in RECONCILE mode get handed over, not hunted.
+- **`debugger-deep`** owns root cause — a "bug" that was never
+  intended behavior escalates there, same as its own boundary.
+- **`reviewer`** owns defect hunting — executor checks coverage;
+  defects found get handed over, not hunted.
+- **`reconciler`** owns coverage audits on existing work — executor
+  runs the spec forward; reconciler checks it backward.
 - **`plan`** (when built) owns real decomposition — executor only
   extracts obligations; an un-ledgerable spec goes upstream, not
   into a self-made plan.

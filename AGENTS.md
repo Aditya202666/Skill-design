@@ -7,10 +7,12 @@ This is where skills are designed, versioned, benchmarked, and iterated.
 
 | Skill | Lives at (live) | Versioned copy | Owns |
 |---|---|---|---|
-| `review` | `~/.config/devin/skills/review/` | `skills/review/` | Post-hoc diff/change-set hunting |
+| `reviewer` | `~/.config/devin/skills/reviewer/` | `skills/reviewer/` | Post-hoc diff/change-set hunting |
 | `coder` | `~/.config/devin/skills/coder/` | `skills/coder/` | Write-time verification discipline |
-| `debug` | `~/.config/devin/skills/debug/` | `skills/debug/` | Symptom → reproduced cause → verified fix |
-| `executor` | `~/.config/devin/skills/executor/` | `skills/executor/` | Spec→obligation coverage, any domain |
+| `debugger-survey` | `~/.config/devin/skills/debugger-survey/` | `skills/debugger-survey/` | Repo bug catalog, read-only |
+| `debugger-deep` | `~/.config/devin/skills/debugger-deep/` | `skills/debugger-deep/` | Symptom → reproduced cause → verified fix |
+| `executor` | `~/.config/devin/skills/executor/` | `skills/executor/` | Spec→obligation coverage, execute forward |
+| `reconciler` | `~/.config/devin/skills/reconciler/` | `skills/reconciler/` | Coverage audit — was everything asked produced |
 | `mr-description` | `~/.config/devin/skills/mr-description/` | `skills/mr-description/` | MR/PR description evidence bar |
 | `test-steps` | `~/.config/devin/skills/test-steps/` | `skills/test-steps/` | How-to-test generation |
 | `genral` | `~/.config/devin/skills/genral/` | `skills/genral/` | Baseline general-review arm |

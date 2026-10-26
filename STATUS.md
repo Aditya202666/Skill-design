@@ -16,9 +16,11 @@ decide → plan → write → debug → review → test → describe → ship
 | Skill | Owns | Shape | Verified |
 |---|---|---|---|
 | `coder` | Write-time discipline: contract-before-code, failure paths, sweeps, guard-firing, fences, lifecycle/boundary (check 9), clean-code shape | Iron Law + Frame + 9 checks + Shape + Done Gate | 30+ bench runs; every planted class caught; omega 11/11 (in-session, author-biased); the only arm to never miss a scope-sweep or write a blind detector |
-| `review` | Post-change hunting: 19 hunt classes (D-4 cursor, side-effect-readers, liveness, silent-wipe, lockout, config-vs-reality, lifecycle js-ts block), BLUF output | 6 passes, hunt bank, BLUF verdict→index→findings→coverage | Benchmarked 104 runs vs 3 arms — ties on catch rate, wins on coverage/evidence/consistency; new hunts verified firing on mr-149 replay |
-| `debug` | Symptom→reproduced-cause→verified-fix; survey mode catalogs ≥5 graded findings without touching code | Iron Law + triage + 6 symptom classes + cross-boundary + P0–P5 + multi-cause loop | Fixture 5/5 (tie w/ control on detection, won on discipline); real-repo: found+verified a live unbounded pagination bug; survey: 23 graded findings on dw-bulk-saver incl. the `domain_id.` typo on master |
-| `executor` | Spec→obligation coverage in any domain: ledger-before-work, evidence-per-row, seam sweeps, rulings, bidirectional reconcile; EXECUTE + RECONCILE modes | Iron Law + ledger + P0/P1/P2 + domain evidence table | exec-omega ×3 arms: author 25/25, blind 22/22, blind-v2 27/27 rows; **control matched on artifact outcomes — zero silent drops; executor value = process durability/auditability, not single-shot correctness. Fixture needs harder outcome-traps to discriminate** |
+| `reviewer` | Post-change hunting: 19 hunt classes (D-4 cursor, side-effect-readers, liveness, silent-wipe, lockout, config-vs-reality, lifecycle js-ts block), BLUF output | 6 passes, hunt bank, BLUF verdict→index→findings→coverage | Benchmarked 104 runs vs 3 arms — ties on catch rate, wins on coverage/evidence/consistency; new hunts verified firing on mr-149 replay |
+| `debugger-survey` | Repo bug hunt: ≥5 graded findings, probe-backed, zero edits | Iron Law + seams + coverage ledger | Same evidence as legacy `debug` survey arm: 23 graded findings on dw-bulk-saver incl. the `domain_id.` typo on master |
+| `debugger-deep` | Symptom→reproduced-cause→verified-fix; multi-cause loop | Iron Law + triage + 6 symptom classes + cross-boundary + P0–P5 | Fixture 5/5 (tie w/ control on detection, won on discipline); real-repo: found+verified a live unbounded pagination bug |
+| `executor` | Spec→obligation coverage in any domain, execute forward: ledger-before-work, evidence-per-row, seam sweeps, rulings, bidirectional reconcile | Iron Law + ledger + P0/P1/P2 + domain evidence table | exec-omega ×3 arms: author 25/25, blind 22/22, blind-v2 27/27 rows; **control matched on artifact outcomes — zero silent drops; value = process durability/auditability, not single-shot correctness** |
+| `reconciler` | Coverage audit — was everything the spec asked actually produced; read-only gap list + verdict | Iron Law + ledger-extract + domain evidence table + rulings | Built on executor's RECONCILE mode; unbenchmarked |
 | `mr-description` | Claim-text evidence bar | TLDR + sections + evidence-grade per claim | In production use on the MRs |
 | `test-steps` | Human-verification instructions | Level 1–3 formats | In use |
 | `genral` | Baseline review arm | — | Kept as the honest baseline |
@@ -81,11 +83,10 @@ decide → plan → write → debug → review → test → describe → ship
 2. **GT hygiene** — move all ground truth out of the repo tree.
 3. **`plan` skill** — the #2 gap (multi-slice decomposition); builds
    when tickets outgrow Frame's scope.
-4. **`executor` skill** — built + live; exec-omega fixture benched
-   twice (author ceiling 25/25, blind arm 22/22 + one unruled
-   ambiguity). Open: control arm, candidate iter (judgment-call
-   sweep → rulings), remaining fixtures (interface-conflict,
-   pure non-code domains).
+4. **`executor`/`reconciler` skills** — built + live; exec-omega
+   benched ×3 (author ceiling, blind arm, blind-v2 post-iter1,
+   control matched outcomes). Open: harder outcome-trap fixture,
+   iter2 candidate (P0 ambiguity scan), reconciler bench.
 5. **`test` skill** — thin, infra-conditional.
 6. Ship checklist → fold into review's verdict tail.
 7. **Real-world cadence** — every real MR/debug gets logged as bench
