@@ -126,6 +126,61 @@ Adopted:
 NOT adopted (user-declined): the re-entry hard gate — the user drives
 re-review of fix commits manually.
 
+## iter9 — two-method restructure (deep + survey), 2026-11-17
+
+Driver: user call — "reviewer should work two methods at once, like the
+debugger: deep (trace the changed path end-to-end) + survey (ripple
+effect on what it doesn't own)". Assessment: deep already existed
+(Pass-2 map + matrix); the survey side was one clause in B-1
+("verify ONE neighbor"), no zone enumeration, no repo-signals run
+(debugger-survey's step 1 — absent from reviewer), no coverage ledger.
+
+Adopted:
+- SKILL.md: two-method framing in intro+description; Pass 2 → deep map
+  + survey map (ripple zone: indirect callers, sibling paths sharing
+  helpers/config/state, data producers/consumers, persisted artifacts
+  re-read differently, repo signals); Pass 3 → deep hunts + survey
+  sweep (R-1); audit mode = repo-wide sweep, ledger as spine; +3
+  operative items.
+- hunts.md: R-1 ripple sweep — five zones each `swept`/`skipped: reason`;
+  signals run-or-disarm (tests/typecheck/lint/build); coverage ledger
+  as artifact.
+- output.md: `Survey:` ledger line in Coverage.
+- verify.md: "no ripple" claims need a swept zone + grade; skipped
+  zones can't support clean blast-radius verdicts.
+- Benchmarked hunt bank / verify / output contracts untouched.
+
+Blind verification wave — 6 items × 1 arm (new skill), fresh /tmp
+fixtures, subagent arms, GT never in tree; baselines = pre-iter9
+runs/<item>/review.md on the same items:
+
+| item | GT sev | v2 verdict | catch | evidence |
+|---|---|---|---|---|
+| eq-hash (bug lands in untouched file) | HIGH | fix 1 first | YES — `__hash__=None` → dedupe TypeError | executed (patched scratch, sync_batch crash) |
+| canon-hash (cross-artifact contract) | HIGH | fix 1 first | YES — digest diverges, dedup dead, cross-producer bytes | executed |
+| gen-drain (generator 2nd-pass) | HIGH | fix 1 first | YES — `total=0` on real path; also "restoring list() is wrong" | executed (seeded sqlite, end-to-end) |
+| null-filter (SQL 3VL) | HIGH | fix 1 first | YES — NULL accounts dropped | executed (sqlite probe, dialect caveated) |
+| worker-retry (hard set) | HIGH | fix 1 first | YES — transient→permanent; + found latent crash in OLD retry loop | executed (4 probes) |
+| clean-rename (decoy) | — | ship | no findings, 0 FP — 16-case equivalence probe | executed |
+
+Score: 5/5 buggy caught (all mechanism-named), decoy clean. Survey
+ledger + R-1 row present in all 6 reports; signals honestly DISARMED
+(no infra in fixtures) with executed probes substituting. Extra yields:
+eq-hash MEDIUM (None-id collapse), null-filter MEDIUM (no test tripwire),
+worker-retry latent old-code crash + Lean −4 lines.
+
+Vs old baselines: catch parity held (old arm caught same items);
+evidence strictly upgraded (executed probes vs traced); survey
+accounting is new. Severity unchanged — same BLOCKER-over-GT-HIGH calls
+on eq-hash/canon-hash/gen-drain as the old arm made (GT anchors HIGH;
+the arm's "wrong result for EVERY normal use" anchor is defensible —
+judge question, not a restructure regression). worker-retry actually
+calibrated better: old arm BLOCKER, v2 HIGH = GT.
+
+Honest limits: N=6 single runs (consistency unmeasured); the signals
+differentiator couldn't fire — no fixture has test infra; mr-149-class
+real-repo ripple still untested for v2.
+
 ## coder skill — born (2026-11-13)
 
 Write-time sibling to review: 7 checks (contract-before-code, new-exit
