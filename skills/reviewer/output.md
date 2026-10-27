@@ -28,6 +28,8 @@ N. <Title> (`path:line`) — SEVERITY · confidence · effort
 
 ## Coverage
 Hunts: fired <list> · disarmed <list with reasons> · waived <list>
+Survey: <zones swept, each with its artifact> · skipped <zones +
+reasons> · signals <run / disarmed>
 Not checked / assumed: <scope limits — never empty; each entry carries
 an owner and a named check — an un-owned assumption is a finding>
 Held back: <N smaller findings — when the caps apply>

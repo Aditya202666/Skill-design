@@ -271,6 +271,41 @@ this change's telemetry? **Deploy-day surfacing:** when a suppressor comes
 off, every consumer that was silently failing starts failing loudly on the
 same day — expect the alert/retry burst and say so in the revert answer.
 
+## R-1 — Ripple sweep (always armed; the survey method)
+
+S-0 maps what the change IS; R-1 maps what it TOUCHES. B-1 names the
+boundary — R-1 proves the boundary was actually swept. Walk the survey
+map zone by zone; each zone ends `swept` (with the artifact: what was
+traced or probed) or `skipped: <reason>`:
+
+- **Signals**: the repo's own tests, typecheck, lint, build, health
+  checks. Run what exists and is proportionate — a failure on the
+  changed tree is a reproduced finding, not a vibe. A signal that can't
+  run (no infra, diff not applied to the tree, too heavy for the change)
+  is `DISARMED: <reason>` — named, never silent. When the diff under
+  review isn't applied to the tree, signals can't see it: say so, run
+  them as baseline, or probe a scratch copy.
+- **Callers**: the census goes one hop past the touched symbols when a
+  contract moved — callers' callers inherit the new shape too.
+- **Neighbors**: sibling paths sharing a helper, predicate, config key,
+  cache namespace, queue, table, or file — does the change alter THEIR
+  world (a shared default, a tightened check, a renamed key, a new
+  required env)?
+- **Data neighbors**: producers of what the change reads (upstream
+  shape assumptions that just broke) and consumers of what it writes
+  (downstream format/ordering/semantics expectations).
+- **State neighbors**: artifacts the old path persisted that the new
+  path interprets differently — in-flight messages in the old format,
+  stale caches, rows written under old semantics, cursors/bookmarks,
+  partially-completed multi-step state.
+
+In **audit mode** R-1 arms as the repo-wide sweep — hot paths plus the
+declared read-scope — and its coverage ledger is the audit's spine.
+
+The coverage ledger is the artifact: zones swept / zones skipped with
+reasons / signals run or disarmed. A zone that can't be named wasn't
+surveyed — and the verdict's blast-radius line covers swept zones only.
+
 ## D-1 — Crash-consistency (arms on writes to state/markers/status relative to data writes)
 
 When a change moves *when* state is written relative to *what* is written:

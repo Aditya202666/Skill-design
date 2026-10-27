@@ -59,6 +59,12 @@ Any clearance below `traced` is listed, not claimed. A review whose
 clearances are mostly `reasoned`/`assumed` has a systematically
 understated residual risk — that is itself reportable.
 
+The same bar covers the survey sweep: "neighbor unaffected", "consumer
+unaffected", "no ripple" are clearances — each needs a swept zone and an
+evidence grade, not an absence of findings. A zone marked
+`skipped: <reason>` supports no clean claim; the verdict's blast-radius
+line covers swept zones only.
+
 ## The claim ledger
 
 Every behavioral claim made in the report (verdict lines, "same"

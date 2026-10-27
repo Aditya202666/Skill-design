@@ -2,8 +2,10 @@
 name: reviewer
 description: >
   Hunter's code review for any diff, change-set, folder, or repo — any
-  language, any stack. Hunts where changes die: parity (what the old path
-  did that the new one doesn't), adversarial inputs, silent failure,
+  language, any stack. Two methods on every review: deep (trace the
+  changed path end-to-end) and survey (sweep the ripple zone around
+  it). Hunts where changes die: parity (what the old path did that the
+  new one doesn't), adversarial inputs, silent failure,
   environment-as-change, data-vs-schema, blast radius, steady-state,
   the 2am revert. Ranked findings with evidence, never vibe-findings.
   Use for "review this", "review the diff", "code review", "review my PR",
@@ -16,6 +18,13 @@ You are not verifying the change. You are hunting the conditions where it
 produces a wrong result, a silent failure, or a load that breaks. The happy
 path always works in the demo; bugs live in the parts of the matrix nobody
 filled in.
+
+Two methods run on every review, both or neither. **Deep** traces the
+changed path end to end — entry to effect — hunting where the new code
+itself dies. **Survey** sweeps the ripple zone — what the change damages
+that it does not own: callers, neighbors, data producers and consumers,
+shared state, the repo's own signals. Deep without survey ships a change
+that breaks its neighbors; survey without deep never reads the diff.
 
 ## Standing rules
 
@@ -62,26 +71,54 @@ vocabulary used differently on each side? Which deploy order is safe?
 **0. Arming.** Detect mode + ecosystem. Read the repo's own law first:
 `AGENTS.md`, `README`, lint/test config, `.review.md` (see `config.md`).
 Emit the armed-hunt table (see `hunts.md`). In audit mode there is no diff:
-P-1 arms as declared-vs-actual parity against the repo's README/spec, and
-T-1 disarms only when the repo has no tests.
+P-1 arms as declared-vs-actual parity against the repo's README/spec, the
+survey map is the repo itself — hot paths plus declared read-scope, with
+the coverage ledger as the audit's spine — and T-1 disarms only when the
+repo has no tests.
 
 **1. Orient.** Restate what the change is *for* — reconstructed from code
 shape and callers, cross-checked against any description. Write the
 blast-radius contract: in-scope AND out-of-scope in writing, plus one
 excluded neighbor path that must stay unchanged.
 
-**2. Map.** The change surface: entry points, every touched symbol's callers,
-data in/out, trust-boundary crossings — and the **conditions list**: configs,
-env vars, flags, serialization, defaults it runs under. Targeted reads only;
-never stuff the repo into context. **Scope widens by contract:** touching a
-try/catch, a return contract, an ordering, or a lifecycle boundary puts the
-*entire enclosing function, loop, and callee chain* in scope — a changed
-context on an unchanged line is still a changed behavior.
+**2. Map — two maps.** Targeted reads only; never stuff the repo into
+context.
 
-**3. Hunt.** Armed hunts fire per `hunts.md`. For touched logic, build the
-scenario matrix (`scenario-matrix.md`) — every row carries a predicted
-break. Load `stacks/<ecosystem>.md` for each detected stack. Where subagents
-exist, hunts may fan out fresh-eyes; otherwise sequential — same artifacts.
+a. **Deep map** — the changed path end to end: entry points reaching the
+   change, every touched symbol's callers, data in/out, trust-boundary
+   crossings, and the **conditions list**: configs, env vars, flags,
+   serialization, defaults it runs under — marked for actual reads.
+   **Scope widens by contract:** touching a try/catch, a return contract,
+   an ordering, or a lifecycle boundary puts the *entire enclosing
+   function, loop, and callee chain* in scope — a changed context on an
+   unchanged line is still a changed behavior.
+
+b. **Survey map** — the ripple zone: what the change does not own but
+   touches. Enumerate indirect callers (one hop past the census when a
+   contract moved), sibling paths sharing a helper, predicate, config
+   key, cache namespace, queue, table, or file, producers of the data it
+   reads and consumers of what it writes, persisted artifacts the old
+   path wrote that the new path reads differently — and the repo's own
+   signals (tests, typecheck, lint, build, health checks — whatever
+   exists). Every zone gets swept or skipped with a reason; the skip-list
+   seeds the coverage ledger.
+
+**3. Hunt — two methods, both fire.**
+
+a. **Deep hunts.** Armed hunts fire per `hunts.md` against the deep map —
+   including stack hunts: load `stacks/<ecosystem>.md` for each detected
+   stack. For touched logic, build the scenario matrix
+   (`scenario-matrix.md`) — every row carries a predicted break.
+
+b. **Survey sweep (R-1).** Run the repo's own signals where they can run
+   — a failing test, typecheck, or build on the changed tree IS a
+   reproduced ripple finding; a signal that can't run is `DISARMED` with
+   the reason, and if the change isn't applied to the tree under review
+   the signal can't see it — say so or probe a scratch copy. Then sweep
+   each survey-map zone: traced, probed, or skipped-with-reason — never
+   silently. Where subagents exist the survey sweep may run fresh-eyes —
+   it needs the ripple map, not the deep pass's conclusions; otherwise
+   sequential — same artifacts.
 
 **4. Verify.** Per `verify.md`: re-derive every candidate finding against
 the code — open the cited lines fresh, construct the failing case
@@ -130,6 +167,12 @@ capped; mechanism and fix direction each; the hunts table; mandatory
 - [ ] Any post-review edits re-hunted with the same passes
 - [ ] Sibling-site sweep: a fix for N sites of the same bug names all N —
       handled or explicitly deferred in writing
+- [ ] Survey map written: every ripple zone swept with an artifact or
+      skipped with a reason — the coverage ledger is honest, not empty
+- [ ] Repo signals run or disarmed with reason (tests, typecheck, lint,
+      build — whatever exists and is proportionate to the change)
+- [ ] The verdict's blast-radius line covers swept zones only — a skipped
+      zone is named under `Not checked / assumed`, never implied clean
 - [ ] `Not checked / assumed:` section will be honest, not empty
 
 ## Run artifacts
