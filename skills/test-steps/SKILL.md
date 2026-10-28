@@ -39,6 +39,13 @@ Whichever format is used, every check ends with an observable expected result. N
 
 One `## How to Test` section, preceded by the scope lists. Write checks a human can follow verbatim; be exact where the tech level allows (exact log strings, exact SQL) since the same section also serves automated readers.
 
+## Work dir
+
+When `work/<item>/` exists for this MR/ticket, write the section to
+`work/<item>/test-steps.md` as well as printing it — the item dir is
+the unit's record (latest run overwrites). No item dir →
+response-only; don't create one just for this.
+
 ## Rules
 
 1. Scope checks to the changes made — not generic testing of the whole system. Each changed code path gets at least one check that exercises it end-to-end through an observable signal, not only code inspection.

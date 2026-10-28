@@ -66,12 +66,15 @@ repo reports clean.
 
 ## Run artifacts
 
-Every run writes to `.devin/runs/<YYYY-MM-DD>-debugger-survey-<slug>/`
-in the workspace — `manifest.md` FIRST (scope, links, assumptions),
-`coverage.md` as the working file (coverage ledger + probe notes),
-`report.md` LAST (the catalog + verdict). Check the dir for a prior
-run of this task before starting; trust its files over recollection.
-Repos may gitignore `.devin/runs/`.
+Runs live in the item dir — `work/<item>/` where `<item>` is the
+issue/audit id or a kebab slug (`.devin/work/` if `work/` is taken).
+First run on an item writes item-level `manifest.md` (scope, links,
+assumptions — document before changes). Each run adds
+`runs/NN-debugger-survey/`: `manifest.md` FIRST (slim — this run's
+scope delta), `coverage.md` as the working file (coverage ledger +
+probe notes), `report.md` LAST (the catalog + verdict). Resume: check
+`work/` for a matching item before starting; trust its files over
+recollection. Repos may gitignore or commit `work/`.
 
 ## Boundary
 

@@ -44,6 +44,13 @@ and never folded into the issue as if it were the cause.
 - **Known limitations / follow-ups** — accepted trade-offs, out-of-scope gaps.
 - **Risk / rollback notes** — for risky deploys, migrations, or behavior changes.
 
+## Work dir
+
+When `work/<item>/` exists for this MR/ticket, write the description
+to `work/<item>/mr-description.md` as well as printing it — the item
+dir is the unit's record (latest run overwrites). No item dir →
+response-only; don't create one just for this.
+
 ## Rules
 
 1. **Accuracy** — describe the diff, not the intent. Never misattribute the

@@ -199,12 +199,16 @@ adjacent subset, not a restatement.
 
 ## Run artifacts
 
-Every run writes to `.devin/runs/<YYYY-MM-DD>-coder-<slug>/` in the
-workspace — `manifest.md` FIRST (ask, source, links, assumptions,
-scope: document before changes), `report.md` LAST (evidence tiers +
-what wasn't checked + risks). Check the dir for a prior run of this
-task before starting; trust its files over recollection. Repos may
-gitignore `.devin/runs/`.
+Runs live in the item dir — `work/<item>/` where `<item>` is the
+MR/issue id or a kebab slug (`.devin/work/` if `work/` is taken).
+First run on an item writes item-level `manifest.md` (ask, source,
+links, scope — document before changes). Each run adds
+`runs/NN-coder/`: `manifest.md` FIRST (slim — this run's scope
+delta + assumptions), `report.md` LAST (evidence tiers + what wasn't
+checked + risks). Human comments and cross-run decisions append to
+the item's `comments.md`. Resume: check `work/` for a matching item
+before starting; trust its files over recollection. Repos may
+gitignore or commit `work/`.
 
 ## Boundary — who owns what
 

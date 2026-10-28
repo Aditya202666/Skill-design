@@ -52,7 +52,7 @@ visibly skipped obligation is a finding.
   spec defect → `Ruling: <what> — <why> — <cost if wrong>`. Deviating
   without a ledgered ruling is a decision made in secret.
 - **Where it lives:** `ledger.md` inside the run dir
-  (`.devin/runs/<date>-executor-<slug>/` — see Run artifacts);
+  (`work/<item>/runs/NN-executor/` — see Run artifacts);
   `manifest.md` is written first, `report.md` last. Harness todos
   mirror it as the live view. No workspace (chat-native task)?
   The ledger block goes in your final report instead. Resume rule:
@@ -80,8 +80,9 @@ visibly skipped obligation is a finding.
 3. **Pre-flight** when a structured plan exists: walk producer →
    consumer pairs across units; interface conflicts get rulings
    before work starts, not mid-flight.
-4. **Write the run dir** — `manifest.md`, then `ledger.md` where it
-   survives compaction.
+4. **Write the run dir** — item `manifest.md` (first run on the item
+   only), then run `manifest.md` + `ledger.md` where it survives
+   compaction.
 
 ### P1 · EXECUTE — evidence lands per row
 
@@ -188,12 +189,16 @@ source, ran the query, rendered the page — not "ran a command."
 
 ## Run artifacts
 
-Every run writes to `.devin/runs/<YYYY-MM-DD>-executor-<slug>/` in
-the workspace — `manifest.md` FIRST (ask, source, links, assumptions,
-scope: document before changes), `ledger.md` as the working file,
-`report.md` LAST (the reconcile verdict + rulings + gaps + evidence).
-Check the dir for a prior run of this task before starting; trust
-its files over recollection. Repos may gitignore `.devin/runs/`.
+Runs live in the item dir — `work/<item>/` where `<item>` is the
+ticket/spec id or a kebab slug (`.devin/work/` if `work/` is taken).
+First run on an item writes item-level `manifest.md` (ask, source,
+links, scope — document before changes). Each run adds
+`runs/NN-executor/`: `manifest.md` FIRST (slim — this run's scope
+delta + assumptions), `ledger.md` as the working file, `report.md`
+LAST (the reconcile verdict + rulings + gaps + evidence). Cross-run
+decisions append to the item's `comments.md`. Resume: check `work/`
+for a matching item before starting; trust its files over
+recollection. Repos may gitignore or commit `work/`.
 
 ## Boundary — who owns what
 

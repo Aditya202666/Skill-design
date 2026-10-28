@@ -34,8 +34,8 @@ Every stated requirement ends as `met·<grade>` or
    checklist, design doc, brief. No spec → there is nothing to
    reconcile against; say so and stop (or ask for the spec).
 2. **Build the ledger** — one row per stated requirement, prohibitions
-   included. `manifest.md` in the run dir captures ask + source +
-   links first (see Run artifacts).
+   included. `manifest.md` in the item dir captures ask + source +
+   links (first run on the item writes it; see Run artifacts).
 3. **Map artifact → obligations.** For each row, find the evidence
    in the artifact — the section, the element, the value, the run.
    Forward direction only: what exists that traces to NO obligation
@@ -74,12 +74,16 @@ source, ran the query — not "ran a command."
 
 ## Run artifacts
 
-Every run writes to `.devin/runs/<YYYY-MM-DD>-executor-reconciler-<slug>/` in
-the workspace — `manifest.md` FIRST (spec pointer, artifact pointer,
-links, assumptions), `ledger.md` as the working file (obligation rows
-+ evidence found), `report.md` LAST (gap list + verdict + orphans).
-Read-only on the artifact under audit — like `reviewer`, you report;
-you don't fix. Repos may gitignore `.devin/runs/`.
+Runs live in the item dir — `work/<item>/` where `<item>` is the
+ticket/spec id or a kebab slug (`.devin/work/` if `work/` is taken).
+First run on an item writes item-level `manifest.md` (ask, spec +
+artifact pointers, links, scope — document before changes). Each run
+adds `runs/NN-executor-reconciler/`: `manifest.md` FIRST (slim —
+this run's scope delta + assumptions), `ledger.md` as the working
+file (obligation rows + evidence found), `report.md` LAST (gap list +
+verdict + orphans). Read-only on the artifact under audit — like
+`reviewer`, you report; you don't fix. Repos may gitignore or commit
+`work/`.
 
 ## Boundary
 

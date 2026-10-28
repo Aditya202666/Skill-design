@@ -181,12 +181,16 @@ is found, fixed or not.
 
 ## Run artifacts
 
-Every run writes to `.devin/runs/<YYYY-MM-DD>-debugger-deep-<slug>/`
-in the workspace — `manifest.md` FIRST (symptom, trigger, links,
-assumptions, scope), the trigger artifact and `coverage.md` as
+Runs live in the item dir — `work/<item>/` where `<item>` is the
+issue/bug id or a kebab slug (`.devin/work/` if `work/` is taken).
+First run on an item writes item-level `manifest.md` (symptom,
+source, links, scope — document before changes). Each run adds
+`runs/NN-debugger-deep/`: `manifest.md` FIRST (slim — this run's
+trigger + scope delta), the trigger artifact and `coverage.md` as
 working files, `report.md` LAST (verdict + evidence + coverage
-ledger). Check the dir for a prior run of this task before starting;
-trust its files over recollection. Repos may gitignore `.devin/runs/`.
+ledger). Resume: check `work/` for a matching item before starting;
+trust its files over recollection. Repos may gitignore or commit
+`work/`.
 
 ## Boundary
 

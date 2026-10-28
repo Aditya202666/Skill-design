@@ -177,12 +177,17 @@ capped; mechanism and fix direction each; the hunts table; mandatory
 
 ## Run artifacts
 
-Every run writes to `.devin/runs/<YYYY-MM-DD>-reviewer-<slug>/` in the
-workspace — `manifest.md` FIRST (scope, diff pointer, links,
-assumptions), `hunt-table.md` when hunts exceed response size,
+Runs live in the item dir — `work/<item>/` where `<item>` is the
+MR/issue id or a kebab slug (`.devin/work/` if `work/` is taken).
+First run on an item writes item-level `manifest.md` (ask, source,
+links, scope — document before changes). Each run adds
+`runs/NN-reviewer/`: `manifest.md` FIRST (slim — this run's scope
+delta + assumptions), `hunt-table.md` when hunts exceed response size,
 `report.md` LAST (findings per `output.md` + verdict + not-checked).
-Check the dir for a prior run of this task before starting; trust
-its files over recollection. Repos may gitignore `.devin/runs/`.
+Human comments and cross-run decisions append to the item's
+`comments.md`. Resume: check `work/` for a matching item before
+starting; trust its files over recollection. Repos may gitignore or
+commit `work/`.
 
 ## Boundary
 
