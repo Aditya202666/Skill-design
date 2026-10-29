@@ -39,6 +39,8 @@ Whichever format is used, every check ends with an observable expected result. N
 
 One `## How to Test` section, preceded by the scope lists. Write checks a human can follow verbatim; be exact where the tech level allows (exact log strings, exact SQL) since the same section also serves automated readers.
 
+Write the prose in plain English a tester from outside the team can follow. Prefer everyday words over engineering jargon — "the slot frees up" not "the concurrency slot is released", "a new pod starts" not "lastState.terminated exitCode 1", "database trouble" not "DB hiccup". When a technical term is unavoidable (queue name, pod, exit code), explain it briefly the first time it appears. Exact log strings, SQL, table and column names stay verbatim — it is the surrounding language that must be simple.
+
 ## Work dir
 
 When `work/<item>/` exists for this MR/ticket, write the section to
