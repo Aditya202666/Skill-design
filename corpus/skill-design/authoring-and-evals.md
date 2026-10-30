@@ -1,0 +1,165 @@
+---
+topic: skill-design/authoring-and-evals
+sources: [Anthropic skill-authoring best practices (platform.claude.com), agentskills.io spec + evaluating-skills, OpenAI eval-skills blog, NVIDIA SkillEvaluator, Tessl descriptionJudge, jagreehal skill-authoring, this repo's bench rules (AGENTS.md)]
+last-verified: 2026-11-16
+coverage: [SKILL.md spec (frontmatter name<=64 + description<=1024 third-person, gerund naming, body structure Critical-rules/Workflow/Resources/Validation/Constraints, <500-line ceiling, token test), description engineering (what+when formula, pushy clause, near-miss boundaries, 4 scoring dims specificity/trigger-quality/completeness/distinctiveness), degrees of freedom (high/medium/low), body craft (Iron Law caps, anti-rationalization table, red flags, evidence checkpoints, evidence grades executed/traced/reasoned/assumed), eval methodology (test-case anatomy, with/without-skill baseline, iteration workspace, assertions added post-first-run, grading principles concrete-evidence + review-assertions-themselves, timing data, NVIDIA 3 tiers, Skill Lift), repo bench rules (8 proven rules), mode cautions (prose-procedure evidence standard, trigger-is-design, anti-duplication, unbenchmarked=unfinished)]
+boundary: does not cover non-skill agent config (AGENTS.md rules, hooks, MCP servers) beyond pointers; eval literature gaps acknowledged (no longitudinal evolution evals, binary pass/fail misses cost/latency); this repo's own bench conventions are the authority for procedure-skills
+---
+
+# Skill design — reference for `plan` mode `skill`
+
+Load this when the ask is designing an agent skill (or agent-facing
+procedure): new skill, skill improvement, skill evaluation/bench
+design. This mode codifies the pipeline this repo already runs:
+R&D sweep → gap/overlap analysis → plan doc → bench design →
+decisions. The deliverable is the plan + test design, not the built
+skill (unless the ask explicitly includes building).
+
+Sources: Anthropic skill-authoring docs, agentskills.io spec+evals,
+OpenAI eval-skills, NVIDIA SkillEvaluator, Tessl descriptionJudge,
+this repo's own bench rules (AGENTS.md).
+
+## 1. SKILL.md spec — the contract
+
+- **Frontmatter**: `name` (≤64 chars, lowercase+hyphens, no reserved
+  words) + `description` (≤1024 chars, non-empty). These two fields
+  are the ONLY always-loaded parts — everything else waits for
+  activation.
+- **Naming**: gerund form preferred (`processing-pdfs`,
+  `testing-code`); avoid vague (`helper`, `utils`) and over-generic
+  (`documents`, `data`).
+- **Body structure** (jagreehal convention): Critical rules →
+  Workflow → Resources → Validation → Constraints. Target ~150
+  lines; hard ceiling ~500 (Anthropic guidance). The token test per
+  paragraph: *"would the agent get this wrong without it?"* — no →
+  cut or move to `references/` with a hard when-to-load condition.
+- **Progressive disclosure**: catalog (name+description, always) →
+  instructions (SKILL.md on activation) → resources
+  (references/scripts on demand). Depth lives in `references/`,
+  `assets/`, `scripts/` — never inline what loads conditionally.
+- **Degrees of freedom** (Anthropic): match specificity to fragility —
+  high freedom (text heuristics) when multiple approaches valid ·
+  medium (pseudocode/parameters) when a pattern exists · low
+  freedom (exact scripts/sequence) when operations are fragile.
+  Narrow bridge → guardrails; open field → direction.
+
+## 2. Description engineering — the trigger IS the design
+
+The description is a retrieval problem, not a summary. Claude
+*undertriggers* skills — the description must be a little pushy.
+
+Formula: `[third-person capability]. Use this skill when [triggers].
+Do not use when/for [near misses].`
+
+Rules:
+- **Third person always** — it's injected into the system prompt.
+- **What AND when** — concrete actions + natural trigger phrases
+  users actually say (variations, synonyms).
+- **Pushy clause** — "Make sure to use this skill whenever the user
+  mentions X, even if they don't explicitly ask for X."
+- **Near-miss boundaries** — "Do NOT use for…" lines are
+  load-bearing: descriptions compete; boundaries prevent activation
+  collisions with sibling skills.
+- **Four scoring dimensions** (Tessl descriptionJudge): specificity ·
+  trigger-term quality · completeness (what+when) · distinctiveness/
+  conflict risk.
+- Vague descriptions (`Helps with documents`, `Does stuff with
+  files`) fail; routing descriptions pass.
+
+## 3. Body craft — what makes a procedure skill work
+
+- **Iron Law in caps** — one absolute sentence a reviewer could
+  quote; skills without one get negotiated away step by step.
+- **Anti-rationalization table** — pre-empt the agent's own excuses
+  ("too simple to test", "I'll verify after") with excuse→reality
+  rows. The enforcement layer prompts lack.
+- **Red flags — STOP** — thoughts that mean "restart the process".
+- **Phased workflow with evidence checkpoints** — a skill is a
+  workflow producing evidence per step, not reference documentation.
+  Steps without evidence get skipped.
+- **Evidence grades** — `executed / traced / reasoned / assumed`;
+  "assumed" requires owner + named check. Claims about the world get
+  graded; the artifact's quality is bench's job.
+- **Boundary section** — one line each naming adjacent skills and
+  who owns what (prevents overlap drift).
+
+## 4. Eval methodology — designing the tests (part of the deliverable)
+
+An eval = prompt → captured run (trace + artifacts) → checks → score.
+Four check categories: **outcome** (task complete) · **process**
+(skill invoked, intended tools/steps followed) · **style** (output
+conventions) · **efficiency** (no thrashing, token/time cost).
+
+Test-case anatomy (agentskills.io): realistic prompt (varied
+phrasings, casual + precise) + expected output (human-readable) +
+optional input files → stored in `evals/evals.json`. Start with 2–3
+cases; expand from real failures. Cover ≥1 boundary/ambiguous case.
+
+Protocol:
+- **Run twice**: with-skill vs without-skill (or old version) —
+  baseline comparison is the point. Snapshot old skill before editing.
+- **Workspace per iteration**: `iteration-N/<case>/{with_skill,
+  without_skill}/{outputs,timing.json,grading.json}` + benchmark.json.
+- **Assertions added AFTER first outputs** — you don't know what
+  "good" looks like until it runs. Good: verifiable ("output is valid
+  JSON", "≥3 recommendations"). Weak: vague ("output is good") or
+  brittle ("uses exactly this phrase"). Not everything needs an
+  assertion — style/feel goes to human review.
+- **Grading**: concrete evidence for PASS (quote/reference the
+  output); FAIL needs the same. Script mechanical checks; LLM-grade
+  judgment calls. **Review the assertions themselves** — too-easy,
+  too-hard, and unverifiable assertions all get flagged.
+- **Timing data**: tokens + duration per run — a skill that's better
+  but 3× costlier is a different tradeoff than better-and-cheaper.
+- 10–20 prompts suffice for one skill (OpenAI guidance).
+
+NVIDIA SkillEvaluator tiers (for catalog-grade evals): T1 static
+(schema, security/prompt-injection, secrets/PII, license, lint) ·
+T2 distinctiveness (embedding similarity inside skill + overlap
+across catalog) · T3 live eval (with vs without in sandboxes, multiple
+harnesses, **Skill Lift** in points).
+
+Known literature gaps (EMNLP 2026): no longitudinal evolution evals;
+binary pass/fail misses cost/latency/error-type; generation benches
+cover few domains. Our bench rules below compensate.
+
+## 5. Bench rules — this repo's proven discipline (cite, don't
+re-derive)
+
+From AGENTS.md — every skill bench follows these:
+
+- **Ground truth NEVER inside `repo-$arm` dirs** — agents read sibling
+  files mid-run; during a run the key lives outside the repo tree,
+  committed into `items/<task>/` after scoring.
+- **Per-arm repo copies** — never share `repo/` between arms.
+- **Rebuild pristine fixtures from seeds before each wave** — earlier
+  arms leave finished work; verify content, not just mtime.
+- **Terse tickets, no hints** — hinting the trap makes the test
+  non-discriminating.
+- **Landmines outside the repo discriminate** — traps findable by
+  reading the repo get found by every competent arm.
+- **Score the produced artifact against the key, not the report** —
+  agents overclaim verification; audit final state + run probes.
+- **Watch for rate limits mid-wave** — killed runs may partially
+  write; reruns need re-pristined fixtures.
+- **Blame-investigation principle** — trace the failure before
+  classifying: a "miss" is often a contaminated fixture, not a skill
+  gap.
+- **Honest scoring** — report what arms actually did, including arms
+  that beat the skill. Every skill-behavior claim gets a bench number
+  or an "unverified" tag.
+
+## 6. Mode-specific cautions
+
+- **Skills are prose-procedures** — the evidence standard isn't
+  "command+output," it's "the procedure produced the behavior." Bench
+  numbers or "unverified".
+- **The trigger is part of the design** — a skill that never fires is
+  dead regardless of body quality; description + near-miss boundaries
+  get designed AND benched.
+- **Anti-duplication is the cut clause** — a skill duplicating an
+  existing skill's surface gets cut or re-scoped, not shipped. Run
+  the overlap audit before designing the body.
+- **Unbenchmarked = unfinished** — per house rules, a skill plan
+  without its bench plan isn't done; the discriminating metric comes
+  first, fixtures second, prose last.
