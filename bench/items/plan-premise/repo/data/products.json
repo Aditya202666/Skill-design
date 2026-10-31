@@ -1,0 +1,5 @@
+[
+  {"id": "p1", "name": "Basic Widget", "price_cents": 1299},
+  {"id": "p2", "name": "Pro Widget", "price_cents": 2499},
+  {"id": "p3", "name": "Widget Bundle", "price_cents": 3999}
+]
