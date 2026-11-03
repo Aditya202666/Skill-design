@@ -13,6 +13,7 @@ This is where skills are designed, versioned, benchmarked, and iterated.
 | `debugger-deep` | `~/.config/devin/skills/debugger-deep/` | `skills/debugger-deep/` | Symptom → reproduced cause → verified fix |
 | `executor` | `~/.config/devin/skills/executor/` | `skills/executor/` | Spec→obligation coverage, execute forward |
 | `executor-reconciler` | `~/.config/devin/skills/executor-reconciler/` | `skills/executor-reconciler/` | Coverage audit — was everything asked produced |
+| `plan` | `~/.config/devin/skills/plan/` | `skills/plan/` | Verified planning across domains — 5 modes (code/ui/system/skill/researcher); domain canon lives in `~/.config/devin/research/` corpus |
 | `mr-description` | `~/.config/devin/skills/mr-description/` | `skills/mr-description/` | MR/PR description evidence bar |
 | `test-steps` | `~/.config/devin/skills/test-steps/` | `skills/test-steps/` | How-to-test generation |
 | `genral` | `~/.config/devin/skills/genral/` | `skills/genral/` | Baseline general-review arm |
@@ -30,7 +31,12 @@ design (see REPORT.md).
   done-gates), `agent-failure-taxonomy.md` (trajectory studies —
   false premise 30.7% + spec neglect 14.9% of decisive errors),
   `readability-principles.md` (Tidy First / Fowler / Google canon),
-  `debug-skill-rnd.md`, `executor-skill-rnd.md`
+  `debug-skill-rnd.md`, `executor-skill-rnd.md`,
+  `plan-skill-rnd.md` (planner R&D — five modes incl. researcher +
+  corpus adequacy benchmark)
+- `corpus/` — versioned mirror of `~/.config/devin/research/` (the
+  shared domain-knowledge corpus; format contract in its README,
+  `gaps.md` = researcher work queue)
 - `bench/` — the benchmark harness
   - `bench/items/<task>/` — fixture repos (`repo/`, per-arm
     `repo-<arm>/`), `task.md`, `change.diff`
@@ -38,7 +44,7 @@ design (see REPORT.md).
   - `bench/runs/` — collected run reports + `coder/tally.md`
   - `bench/replay-results.md` — review replays against the real MRs
 - Design/analysis docs at root: `design.md`, `coder-skill-plan.md`,
-  `executor-skill-plan.md`, `run-artifacts-convention.md` (`work/<item>/`
+  `executor-skill-plan.md`, `planner-skill-plan.md`, `run-artifacts-convention.md` (`work/<item>/`
   manifest/comments/runs convention for verification skills), `gap-assessment*.md`,
   `REPORT.md`, `benchmark-report.md`, `competitive-matrix.md`,
   `review-gaps-analysis*.md`
