@@ -85,6 +85,15 @@ verdict + orphans). Read-only on the artifact under audit — like
 `reviewer`, you report; you don't fix. Repos may gitignore or commit
 `work/`.
 
+## The close — plain language
+
+The run's last output — the closing message and `report.md` —
+reads for a non-team-member: the verdict, what's missing, and
+what doesn't belong. Everyday words, short sentences; a technical
+term that can't be avoided is explained in a few words on first
+use. Obligation rows, grades, and the verdict stay exact — it's
+the language around them that simplifies.
+
 ## Boundary
 
 - **`executor`** owns executing a spec forward — this skill audits

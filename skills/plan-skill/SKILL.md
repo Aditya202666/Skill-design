@@ -138,6 +138,16 @@ writes item `manifest.md`, each run adds `runs/NN-plan-skill/`
 (manifest + report), `plan.md` sits at item level. Resume: check
 `work/` for a matching item; trust its files over recollection.
 
+## The close — plain language
+
+The run's last output — the closing message, and `report.md`'s
+verdict — reads for a non-team-member: what the proposal became
+(ship, re-scope, or cut), what the bench would prove, what's
+still undecided and who owns it. Everyday words, short sentences;
+a technical term that can't be avoided is explained in a few
+words on first use. Overlap verdicts and evidence stay exact —
+it's the language around them that simplifies.
+
 ## Boundary — who owns what
 
 - **`plan-code`** owns code-ticket implementation plans.

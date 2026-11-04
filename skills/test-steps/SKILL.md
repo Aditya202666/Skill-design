@@ -54,4 +54,5 @@ response-only; don't create one just for this.
 2. State the chosen settings at the top of the output, e.g. `Settings: tech level 2, scenarios`.
 3. Do not mention environment-specific issues in checks (e.g., type errors that appear only in a local checkout because a submodule or dependency differs). Describe expected results as they hold in CI/production.
 4. If a changed path cannot be verified at the chosen tech level, say so in one line under the section (e.g., "Cannot verify at level 2: cache invalidation needs a Redis write — requires level 3") instead of silently omitting coverage.
-5. Never mention, attribute, or reference AI, Devin, or any AI tool in generated text. The output should read as if written by a human engineer.
+5. The message presenting the section — what was produced, what can't be verified at the chosen level — follows the same plain-English bar: a reader outside the team can follow it.
+6. Never mention, attribute, or reference AI, Devin, or any AI tool in generated text. The output should read as if written by a human engineer.

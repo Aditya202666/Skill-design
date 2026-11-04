@@ -139,6 +139,15 @@ work queue is `~/.config/devin/research/gaps.md` — drain it
 top-down; "enough" = recurring gaps stop appearing on real work
 and probe fixtures go green.
 
+## The close — plain language
+
+The run's last output reads for a non-team-member: what was
+written to the corpus and where, what it covers, and the boundary
+it names. Everyday words, short sentences; a technical term that
+can't be avoided is explained in a few words on first use. File
+paths, sources, and the coverage manifest stay exact — it's the
+language around them that simplifies.
+
 ## Boundary — who owns what
 
 - **`plan-code` / `plan-ui` / `plan-system` / `plan-skill`** consume

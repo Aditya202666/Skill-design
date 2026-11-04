@@ -189,6 +189,16 @@ Human comments and cross-run decisions append to the item's
 starting; trust its files over recollection. Repos may gitignore or
 commit `work/`.
 
+## The close — plain language
+
+The run's last output — the closing message and `report.md` —
+reads for a non-team-member: the verdict, what each finding means
+for a user of the software, and what wasn't checked. Everyday
+words, short sentences; a technical term that can't be avoided is
+explained in a few words on first use — the bar `output.md`'s
+style rules serve. Paths, lines, log strings, and severities stay
+exact — it's the language around them that simplifies.
+
 ## Boundary
 
 - **`executor-reconciler`** owns spec coverage — a clean verdict says the

@@ -134,6 +134,16 @@ writes item `manifest.md`, each run adds `runs/NN-plan-system/`
 (manifest + report), `plan.md` sits at item level. Resume: check
 `work/` for a matching item; trust its files over recollection.
 
+## The close — plain language
+
+The run's last output — the closing message, and `report.md`'s
+verdict — reads for a non-team-member: what the design says to
+build, what it trades away, what's still undecided and who owns
+it, what was cut. Everyday words, short sentences; a technical
+term that can't be avoided is explained in a few words on first
+use. Numbers, metrics, and grades stay exact — it's the language
+around them that simplifies.
+
 ## Boundary — who owns what
 
 - **`plan-code`** owns code-ticket implementation plans — a system

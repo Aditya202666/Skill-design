@@ -163,7 +163,7 @@ adjacent subset, not a restatement.
 - **Every changed line traces to the ticket** — mention adjacent
   issues you found; don't fix them silently.
 - Close with: what you verified, what you didn't, the risk that
-  remains — one line each.
+  remains — one line each, written per The close below.
 
 ## Anti-rationalization — the excuses this skill exists for
 
@@ -209,6 +209,16 @@ checked + risks). Human comments and cross-run decisions append to
 the item's `comments.md`. Resume: check `work/` for a matching item
 before starting; trust its files over recollection. Repos may
 gitignore or commit `work/`.
+
+## The close — plain language
+
+The run's last output — the closing message, and `report.md` when
+one is written — reads for a non-team-member: what changed, what
+was verified and how, what wasn't checked, the risk that remains.
+Everyday words, short sentences; a technical term that can't be
+avoided is explained in a few words on first use. Paths, lines,
+commands, and evidence grades stay exact — it's the language
+around them that simplifies.
 
 ## Boundary — who owns what
 

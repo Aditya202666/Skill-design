@@ -192,6 +192,16 @@ ledger). Resume: check `work/` for a matching item before starting;
 trust its files over recollection. Repos may gitignore or commit
 `work/`.
 
+## The close — plain language
+
+The run's last output — the closing message and `report.md` —
+reads for a non-team-member: what was wrong, what caused it, how
+the fix was proven, and what's still open. Everyday words, short
+sentences; a technical term that can't be avoided is explained in
+a few words on first use. The trigger artifact, commands, and
+evidence grades stay exact — it's the language around them that
+simplifies.
+
 ## Boundary
 
 - **`coder`** owns the fix-writing (contract, sweeps, fences).

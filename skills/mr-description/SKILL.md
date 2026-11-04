@@ -69,6 +69,10 @@ response-only; don't create one just for this.
    check. Anything depending on code outside the diff — downstream services,
    consumers, queue config — is an assumption by default: "assumed: X, owner:
    Y, check: Z". An unqualified claim becomes team knowledge once written.
-6. **No AI attribution** — never mention or reference AI, Devin, or any AI tool
+6. **The reply closes in plain English** — the message presenting the
+   description says what was generated and anything assumed or
+   unverified, in words a non-team-member understands. Technical
+   terms that can't be avoided get a short explanation on first use.
+7. **No AI attribution** — never mention or reference AI, Devin, or any AI tool
    in descriptions, commit messages, PR comments, or any generated text. Output
    reads as written by a human engineer.

@@ -96,3 +96,7 @@ design (see REPORT.md).
   including the ones that beat the skill.
 - Every claim about a skill's behavior gets a bench number or an
   "unverified" tag — same evidence bar the skills impose.
+- Every skill ends with a plain-language close — the "The close —
+  plain language" section (or a numbered rule in genral /
+  mr-description / test-steps) requires the run's final report to
+  read for a non-team-member; keep it when editing.

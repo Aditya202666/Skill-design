@@ -200,6 +200,15 @@ decisions append to the item's `comments.md`. Resume: check `work/`
 for a matching item before starting; trust its files over
 recollection. Repos may gitignore or commit `work/`.
 
+## The close — plain language
+
+The run's last output — the final message, and `report.md` when
+one is written — reads for a non-team-member: the verdict, what
+was delivered, the rulings and gaps with their owners. Everyday
+words, short sentences; a technical term that can't be avoided is
+explained in a few words on first use. Obligation rows and grades
+stay exact — it's the language around them that simplifies.
+
 ## Boundary — who owns what
 
 - **`coder`** owns line correctness and the code evidence bar — code

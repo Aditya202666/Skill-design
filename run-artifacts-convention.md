@@ -95,6 +95,9 @@ rulings+gaps) with a shared header:
 
 Body = the skill's own report content, unchanged. The header keeps
 every run greppable: `grep -r "verdict:" work/*/runs/*/report.md`.
+The report follows the same plain-language bar as the skill's
+closing message — a non-team-member can read it (see "The close"
+in each SKILL.md).
 
 ## comments.md — append-only
 

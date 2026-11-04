@@ -118,7 +118,8 @@ never the content (numbers, file names, grades stay exact).
   "the callback mechanism"; "line 42's `if`" beats "the conditional
   construct at line 42".
 - **Explain a term once, then reuse it.** The reader may never have
-  seen this code.
+  seen this code — the report reads for a non-team-member: effect
+  before internals, jargon only when unavoidable and defined.
 - No "consider", no "you might want to", no style taste, no vague worries.
 - Fix direction is the smallest change that works — prefer deletion; never
   add layers the problem doesn't need.
