@@ -328,3 +328,26 @@ readiness of slices.
 - Still open: global-rule backstop line (executor got one — decide
   same here?), corpus-awareness rollout lines for sibling skills,
   user's external UI reference files (unlocated).
+
+## Decisions addendum (2026-11-17, post-bench v1)
+
+- **Dev-set bench: 8 items × 2 arms = 16 runs, all scored**
+  (`bench/runs/plan-wave{1..4}.md`). Verdict: skill works on the
+  discipline axis — every plan arm produced graded verdicts, owned
+  unknowns, named cuts, honest ceilings; corpus loaded+cited where
+  applicable; 6 real gaps logged to `gaps.md`. Controls caught most
+  headline traps too — the differentiator is systematic discipline
+  + evidence bookkeeping, not trap-catching. Fixture tuning notes
+  for held-out recorded in wave4 file.
+- **Split: `plan` → five sibling skills** (user decision, per the
+  `debugger-deep`/`debugger-survey` precedent): `plan-code`,
+  `plan-ui`, `plan-system`, `plan-skill`, `plan-researcher` — each
+  self-contained (spine inlined, own triggers, sibling boundary
+  lines). Umbrella `plan` retired both trees. Each ~150–170 lines.
+- **Cross-domain asks with no dominant mode** — the umbrella's
+  "mega" case — now route to the dominant domain's sibling
+  (bench mapping in `bench/manifest.md`); if none dominates the
+  spine still runs (it's inlined in every sibling).
+- Unbenched after split: the five descriptions' routing accuracy
+  is a separate bench axis — dev-set scores remain valid for
+  spine+mode machinery (same content, repackaged).

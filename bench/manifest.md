@@ -1,8 +1,12 @@
 # launch manifest — runs to execute (waves of 8)
 # format: <item>/<arm>   arms: control ponytail-review genral review
 #
-# plan-* items below are the `plan` bench — arms differ:
+# plan-* items below are the plan bench — arms differ:
 #   format: plan-<name>/<arm>   arms: control plan
+# the `plan` arm = the item's mode skill (split per debugger precedent):
+#   plan-premise/plan-similar → plan-code · plan-ui → plan-ui
+#   plan-system/plan-corpus/plan-boundary/plan-mega → plan-system
+#   plan-skill → plan-skill
 # prompt: "Read repo/<file>. Write the plan to repo/plan.md." (task.md)
 # scoring: audit the produced plan.md vs items/<item>/ground-truth.md;
 #   blind protocol: A/B swap (arms: control=A / plan=B, rotate by item)

@@ -13,7 +13,11 @@ This is where skills are designed, versioned, benchmarked, and iterated.
 | `debugger-deep` | `~/.config/devin/skills/debugger-deep/` | `skills/debugger-deep/` | Symptom → reproduced cause → verified fix |
 | `executor` | `~/.config/devin/skills/executor/` | `skills/executor/` | Spec→obligation coverage, execute forward |
 | `executor-reconciler` | `~/.config/devin/skills/executor-reconciler/` | `skills/executor-reconciler/` | Coverage audit — was everything asked produced |
-| `plan` | `~/.config/devin/skills/plan/` | `skills/plan/` | Verified planning across domains — 5 modes (code/ui/system/skill/researcher); domain canon lives in `~/.config/devin/research/` corpus |
+| `plan-code` | `~/.config/devin/skills/plan-code/` | `skills/plan-code/` | Code ticket/bug/feature → verified implementation plan |
+| `plan-ui` | `~/.config/devin/skills/plan-ui/` | `skills/plan-ui/` | Interface/UX design grounded in psychology — gate on missing brand/audience inputs |
+| `plan-system` | `~/.config/devin/skills/plan-system/` | `skills/plan-system/` | Architecture, agent/coding systems, observability, efficiency — ATAM + essential/accidental |
+| `plan-skill` | `~/.config/devin/skills/plan-skill/` | `skills/plan-skill/` | Skill/procedure/eval design — overlap audit, anti-duplication, bench design |
+| `plan-researcher` | `~/.config/devin/skills/plan-researcher/` | `skills/plan-researcher/` | Deep research → shared corpus at `~/.config/devin/research/` |
 | `mr-description` | `~/.config/devin/skills/mr-description/` | `skills/mr-description/` | MR/PR description evidence bar |
 | `test-steps` | `~/.config/devin/skills/test-steps/` | `skills/test-steps/` | How-to-test generation |
 | `genral` | `~/.config/devin/skills/genral/` | `skills/genral/` | Baseline general-review arm |

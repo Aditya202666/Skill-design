@@ -9,7 +9,9 @@ mechanism as the executor ledger: **what isn't written down gets
 forgotten.**
 
 Scope: `reviewer`, `coder`, `debugger-survey`, `debugger-deep`,
-`executor`, `executor-reconciler`, `plan` create runs.
+`executor`, `executor-reconciler`, `plan-code`, `plan-ui`,
+`plan-system`, `plan-skill` create runs. `plan-researcher` writes
+to the corpus, not `work/` — exempt.
 `mr-description` and `test-steps` stay response-only but drop their
 output into the item dir when one exists. `ponytail` is a mode
 overlay, exempt. `genral` is a bench arm, exempt.
@@ -118,7 +120,7 @@ at the bottom. Any skill may append.
 | coder | none required — manifest + report suffice |
 | mr-description | `mr-description.md` at item level — latest run overwrites |
 | test-steps | `test-steps.md` at item level — latest run overwrites |
-| plan | `plan.md` at item level — the item's durable deliverable |
+| plan-* | `plan.md` at item level — the item's durable deliverable |
 
 ## Resume rule
 
