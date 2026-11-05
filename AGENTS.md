@@ -87,6 +87,12 @@ design (see REPORT.md).
 - iter11 (this commit): readability block added to coder (flat-over-
   nested, name-over-comment, constants hoisted, one level of
   abstraction, return-the-expression, delete>add, house style)
+- `1b6dc9d` live-run review iter (ENGG-3306, first non-bench data):
+  outcome-edge invariant — "the repo edge is not the outcome edge",
+  forward twin of debugger-deep's rule — into plan-code/reviewer/
+  coder/executor/reconciler/mr-description + 7 mechanics (literal
+  sweep, class census, staged-set, plan-unknowns, cut-evidence,
+  runs index); analysis in live-run-review-ENGG-3306.md
 
 ## Working conventions
 
