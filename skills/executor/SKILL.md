@@ -115,7 +115,9 @@ Both directions, in writing:
 - **Obligation → evidence.** Every row ends `met·grade` or
   `gap·reason·owner`. An `open` row blocks "done" — and quietly
   deleting open rows is the worst outcome: gaps are named, never
-  dropped.
+  dropped. Evidence stops at the obligation's endpoint, not the
+  artifact's edge — a "merchant sees X" row isn't `met` by "the
+  response carries X" while a hop between them drops it.
 - **Artifact → obligation.** Every produced unit/section/feature
   traces to a row — orphans are scope-creep findings, named not
   silently kept.
@@ -195,7 +197,9 @@ First run on an item writes item-level `manifest.md` (ask, source,
 links, scope — document before changes). Each run adds
 `runs/NN-executor/`: `manifest.md` FIRST (slim — this run's scope
 delta + assumptions), `ledger.md` as the working file, `report.md`
-LAST (the reconcile verdict + rulings + gaps + evidence). Cross-run
+LAST (the reconcile verdict + rulings + gaps + evidence); each run
+ends by appending its line (dir, date, verdict) to the item
+manifest's run index — a drifting index is how runs get lost. Cross-run
 decisions append to the item's `comments.md`. Resume: check `work/`
 for a matching item before starting; trust its files over
 recollection. Repos may gitignore or commit `work/`.

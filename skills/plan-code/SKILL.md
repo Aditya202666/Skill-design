@@ -61,6 +61,15 @@ knowledge.
 Load `~/.config/devin/research/code/implementation-planning.md`
 BEFORE planning.
 
+- **S0 — the outcome's chain is the scope.** "Done" lives where the
+  effect lands — a user, a screen, a downstream service — not at
+  the edge of the ticket's repo. Map the chain the outcome travels;
+  the scope fence is drawn around it. A sibling repo on the same
+  filesystem is in-reach by definition — "can't verify" requires
+  proven unreachability, not a repo boundary. A "must not change"
+  entry the verified outcome path passes through is a refuted
+  premise, not a boundary. And an unknown owned to someone outside
+  the loop is dropped, not owned.
 - **S1/S2 — premise verification is the core deliverable.** Extract
   every factual claim in the ticket: symbol names, file paths,
   "already exists / already wired / already decided", causal claims,
@@ -76,11 +85,21 @@ BEFORE planning.
   names), plus git archaeology and prior decisions (ADRs, comments
   documenting intent). A capability that exists but has zero call
   sites is `PARTLY-STALE: exists, unreachable` — the ticket's real
-  deficit may be consumption.
+  deficit may be consumption. A finding that is a *class*
+  ("adapters swallow", "endpoints log the body") gets an instance
+  census — every member — before S8 prices it.
 - **S6 — vertical slices with explicit integration points.** Each
   slice lands independently verifiable; the honest counter-case is
   foundation-first when the end state is unarguable. Output feeds
   executor: slices carry obligation-phrased done-evidence.
+- **S8 — a cut is a claim too.** A cut justified by "X can't
+  happen" carries the S2 evidence bar, or ships tagged `assumed`
+  with the refuting check named — "bodies are flat" is true of
+  legitimate input; adversarial input is a different domain. And a
+  cut that leaves the ask's verifiable outcome unmet on part of its
+  domain is declared in outcome terms ("merchants on 9 of 19
+  platforms still see a bare failure"), not filed as a sibling-bug
+  footnote.
 
 ## Corpus + gap logging
 
@@ -140,8 +159,10 @@ or a human could approve — is the bar.
 
 Runs live in `work/<item>/` per the work convention — first run
 writes item `manifest.md`, each run adds `runs/NN-plan-code/`
-(manifest + report), `plan.md` sits at item level. Resume: check
-`work/` for a matching item; trust its files over recollection.
+(manifest + report), `plan.md` sits at item level. Each run ends by
+appending its line (dir, date, verdict) to the item manifest's run
+index — a drifting index is how runs get lost. Resume: check `work/`
+for a matching item; trust its files over recollection.
 
 ## The close — plain language
 

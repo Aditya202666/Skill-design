@@ -156,7 +156,10 @@ capped; mechanism and fix direction each; the hunts table; mandatory
 - [ ] Steady-state row: the thing that *stays* in its end state stays quiet
       on re-run — not just the thing that transitions
 - [ ] Purpose check: the real downstream effect still arrives — not merely
-      "no errors"
+      "no errors"; arrival is measured at the end of the
+      locally-checkable chain (a sibling repo on this machine is
+      checkable) — where it exits reach, the stopping point gets an
+      owner inside the loop
 - [ ] Callers census for every changed signature/behavior
 - [ ] Every candidate finding passed `verify.md`'s evidence bar
 - [ ] "What would make me revert this at 2am?" — asked and answered
@@ -166,7 +169,12 @@ capped; mechanism and fix direction each; the hunts table; mandatory
       not just the hunk
 - [ ] Any post-review edits re-hunted with the same passes
 - [ ] Sibling-site sweep: a fix for N sites of the same bug names all N —
-      handled or explicitly deferred in writing
+      handled or explicitly deferred in writing; a bug *class* gets one
+      complete census the round it's first named (every member + a
+      disposition), not per-round rediscovery
+- [ ] Literal signatures: a finding named by a literal value (hardcoded
+      secret, magic constant/string) — the sibling sweep greps the
+      literal itself and its identifier for every copy
 - [ ] Survey map written: every ripple zone swept with an artifact or
       skipped with a reason — the coverage ledger is honest, not empty
 - [ ] Repo signals run or disarmed with reason (tests, typecheck, lint,
@@ -183,7 +191,9 @@ First run on an item writes item-level `manifest.md` (ask, source,
 links, scope — document before changes). Each run adds
 `runs/NN-reviewer/`: `manifest.md` FIRST (slim — this run's scope
 delta + assumptions), `hunt-table.md` when hunts exceed response size,
-`report.md` LAST (findings per `output.md` + verdict + not-checked).
+`report.md` LAST (findings per `output.md` + verdict + not-checked);
+each run ends by appending its line (dir, date, verdict) to the item
+manifest's run index — a drifting index is how runs get lost.
 Human comments and cross-run decisions append to the item's
 `comments.md`. Resume: check `work/` for a matching item before
 starting; trust its files over recollection. Repos may gitignore or

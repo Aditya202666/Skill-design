@@ -43,6 +43,9 @@ Every stated requirement ends as `met·<grade>` or
 4. **Grade honestly.** `executed` = you opened/ran/checked it this
    session; `traced` = followed it end to end; `reasoned`/`assumed`
    are not `met` — they need an owner + named check or they're gaps.
+   Letter vs intent: every row `met` while the spec's stated
+   *outcome* still fails is a named gap, not coverage — the
+   artifact's edge is not the outcome's edge.
 5. **Report the gap list + verdict** — `complete` /
    `mostly complete (named gaps)` / `partially complete` /
    `not complete` / `unable to verify`. Gaps carry reason + owner;
@@ -81,7 +84,9 @@ artifact pointers, links, scope — document before changes). Each run
 adds `runs/NN-executor-reconciler/`: `manifest.md` FIRST (slim —
 this run's scope delta + assumptions), `ledger.md` as the working
 file (obligation rows + evidence found), `report.md` LAST (gap list +
-verdict + orphans). Read-only on the artifact under audit — like
+verdict + orphans); each run ends by appending its line (dir, date,
+verdict) to the item manifest's run index — a drifting index is how
+runs get lost. Read-only on the artifact under audit — like
 `reviewer`, you report; you don't fix. Repos may gitignore or commit
 `work/`.
 

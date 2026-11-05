@@ -36,7 +36,10 @@ of the skill.
    observable outcomes: input → what you can run → what output proves
    done. "Make errors loud" becomes "a write error reaches the caller
    as a rejection — I can watch it happen on /dev/full." A task you
-   can't phrase verifiably is a task you can't finish.
+   can't phrase verifiably is a task you can't finish. Done is
+   defined at the outcome's endpoint — where the effect lands on a
+   user, a consumer, a downstream service — not at the diff's edge;
+   a sibling repo on this machine is inside the check's reach.
 2. **State assumptions before implementing.** If the ask has two
    readings, name both and pick — visibly — don't pick silently. If a
    fact is uncertain and material, say which way you assumed and why.
@@ -44,6 +47,11 @@ of the skill.
    must reach before editing — callers, sibling branches, scratch
    artifacts, retry regions. The list is the scope; the ticket's
    wording is not.
+4. **A plan's unknowns are your obligations.** Working from a plan or
+   spec: its unknowns ledger is part of the scope — every item owned
+   to the implementer gets closed inside a slice or carried as
+   explicitly unresolved in the report. Owned-to-you means
+   done-by-you.
 
 ## The Checks — while writing
 
@@ -162,6 +170,9 @@ adjacent subset, not a restatement.
 - **Report tiers honestly:** written ≠ verified ≠ deployed.
 - **Every changed line traces to the ticket** — mention adjacent
   issues you found; don't fix them silently.
+- **The commit contains only the change** — before committing,
+  enumerate the staged set (`git status`): work already staged that
+  isn't yours is named, not swept into your commit.
 - Close with: what you verified, what you didn't, the risk that
   remains — one line each, written per The close below.
 
@@ -205,7 +216,9 @@ First run on an item writes item-level `manifest.md` (ask, source,
 links, scope — document before changes). Each run adds
 `runs/NN-coder/`: `manifest.md` FIRST (slim — this run's scope
 delta + assumptions), `report.md` LAST (evidence tiers + what wasn't
-checked + risks). Human comments and cross-run decisions append to
+checked + risks); each run ends by appending its line (dir, date,
+verdict) to the item manifest's run index — a drifting index is how
+runs get lost. Human comments and cross-run decisions append to
 the item's `comments.md`. Resume: check `work/` for a matching item
 before starting; trust its files over recollection. Repos may
 gitignore or commit `work/`.

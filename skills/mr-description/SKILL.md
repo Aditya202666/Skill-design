@@ -69,6 +69,11 @@ response-only; don't create one just for this.
    check. Anything depending on code outside the diff — downstream services,
    consumers, queue config — is an assumption by default: "assumed: X, owner:
    Y, check: Z". An unqualified claim becomes team knowledge once written.
+   **The ticket's own outcome claim gets an end-to-end status** — when the
+   MR exists to deliver an effect ("merchant sees the rejection message"),
+   the description says how far arrival was verified: `verified end-to-end` /
+   `verified to <hop>, rest owned by X` / `known gap`. Local correctness of
+   the diff never implies the outcome arrived.
 6. **The reply closes in plain English** — the message presenting the
    description says what was generated and anything assumed or
    unverified, in words a non-team-member understands. Technical

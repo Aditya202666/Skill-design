@@ -66,6 +66,11 @@ first edit/probe. Later runs reference it; they don't rewrite it
 unless the ask itself changed (then update it and note why in
 `comments.md`).
 
+The item manifest also carries a `Runs:` index — one line per run
+(`NN-<skill>`, date, verdict). The first run writes it; **every run's
+last act is appending its own line.** A drifting index is how runs
+get lost — sanity-check it against `ls runs/` before trusting it.
+
 ## runs/NN-<skill>/manifest.md — per run, slim
 
 ```markdown

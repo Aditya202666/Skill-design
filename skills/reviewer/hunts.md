@@ -247,6 +247,15 @@ matched-as-changed); every expectation worth trusting has two independent
 signals: the log AND the row AND the downstream message (or its absence).
 If only one signal exists, the result is unverified, not passed.
 
+**The repo edge is not the outcome edge.** "Arrives" is measured at
+the effect's destination — the user, the caller, the downstream
+service — not at the diff'd file's response boundary. Walk the chain
+to the end of what's locally checkable: a sibling service whose repo
+sits on this machine is locally checkable, and reading it is part of
+the hunt, not scope creep. Where the chain exits reach, the stopping
+point lands under `Not checked / assumed` with an owner inside the
+loop — "arrived at the response" is not "arrived".
+
 **Detector algebra (arms on any check the change adds or relies on):** a
 guard, assertion, reconciliation, health check, or equality-skip is a
 predicate over a domain — confirming it fires on the example case is not
