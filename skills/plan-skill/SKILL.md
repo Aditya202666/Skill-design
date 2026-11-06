@@ -69,13 +69,24 @@ BEFORE planning.
   person; near-miss boundary phrases become routing-bench cases.
   Scored on the four description dims — specificity, trigger
   coverage, false-positive resistance, boundary clarity.
+- **Done-definition audit — the designed skill's outcome edge.**
+  For the proposed skill, name its artifact and where its outcome
+  lands (a user, a consumer, a downstream service). The verdict/done
+  definition must reach the outcome's endpoint — or name the
+  stopping point + an owner inside the loop. A skill whose
+  verification stops at its own artifact's boundary ships the
+  boundary bug into every run it ever makes. (The repo edge is not
+  the outcome edge — debugger-deep carries the twin.)
 - **Bench design is part of the deliverable.** Discriminating
   metrics (the delta that justifies shipping — if the existing
   skill ties on it, the new one dies by its own bench), fixtures
-  with landmines outside the repo tree, arms including control +
-  existing-skill-as-is + candidate, ground truth outside the tree,
-  score-the-artifact rules. Anti-approval encoded: the bench can
-  kill the skill the plan proposes.
+  with landmines outside the repo tree — including a boundary-
+  crossing landmine, where the outcome lives outside the artifact's
+  surface (second repo, downstream consumer) and an arm that
+  verifies at the artifact's edge must fail the fixture — arms
+  including control + existing-skill-as-is + candidate, ground
+  truth outside the tree, score-the-artifact rules. Anti-approval
+  encoded: the bench can kill the skill the plan proposes.
 - **v1 scope:** plan + bench design. Building the SKILL.md is
   downstream execution; the plan's slices carry done-evidence so
   executor can consume them.

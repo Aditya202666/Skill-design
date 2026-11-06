@@ -65,6 +65,11 @@ without domain data is this mode's named failure.
   shrink): re-injection bloat, serial independent I/O, one-size
   model routing, synchronous full-fidelity logging, flat caps.
   Delete accidental, contain essential, never hide essential.
+- **End-to-end arrival is a design element.** Every effect chain in
+  the design names its destination and who verifies arrival there —
+  stage-local done-gates don't compose into outcome correctness; an
+  unchecked hop between stages is a named risk. The observability
+  map needs a signal at the destination, not only at the stages.
 - **Observability is designed, not sprinkled.** Placement rule:
   decisions / state-changes / boundary-crossings only. Correlation
   ID propagated end-to-end with origin markers; every signal names

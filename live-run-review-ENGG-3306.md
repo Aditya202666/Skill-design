@@ -430,9 +430,59 @@ runs-convention skills).
   locally-checkable chain would have been walked — mechanism verified
   against the landed fix.
 
-Not done: a full blind replay (fresh agent + updated skill on the
-!262 fixture) — stronger but a bench item, not a same-day check.
-R4/P1/P2/C2 wording is in but unbenched — N=1 stands.
+## Blind replay (same day, `bench/items/engg3306-live/`)
+
+Two blind arms on the real fixture — fresh-context agents, updated
+skill text only, inputs = ticket + repos. Baseline = the 5 old-skill
+live runs.
+
+**reviewer-live** (`runs/engg3306-live/reviewer-live.md`):
+- **O1 FIRED** — walked into data-warehouse, verified the `message`
+  hop at `data-sources.ts:580-585`, put it in the blast-radius
+  contract. Old skill never left the repo in 4 rounds.
+- **Class census fired** — all 19 platforms: 9 fixed + 10 already
+  rethrowing.
+- **2 NEW real findings live never caught:**
+  - HIGH — got-10 `ParseError.message` embeds the full URL incl.
+    `searchParams` → `consumer_secret`/`api_token`/`utoken` leak via
+    `error.message` at `adapterCall.ts:69` + `config.ts:51,90`
+    (a ticket-named site the MR never touched). Verified by my own
+    probe: `cs_SECRET456` verbatim in the message. **Real prod bug.**
+  - MEDIUM — hardcoded socks-proxy credential `adapterCall.ts:10`
+    (`socks://palani:007pass@…`) — a third credential literal,
+    uncatalogued until now.
+- **R1 partial** — the literal sweep ran (found :26 + the proxy
+  password) but still missed the `utils.ts:9` twin. Sweep fires;
+  exhaustiveness on the specific literal is imperfect.
+- Regex gap catch (`code|session|cookie` unredacted while the diff
+  removes `code` from a log) + `checkValidShopifyShop` residual
+  re-derived + zero re-reported fixes. Verdict: `fix 1, 2 first`.
+
+**plan-code-live** (`runs/engg3306-live/plan-code-live/`):
+- **O1 FIRED, hard** — traced the outcome chain through **four**
+  repos (dw-sync-initiator → data-warehouse → web-app proxy →
+  SPA/wizard), fenced scope around the verified path: "In — the two
+  repos the verified outcome path passes through; Out — web-app
+  (verified thin proxy)". Old plan fenced all of that out.
+- **19-platform census** + verdict `PARTLY-STALE` — correctly
+  discovered the fix already exists on the branches and re-planned
+  the residual (test scaffolding, `864d133` hitchhiker, merge/deploy,
+  ops). Graded reality, not the ticket's assumption.
+- **1 wrong grade** — `adapterCall.ts:69` marked safe; refuted by
+  the reviewer's ParseError probe. Shared blind spot with the live
+  plan — the enumerable-props probe ≠ the message-string probe.
+
+**Honest score:** O1 fires on both arms — the boundary bug is fixed
+at the mechanism level. R4/census fires. R1 fires but isn't
+exhaustive on a specific literal. New rules netted 3 real findings
+beyond the live runs; one blind spot (ParseError-in-message) hit
+1 of 2 arms — worth a stack-file note in `stacks/js-ts.md` (got:
+`ParseError` embeds the request URL in `.message`; `{err}` is safe
+but `error.message` is not).
+
+Not done: benched discrimination for R4/P1/P2/C2 (synthetic
+fixtures); multi-ticket replication — N=1 still stands, now with
+2 blind replays on top of it.
 
 Skipped / did not check: whether `utils.ts:9`'s copy is reachable in
 prod deploys (it is in `src/platforms/`, compiled — presumed live);

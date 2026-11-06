@@ -27,6 +27,14 @@ work that can fail without anyone hearing.
 - HTTP/fetch: no timeout/abort, `fetch` NOT rejecting on HTTP 4xx/5xx
   (only network failures reject — `.ok` must be checked), response body
   not consumed/cancelled.
+- got errors and credential leaks: `HTTPError` serializes to
+  `{name, code}` — `{err}` logs are safe; `ParseError` (200 +
+  non-JSON body) embeds the **full request URL incl. query string**
+  in `.message` — `error: error.message` leaks `?consumer_secret=…`
+  style params. Version matters: got 9 puts `path`/`url`/`gotOptions`
+  as *enumerable* props (whole-error logs leak); got 10 makes them
+  non-enumerable. Probe the installed major — don't assume the
+  library's shape.
 - TypeScript: `as` casts lying, `any` slipping in, non-null `!` on a
   value that can be null, generics widening, `.d.ts` drifted from `.js`
   reality.
