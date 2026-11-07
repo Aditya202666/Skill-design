@@ -15,7 +15,7 @@ The user picks both settings per request. If not specified, use the defaults: **
 - **2 — UI + read-only internals (default):** The tester can use everything from level 1, plus read-only access to application logs, MySQL/Postgres SELECT queries, Redis/queue inspection, and pod/job status. Steps may name exact log strings, tables, columns, and queue names — but must never require a DB write, a deployment/kubectl action, an endpoint/curl call, or code access.
 - **3 — full access:** The tester has engineering-level access: DB writes, running code/scripts locally, calling endpoints, exec'ing into pods, modifying data. Steps may include INSERT/UPDATE statements, local commands, and curl calls. Still scope every step to the change — do not turn "full access" into a license to rebuild the world.
 
-A step that requires access the level does not grant is a broken step. Rewrite it at the highest level the tester has, or drop it and say what cannot be verified at that level.
+A step that requires access the level does not grant is a broken step — and so is one that names a screen, form, field, or input you haven't verified. Rewrite it at the highest level the tester has, or mark the unverified surface with an owner and a check, instead of writing it from imagination.
 
 ### Format — how the checks are written
 
@@ -34,6 +34,7 @@ Whichever format is used, every check ends with an observable expected result. N
 3. **Each expected result uses two signals where available.** The log line AND the stored row AND the downstream effect (or its absence). One metric alone can lie.
 4. **One purpose check at the end.** The real signal still gets through: the true change reaches its consumer (search, dashboard, downstream service). Silence is only success when real changes still arrive.
 5. **Hypothesis where one exists.** If code review produced a suspected break, name the mechanism inside the scenario's `Expect:` — e.g. "likely fails because the condition reads the stored flag". A pass then disproves a real suspicion instead of just observing nothing caught fire.
+6. **UI steps ground in the real surface, not the imagined one.** Before a step names a page, form, field, button, or navigation path, verify it exists — read the UI's own code when that repo is local (a sibling repo is local), else the ticket's evidence or a screenshot. Name what the user actually sees — the real page and field labels, not the code's names — and the path they take to get there. Every input a step uses must be enterable: a form that rejects the bad value client-side makes the step unexecutable (broken like an access-locked one — name which input blocks it and what's still testable). UI unreadable locally → surface details are `assumed` + who can verify: QA meets an unverified step as a failure, not an instruction.
 
 ## Output
 
