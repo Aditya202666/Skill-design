@@ -187,8 +187,17 @@ capped; mechanism and fix direction each; the hunts table; mandatory
 
 Runs live in the item dir — `work/<item>/` where `<item>` is the
 MR/issue id or a kebab slug (`.devin/work/` if `work/` is taken).
-First run on an item writes item-level `manifest.md` (ask, source,
-links, scope — document before changes). Each run adds
+
+Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
+check `.gitignore`, append the entry if absent (create the file if
+needed); for this read-only skill it is the *sole* exception to rule 5,
+and the report names it. (2) The ticket goes on record: name/number +
+details (file path, or the ask verbatim) in the item manifest. (3)
+Layout follows the work convention exactly — no flat dumps,
+date-prefixed dirs, or invented filenames.
+
+First run on an item writes item-level `manifest.md` (ask, ticket,
+source, links, scope — document before changes). Each run adds
 `runs/NN-reviewer/`: `manifest.md` FIRST (slim — this run's scope
 delta + assumptions), `hunt-table.md` when hunts exceed response size,
 `report.md` LAST (findings per `output.md` + verdict + not-checked);
@@ -199,15 +208,29 @@ Human comments and cross-run decisions append to the item's
 starting; trust its files over recollection. Repos may gitignore or
 commit `work/`.
 
-## The close — plain language
+## The close — the message is the deliverable
 
-The run's last output — the closing message and `report.md` —
-reads for a non-team-member: the verdict, what each finding means
-for a user of the software, and what wasn't checked. Everyday
-words, short sentences; a technical term that can't be avoided is
-explained in a few words on first use — the bar `output.md`'s
-style rules serve. Paths, lines, log strings, and severities stay
-exact — it's the language around them that simplifies.
+The closing message is what the requester reads — `report.md` is the
+annex. Six blocks, in order (an empty one says so, it isn't skipped):
+
+1. **The problem** — what the change is for and what it risks, in
+   plain terms (output.md's "What this change does" is the model).
+2. **The verdict** — ship / fix N first / rework, one line.
+3. **The substance** — the findings that matter: each what it breaks,
+   the concrete case, and who notices.
+4. **Verified vs assumed** — what was checked (zones swept, signals
+   run); then the assumption register: every material claim left
+   unprobed, each with owner + named check.
+5. **Still open** — the `Not checked` list and who owns each entry.
+6. **Next action** — what happens now, or what the reader decides
+   (e.g. "fix 2 and 5, the rest can follow").
+
+Everyday words, short sentences; a technical term that can't be
+avoided is explained in a few words on first use — the bar
+`output.md`'s style rules serve. Paths, lines, log strings, and
+severities stay exact — the language around them simplifies. The
+reader must be able to decide without opening a file — thin is the
+failure, not length.
 
 ## Boundary
 

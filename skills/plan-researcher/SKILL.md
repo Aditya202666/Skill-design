@@ -139,14 +139,34 @@ work queue is `~/.config/devin/research/gaps.md` — drain it
 top-down; "enough" = recurring gaps stop appearing on real work
 and probe fixtures go green.
 
-## The close — plain language
+## The close — the message is the deliverable
 
-The run's last output reads for a non-team-member: what was
-written to the corpus and where, what it covers, and the boundary
-it names. Everyday words, short sentences; a technical term that
-can't be avoided is explained in a few words on first use. File
-paths, sources, and the coverage manifest stay exact — it's the
-language around them that simplifies.
+The closing message is what the requester reads — the corpus file is
+the annex. Six blocks, in order (an empty one says so, it isn't
+skipped):
+
+1. **The problem** — what knowledge was needed and for what, in
+   plain terms.
+2. **The verdict** — what was written to the corpus and where, one
+   line.
+3. **The substance** — what the file covers: the operational rules a
+   consumer can now apply, and the boundary it names.
+4. **Verified vs assumed** — sources used (primaries, tier) and what
+   was triangulated; then every claim that couldn't be verified,
+   each with how the file marks it.
+5. **Still open** — the stated ceiling: what the sources don't
+   answer and who to consult.
+6. **Next action** — what the requester can now do that it couldn't.
+
+Everyday words, short sentences; a technical term that can't be
+avoided is explained in a few words on first use. File paths,
+sources, and the coverage manifest stay exact — the language around
+them simplifies. The reader must be able to decide whether the
+corpus now serves the need without opening the file — thin is the
+failure, not length.
+
+A research run writes to the corpus (and `gaps.md`) only — it
+changes nothing else on disk.
 
 ## Boundary — who owns what
 

@@ -46,7 +46,9 @@ of the skill.
 3. **Name the smallest complete change.** List every place the change
    must reach before editing — callers, sibling branches, scratch
    artifacts, retry regions. The list is the scope; the ticket's
-   wording is not.
+   wording is not. The list's surface is a number in the report —
+   "places the change must reach: N (method: grep `X`, call-graph
+   walk)" — an unstated surface can't be audited for completeness.
 4. **A plan's unknowns are your obligations.** Working from a plan or
    spec: its unknowns ledger is part of the scope — every item owned
    to the implementer gets closed inside a slice or carried as
@@ -74,7 +76,18 @@ Changing what a shared function can *do* — newly reject, throw, return
 `undefined`, new parameter — changes every call site's failure modes.
 Grep the call sites; at each, name where the new failure lands at the
 *earliest moment it can fire*. A sweep naming 2 of 15 sites fixes 2 of
-15 crashes — every site handled or deferred in writing.
+15 crashes — every site handled or deferred in writing, and the count
+is reported: "consumers: N sites (pattern `X`)".
+
+**3b. Pattern fix → sibling census, tabulated in the report.**
+A bug repaired in code matching a repeatable pattern — an idiom, a
+call shape, a config idiom the codebase uses elsewhere — gets the
+*pattern* grepped (not just the symbol you touched) and every hit
+censused: `same bug / different / n/a`. Frame-3's list is the
+change's blast radius; the census is the *bug's* — it exists whether
+or not your diff touches those sites. The report carries the census
+table (site → verdict); a sweep that isn't tabulated is unauditable,
+and a census the report doesn't show is assumed not to have run.
 
 **4. A check defines a domain — name a passing case.**
 Every guard splits inputs into pass/fail. Name an input that should
@@ -173,6 +186,12 @@ adjacent subset, not a restatement.
 - **The commit contains only the change** — before committing,
   enumerate the staged set (`git status`): work already staged that
   isn't yours is named, not swept into your commit.
+- **Assumption register.** The report carries one "Assumed / not
+  probed" table — claim · why it wasn't probed · owner · the check
+  that would settle it. `reasoned`/`assumed` on a load-bearing claim
+  while a probe was reachable is a finding against the run, not a
+  grade; material assumptions cap the verdict — no "done" claim while
+  load-bearing claims sit unprobed.
 - Close with: what you verified, what you didn't, the risk that
   remains — one line each, written per The close below.
 
@@ -212,26 +231,52 @@ adjacent subset, not a restatement.
 
 Runs live in the item dir — `work/<item>/` where `<item>` is the
 MR/issue id or a kebab slug (`.devin/work/` if `work/` is taken).
-First run on an item writes item-level `manifest.md` (ask, source,
-links, scope — document before changes). Each run adds
+
+Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
+check `.gitignore`, append the entry if absent (create the file if
+needed); it's the one repo file a run modifies *outside the change
+itself*, and the report names it. (2) The ticket goes on record: name/number +
+details (file path, or the ask verbatim from chat) in the item
+manifest — `none — ad-hoc` when there is none. (3) Any branch created
+is named for the ticket (`engg-3306`) or a clear kebab slug carrying
+the ticket code — never `fix`/`patch`/opaque. Layout follows the work
+convention exactly — no flat dumps, date-prefixed dirs, or invented
+filenames.
+
+First run on an item writes item-level `manifest.md` (ask, ticket,
+source, links, scope — document before changes). Each run adds
 `runs/NN-coder/`: `manifest.md` FIRST (slim — this run's scope
 delta + assumptions), `report.md` LAST (evidence tiers + what wasn't
 checked + risks); each run ends by appending its line (dir, date,
 verdict) to the item manifest's run index — a drifting index is how
 runs get lost. Human comments and cross-run decisions append to
 the item's `comments.md`. Resume: check `work/` for a matching item
-before starting; trust its files over recollection. Repos may
-gitignore or commit `work/`.
+before starting; trust its files over recollection. `work/` is
+gitignored, never committed — setup step 1, not a team choice.
 
-## The close — plain language
+## The close — the message is the deliverable
 
-The run's last output — the closing message, and `report.md` when
-one is written — reads for a non-team-member: what changed, what
-was verified and how, what wasn't checked, the risk that remains.
+The closing message is what the requester reads — `report.md` is the
+annex. Six blocks, in order (an empty one says so, it isn't skipped):
+
+1. **The problem** — what was asked / what was broken, in plain
+   terms.
+2. **The verdict** — what's now true, one line.
+3. **The substance** — what changed at behavior level (before →
+   after), plus the sibling census if a pattern was fixed: every
+   similar site, its verdict.
+4. **Verified vs assumed** — what was verified and how (command +
+   output); then the assumption register: every material claim left
+   unprobed, each with owner + named check.
+5. **Still open** — what wasn't checked, what remains undecided, and
+   who owns it.
+6. **Next action** — what happens now, or what the reader decides.
+
 Everyday words, short sentences; a technical term that can't be
 avoided is explained in a few words on first use. Paths, lines,
-commands, and evidence grades stay exact — it's the language
-around them that simplifies.
+commands, and evidence grades stay exact — the language around them
+simplifies. The reader must be able to decide without opening a
+file — thin is the failure, not length.
 
 ## Boundary — who owns what
 

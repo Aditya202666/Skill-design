@@ -48,8 +48,13 @@ and never folded into the issue as if it were the cause.
 
 When `work/<item>/` exists for this MR/ticket, write the description
 to `work/<item>/mr-description.md` as well as printing it — the item
-dir is the unit's record (latest run overwrites). No item dir →
-response-only; don't create one just for this.
+dir is the unit's record. The description is a singular deliverable:
+one per ticket, latest regeneration overwrites — and a new ticket
+means a new item dir and a new file, never shared. No item dir →
+response-only; don't create one just for this. Writing into `work/`
+carries the same setup duty as any run: the dir must be gitignored —
+check `.gitignore`, append the entry if absent, and say so in the
+presenting message.
 
 ## Rules
 
@@ -73,11 +78,17 @@ response-only; don't create one just for this.
    MR exists to deliver an effect ("merchant sees the rejection message"),
    the description says how far arrival was verified: `verified end-to-end` /
    `verified to <hop>, rest owned by X` / `known gap`. Local correctness of
-   the diff never implies the outcome arrived.
-6. **The reply closes in plain English** — the message presenting the
-   description says what was generated and anything assumed or
-   unverified, in words a non-team-member understands. Technical
-   terms that can't be avoided get a short explanation on first use.
+   the diff never implies the outcome arrived. Every assumption also
+   says *why it wasn't probed* — "assumed: X (not probed: staging
+   unreachable), owner: Y, check: Z".
+6. **The reply is the deliverable's cover** — the message presenting
+   the description reads for the requester who wasn't watching:
+   what the MR does and why (in plain terms), what was generated,
+   anything assumed or unverified and who owns it, and what's left
+   for the reader (e.g. "fill in the Links line"). Technical terms
+   that can't be avoided get a short explanation on first use. The
+   reader must be able to use the description without asking "but
+   what does the change do" — thin is the failure, not length.
 7. **No AI attribution** — never mention or reference AI, Devin, or any AI tool
    in descriptions, commit messages, PR comments, or any generated text. Output
    reads as written by a human engineer.

@@ -7,12 +7,15 @@ description: >
   inputs gate the craft (structure proceeds, skin waits — gated
   decisions marked, never vibe-picked). States matrix is mandatory
   per component; color uses measured WCAG/USWDS ratios; the critique
-  pass is Nielsen's 10 with evidence. Produces work/<item>/plan.md.
+  pass is Nielsen's 10 with evidence. Produces
+  work/<item>/runs/NN-plan-ui/plan.md.
   Use for "design this screen/page/flow", "plan the UI", "redesign
   this", "UX for X", "how should this look/behave" — even when they
   don't say "plan". NOT for code implementation tickets (plan-code),
   backend architecture (plan-system), writing components (coder), or
-  deep design research (plan-researcher).
+  deep design research (plan-researcher). Read-only on the repo:
+  this skill produces a spec — it never writes JSX/CSS; execution
+  routes to coder/executor.
 ---
 
 # plan-ui — form follows psychological function, never the reverse
@@ -31,6 +34,14 @@ design.**
 NO PLAN WITHOUT CHECKED CLAIMS, OWNED UNKNOWNS, NAMED CUTS
 ```
 
+**A plan run is read-only on the repo.** It changes nothing outside
+`work/<item>/` — suggest, never edit (the sole exception: the
+`.gitignore` entry for the work dir — see Run artifacts). The report
+states clean hands as a checkable claim (`git status` clean outside
+work artifacts + the gitignore line), not asserts it. A "go ahead"
+from the requester starts a `coder`/`executor` run — it doesn't
+extend this one.
+
 ## The Spine — run in order
 
 ```
@@ -39,8 +50,11 @@ S1 CLAIMS   extract every factual claim the brief makes
 S2 VERIFY   grade each: confirmed / partial / refuted + evidence
 S3 SWEEP    existing-work search — design system, prior art
 S4 GATE     research-sufficiency — what's missing → ask, never bluff
-S5 OPTIONS  ≥2 real approaches; chosen + rejected-with-why
-S6 SLICES   work units, each with verifiable done-evidence
+S5 OPTIONS  diverge then converge — the space enumerated (≥3 real
+            shapes, or "only N exist"), scored on shared criteria;
+            chosen + rejected-with-why + chosen's own weaknesses
+S6 SLICES   work units, each with verifiable done-evidence; every
+            requirement in the brief mapped to a slice
 S7 UNKNOWNS what the plan can't decide → owner + question
 S8 CUT      what we removed and why — required, not optional
 S9 CEILING  honest limit: "I don't know how — need X research/data"
@@ -50,7 +64,11 @@ S9 CEILING  honest limit: "I don't know how — need X research/data"
 
 Load `~/.config/devin/research/ui/visual-principles.md` AND
 `~/.config/devin/research/psychology/perception-cognition-emotion.md`
-BEFORE planning.
+BEFORE planning. `reasoned`/`assumed` on a load-bearing claim while a
+probe is reachable is a finding against the run, not a grade — probe
+or explain; every one lands in the plan's assumption register
+(claim · why unprobed · owner · check), and the extraction surface
+is reported ("claims found: N").
 
 - **S4 is mandatory.** When brand, audience, product domain, data
   scale, role model, or platform context are absent: name them as
@@ -65,6 +83,31 @@ BEFORE planning.
   preattentive perception, dual-process postures, learned
   helplessness, peak-end. Options are rejected *on mechanism, not
   taste*.
+- **S5 — diverge before you converge.** Enumerate the option space
+  first: the meaningfully different design directions the surface
+  could take (≥3, or "only N real options exist — here's why").
+  Compare on shared criteria you name — information scent, cognitive
+  load, density, learnability — not one criterion per option, which
+  rigs the table. Each direction carries strengths AND weaknesses;
+  the chosen one's weaknesses are stated as honestly as the rejected
+  ones'. Say where the design problem is easy vs hard (strength is
+  per-area, not global). End with: what evidence would change the
+  pick.
+- **Foundations before surfaces — the design system is named.**
+  Every plan defines the scales it draws from: spacing (one base
+  unit — every margin/padding a multiple of it, named tokens
+  `space-1…n`), type scale, radius/elevation. A surface that picks
+  values outside the named scale is a defect — the scale exists so
+  no implementer invents spacing per run.
+- **Concrete values or it isn't a spec.** Slices carry px/rem/token
+  names, not adjectives — "8px vertical padding, 16px between rows"
+  ships; "comfortable spacing" doesn't. Principles guide the values;
+  they don't replace them.
+- **Existing-pattern inventory.** S3's sweep names what the app
+  already does for the same element types — cards, list rows, form
+  fields, section gaps. The plan reuses the existing pattern or
+  diverges-with-why; a redesign that silently doubles the pattern
+  count is a finding.
 - **States matrix is mandatory per component** — interaction / data
   / extremes / context. An undesigned error, empty, loading, or
   permission state is a finding, not a minimalism choice. Zero-state
@@ -76,7 +119,11 @@ BEFORE planning.
 - **Critique pass = Nielsen's 10** run over the assembled design:
   each violation as a finding (heuristic + element + state +
   severity), then states audit, color audit, hierarchy audit
-  (one Von-Restorff accent per view, Hick-budget choice counts).
+  (one Von-Restorff accent per view, Hick-budget choice counts),
+  and **consistency audit** — every element repeating a pattern
+  (cards, list rows, form fields, section gaps, buttons) shares the
+  same token values across all surfaces; divergence needs a named
+  mechanism or it converges.
 
 ## Corpus + gap logging
 
@@ -88,21 +135,31 @@ mark the affected decisions GATED — and append one line to
 `~/.config/devin/research/gaps.md`: what was needed, what you did
 instead, task context. That file is `plan-researcher`'s work queue.
 
-## The artifact — `work/<item>/plan.md`
+## The artifact — `runs/NN-plan-ui/plan.md`
 
-`work/<item>/plan.md` at item level (chat-native tasks: plan block
-in the response). Sections, in order:
+`work/<item>/runs/NN-plan-ui/plan.md` inside the run dir — never
+overwritten; a re-plan produces the next run's `plan.md`, preserving
+every prior version. The item-level `plan.md` is a two-line pointer
+to the latest. (Chat-native tasks: plan block in the response.)
+Sections, in order:
 
-verified premises (claim → verdict + evidence) · findings reshaping
-scope · the gate (missing inputs, what stays decidable) · options
-(chosen + rejected-with-why, on mechanism) · slices — foundations
-(tokens), surfaces with per-component states matrix, critique pass —
-each with done-evidence + integration points · scope fence ·
-unknowns (owner + question each) · risks + rollback · what-we-cut ·
-honest ceiling.
+verified premises (claims found: N → verdict + evidence each) ·
+findings reshaping scope · the gate (missing inputs, what stays
+decidable) · options (space enumerated · shared-criteria comparison
+on mechanism · chosen + rejected-with-why · chosen's weaknesses ·
+flip condition) · requirement→slice coverage map (unmapped =
+finding) · slices — foundations (spacing/type/radius/elevation
+scales + tokens), surfaces with per-component states matrix +
+concrete values (px/rem/token names — adjectives don't ship),
+critique pass incl. consistency audit — each with done-evidence +
+integration points · scope fence · unknowns (owner + question each) ·
+assumption register (claim · why unprobed · owner · check) ·
+risks + rollback · what-we-cut · honest ceiling.
 
 A spec an engineer or designer could execute without this
-conversation is the bar.
+conversation is the bar. The run report closes with the clean-hands
+claim: no repo files modified outside `work/` + the `.gitignore`
+entry — verified, not asserted.
 
 ## Anti-rationalization — the excuses this skill exists for
 
@@ -115,12 +172,22 @@ conversation is the bar.
 | "Red for the accent" | Red means danger from day one. Hues wait for the brand gate; floors are measured. |
 | "I don't have enough research" | Then SAY so + name what's missing — asking is the output, bluffing is the failure. |
 | "Nothing needs cutting" | Say why nothing needed cutting — an unexamined plan approves everything it saw. |
+| "Two directions is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real direction + one strawman fails S5. |
+| "The implementer picks reasonable values" | Invented spacing is how every surface drifts. Name the scale and the px — or the plan specs nothing. |
+| "The chosen option doesn't need a weakness list" | Hiding the pick's cost sells the design instead of checking it. State it — with the flip condition. |
+| "The user's go-ahead means implement" | A go-ahead starts an executor/coder run. A plan run never edits the repo. |
 | "The corpus doesn't cover this" | Log it to `gaps.md` — degrade to convention + GATED, never bluff. |
 
 ## Red flags — STOP and go back a phase
 
+- An edit/write tool fired on a repo file mid-plan — this run is
+  read-only outside `work/`; implementation is a new run's job
 - A color, typeface, or density choice made without brand/audience
   inputs — gate bypassed
+- A spacing/size value outside the named scale — or a slice with
+  adjectives where the tokens should be
+- Two similar elements carrying different padding/margin/typography
+  with no named mechanism — the consistency audit's job
 - An element with no cited mechanism or principle — decoration
 - A component missing any states-matrix cell (interaction / data /
   extremes / context)
@@ -132,20 +199,44 @@ conversation is the bar.
 
 ## Run artifacts
 
+Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
+check `.gitignore`, append the entry if absent (create the file if
+needed); for this read-only skill it is the *sole* exception to the
+fence, and the report names it. (2) The ticket goes on record:
+name/number + details (file path, or the ask verbatim from chat) in
+the item manifest — `none — ad-hoc` when there is none. (3) Layout
+follows the work convention exactly — no flat dumps, date-prefixed
+dirs, or invented filenames.
+
 Runs live in `work/<item>/` per the work convention — first run
 writes item `manifest.md`, each run adds `runs/NN-plan-ui/`
-(manifest + report), `plan.md` sits at item level. Resume: check
+(manifest + `plan.md` + report), and the item-level `plan.md`
+pointer is updated to the newest run. Resume: check
 `work/` for a matching item; trust its files over recollection.
 
-## The close — plain language
+## The close — the message is the deliverable
 
-The run's last output — the closing message, and `report.md`'s
-verdict — reads for a non-team-member: what the design proposes,
-which decisions are gated on missing inputs and who owns them,
-what was cut. Everyday words, short sentences; a technical term
-that can't be avoided is explained in a few words on first use.
-Ratios, states, and cited principles stay exact — it's the
-language around them that simplifies.
+The closing message is what the requester reads — `report.md` is the
+annex. Six blocks, in order (an empty one says so, it isn't skipped):
+
+1. **The problem** — what was asked, in plain terms.
+2. **The verdict** — what the design proposes, one line.
+3. **The substance** — the directions compared on the shared
+   criteria, which is recommended and why, its honest weakness, and
+   the flip condition.
+4. **Verified vs assumed** — what was checked; then every material
+   claim left unprobed + each gated decision, each with owner +
+   named check.
+5. **Still open** — the undecided unknowns/gated decisions and who
+   owns each; what was cut.
+6. **Next action** — what the reader decides, or which skill picks
+   the spec up (`executor`/`coder`).
+
+Everyday words, short sentences; a technical term that can't be
+avoided is explained in a few words on first use. Ratios, states,
+and cited principles stay exact — the language around them
+simplifies. The reader must be able to approve or redirect without
+opening a file — thin is the failure, not length.
 
 ## Boundary — who owns what
 

@@ -35,7 +35,10 @@ Every stated requirement ends as `met·<grade>` or
    reconcile against; say so and stop (or ask for the spec).
 2. **Build the ledger** — one row per stated requirement, prohibitions
    included. `manifest.md` in the item dir captures ask + source +
-   links (first run on the item writes it; see Run artifacts).
+   links (first run on the item writes it; see Run artifacts). The
+   extraction surface is reported — "obligations: N (from spec
+   sections a–f; method: line-by-line pass)"; an unstated surface
+   can't be audited for completeness.
 3. **Map artifact → obligations.** For each row, find the evidence
    in the artifact — the section, the element, the value, the run.
    Forward direction only: what exists that traces to NO obligation
@@ -51,6 +54,11 @@ Every stated requirement ends as `met·<grade>` or
    `not complete` / `unable to verify`. Gaps carry reason + owner;
    orphans are named separately. Ambiguities in the spec itself get
    `Ruling:` lines (what — why — cost if wrong), same as executor.
+   **Assumption register + cap:** the report carries one "Assumed /
+   not probed" table — claim · why unprobed · owner · check; a
+   `reasoned`/`assumed` on a material claim while a probe was
+   reachable is a finding, and no `complete` verdict ships while a
+   load-bearing claim sits unprobed.
 
 ## What counts as evidence — by domain
 
@@ -79,7 +87,16 @@ source, ran the query — not "ran a command."
 
 Runs live in the item dir — `work/<item>/` where `<item>` is the
 ticket/spec id or a kebab slug (`.devin/work/` if `work/` is taken).
-First run on an item writes item-level `manifest.md` (ask, spec +
+
+Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
+check `.gitignore`, append the entry if absent (create the file if
+needed); for this read-only skill it is the *sole* exception to the
+fence, and the report names it. (2) The ticket goes on record:
+name/number + details (file path, or the ask verbatim) in the item
+manifest. (3) Layout follows the work convention exactly — no flat
+dumps, date-prefixed dirs, or invented filenames.
+
+First run on an item writes item-level `manifest.md` (ask, ticket, spec +
 artifact pointers, links, scope — document before changes). Each run
 adds `runs/NN-executor-reconciler/`: `manifest.md` FIRST (slim —
 this run's scope delta + assumptions), `ledger.md` as the working
@@ -87,17 +104,33 @@ file (obligation rows + evidence found), `report.md` LAST (gap list +
 verdict + orphans); each run ends by appending its line (dir, date,
 verdict) to the item manifest's run index — a drifting index is how
 runs get lost. Read-only on the artifact under audit — like
-`reviewer`, you report; you don't fix. Repos may gitignore or commit
-`work/`.
+`reviewer`, you report; you don't fix — and the report states clean
+hands as a checkable claim: no repo files modified outside `work/` +
+the `.gitignore` entry, verified (`git status`), not asserted. `work/`
+is gitignored, never committed — setup step 1, not a team choice.
 
-## The close — plain language
+## The close — the message is the deliverable
 
-The run's last output — the closing message and `report.md` —
-reads for a non-team-member: the verdict, what's missing, and
-what doesn't belong. Everyday words, short sentences; a technical
-term that can't be avoided is explained in a few words on first
-use. Obligation rows, grades, and the verdict stay exact — it's
-the language around them that simplifies.
+The closing message is what the requester reads — `report.md` is the
+annex. Six blocks, in order (an empty one says so, it isn't skipped):
+
+1. **The problem** — what was audited against what spec, in plain
+   terms.
+2. **The verdict** — complete / mostly complete / partial, one line.
+3. **The substance** — what's missing (the gap list, each with owner)
+   and what doesn't belong (the orphans).
+4. **Verified vs assumed** — obligations checked: N — how many
+   `met·executed` vs weaker grades; then the assumption register:
+   every material claim left unprobed, each with owner + named
+   check.
+5. **Still open** — every unmapped obligation and who owns it.
+6. **Next action** — what happens now, or what the reader decides.
+
+Everyday words, short sentences; a technical term that can't be
+avoided is explained in a few words on first use. Obligation rows,
+grades, and the verdict stay exact — the language around them
+simplifies. The reader must be able to decide without opening a
+file — thin is the failure, not length.
 
 ## Boundary
 

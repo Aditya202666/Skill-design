@@ -7,13 +7,16 @@ description: >
   sacrificed (ATAM); essential vs accidental complexity is split;
   "works but slow" is a defect until proven essential and "fast
   enough" is a number (metric + percentile + condition + reason).
-  Measurement precedes remediation. Produces work/<item>/plan.md.
+  Measurement precedes remediation. Produces
+  work/<item>/runs/NN-plan-system/plan.md.
   Use for "design this system", "architecture for X", "where should
   logging go", "make this faster", "how do we scale/structure this",
   "add observability" — even when they don't say "plan". NOT for
   code implementation tickets (plan-code), interface/UX design
   (plan-ui), skill design (plan-skill), deep research
   (plan-researcher), or root-causing a live failure (debugger-deep).
+  Read-only on the repo: this skill produces a design — it never
+  implements; execution routes to coder/executor.
 ---
 
 # plan-system — architecture is tradeoffs declared, not boxes drawn
@@ -30,6 +33,14 @@ measurement" instead of bluffing. Undeclared sacrifice is a finding.
 NO PLAN WITHOUT CHECKED CLAIMS, OWNED UNKNOWNS, NAMED CUTS
 ```
 
+**A plan run is read-only on the repo.** It changes nothing outside
+`work/<item>/` — suggest, never edit (the sole exception: the
+`.gitignore` entry for the work dir — see Run artifacts). The report
+states clean hands as a checkable claim (`git status` clean outside
+work artifacts + the gitignore line), not asserts it. A "go ahead"
+from the requester starts a `coder`/`executor` run — it doesn't
+extend this one.
+
 ## The Spine — run in order
 
 ```
@@ -38,8 +49,11 @@ S1 CLAIMS   extract every factual claim the ask makes
 S2 VERIFY   grade each: confirmed / partial / refuted + evidence
 S3 SWEEP    existing-work search — incumbent systems, prior decisions
 S4 GATE     research-sufficiency — what's missing → ask, never bluff
-S5 OPTIONS  ≥2 real approaches; chosen + rejected-with-why
-S6 SLICES   work units, each with verifiable done-evidence
+S5 OPTIONS  diverge then converge — the space enumerated (≥3 real
+            shapes, or "only N exist"), scored on shared criteria;
+            chosen + rejected-with-why + chosen's own weaknesses
+S6 SLICES   work units, each with verifiable done-evidence; every
+            requirement in the ask mapped to a slice
 S7 UNKNOWNS what the plan can't decide → owner + question
 S8 CUT      what we removed and why — required, not optional
 S9 CEILING  honest limit: "I don't know how — need X research/data"
@@ -49,7 +63,11 @@ S9 CEILING  honest limit: "I don't know how — need X research/data"
 
 Load `~/.config/devin/research/system-design/fundamentals.md`
 BEFORE planning. S4 is mandatory and S9 expected — system design
-without domain data is this mode's named failure.
+without domain data is this mode's named failure. `reasoned`/`assumed`
+on a load-bearing claim while a probe is reachable is a finding
+against the run, not a grade — probe or explain; every one lands in
+the plan's assumption register (claim · why unprobed · owner ·
+check), and the extraction surface is reported ("claims found: N").
 
 - **"Fast enough" is a number.** Metric + percentile + condition +
   reason, or the plan's first slice is measurement. "Make it
@@ -60,6 +78,15 @@ without domain data is this mode's named failure.
 - **ATAM-lite per element.** Every design element names attributes
   served AND sacrificed. An element serving everything sacrifices
   nothing — that's a tell.
+- **S5 — diverge before you converge.** Enumerate the option space
+  first: the meaningfully different architectures that could serve
+  (≥3, or "only N real options exist — here's why"). Compare on
+  shared criteria you name — latency, cost, operability, blast
+  radius — not one criterion per option, which rigs the table. Each
+  option carries strengths AND weaknesses + risk + cost; the chosen
+  one's weaknesses are stated as honestly as the rejected ones'.
+  Say where the problem is easy vs hard (strength is per-area, not
+  global). End with: what evidence would change the pick.
 - **Essential vs accidental split.** Essential (contain): the core
   loop, contracts, correctness properties. Accidental (delete or
   shrink): re-injection bloat, serial independent I/O, one-size
@@ -95,19 +122,28 @@ instead (asked / degraded / bluffed), task context. That file is
 `plan-researcher`'s work queue; unlogged gaps are how corpora stay
 blind.
 
-## The artifact — `work/<item>/plan.md`
+## The artifact — `runs/NN-plan-system/plan.md`
 
-`work/<item>/plan.md` at item level (chat-native tasks: plan block
-in the response). Sections, in order:
+`work/<item>/runs/NN-plan-system/plan.md` inside the run dir — never
+overwritten; a re-plan produces the next run's `plan.md`, preserving
+every prior version. The item-level `plan.md` is a two-line pointer
+to the latest. (Chat-native tasks: plan block in the response.)
+Sections, in order:
 
-verified premises (claim → verdict + evidence) · findings reshaping
-scope · options (chosen + rejected-with-why, ATAM serves/sacrifices)
-· slices (measurement-first when unmeasured; done-evidence each +
+verified premises (claims found: N → verdict + evidence each) ·
+findings reshaping scope · options (space enumerated ·
+shared-criteria comparison, ATAM serves/sacrifices · chosen +
+rejected-with-why · chosen's weaknesses · flip condition) ·
+requirement→slice coverage map (unmapped = finding) · slices
+(measurement-first when unmeasured; done-evidence each +
 integration points) · scope fence · unknowns (owner + question
-each) · risks + rollback · what-we-cut · honest ceiling.
+each) · assumption register (claim · why unprobed · owner ·
+check) · risks + rollback · what-we-cut · honest ceiling.
 
 A plan an engineer could execute — or a human could approve —
-without the conversation is the bar.
+without the conversation is the bar. The run report closes with the
+clean-hands claim: no repo files modified outside `work/` + the
+`.gitignore` entry — verified, not asserted.
 
 ## Anti-rationalization — the excuses this skill exists for
 
@@ -120,10 +156,15 @@ without the conversation is the bar.
 | "The architecture should be future-proof" | Unmeasured generality is speculative plumbing. Revisit triggers > preemptive complexity. |
 | "I don't have enough data" | Then SAY so + name what's missing — asking is the output, bluffing is the failure. |
 | "Nothing needs cutting" | Say why nothing needed cutting — an unexamined plan approves everything it saw. |
+| "Two options is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real option + one strawman fails S5. |
+| "The chosen option doesn't need a weakness list" | ATAM is the tradeoff bar — a pick with no named sacrifice fails it. State the weaknesses + flip condition. |
+| "The user's go-ahead means implement" | A go-ahead starts an executor/coder run. A plan run never edits the repo. |
 | "The corpus doesn't cover this vendor" | Log it to `gaps.md` — gate the decision, never bluff capabilities. |
 
 ## Red flags — STOP and go back a phase
 
+- An edit/write tool fired on a repo file mid-plan — this run is
+  read-only outside `work/`; implementation is a new run's job
 - A latency/cost/scale claim with no number or no owner for the number
 - An architecture decision with no named sacrifice
 - "Essential" used to defend complexity that measurement hasn't proven
@@ -134,20 +175,44 @@ without the conversation is the bar.
 
 ## Run artifacts
 
+Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
+check `.gitignore`, append the entry if absent (create the file if
+needed); for this read-only skill it is the *sole* exception to the
+fence, and the report names it. (2) The ticket goes on record:
+name/number + details (file path, or the ask verbatim from chat) in
+the item manifest — `none — ad-hoc` when there is none. (3) Layout
+follows the work convention exactly — no flat dumps, date-prefixed
+dirs, or invented filenames.
+
 Runs live in `work/<item>/` per the work convention — first run
 writes item `manifest.md`, each run adds `runs/NN-plan-system/`
-(manifest + report), `plan.md` sits at item level. Resume: check
+(manifest + `plan.md` + report), and the item-level `plan.md`
+pointer is updated to the newest run. Resume: check
 `work/` for a matching item; trust its files over recollection.
 
-## The close — plain language
+## The close — the message is the deliverable
 
-The run's last output — the closing message, and `report.md`'s
-verdict — reads for a non-team-member: what the design says to
-build, what it trades away, what's still undecided and who owns
-it, what was cut. Everyday words, short sentences; a technical
-term that can't be avoided is explained in a few words on first
-use. Numbers, metrics, and grades stay exact — it's the language
-around them that simplifies.
+The closing message is what the requester reads — `report.md` is the
+annex. Six blocks, in order (an empty one says so, it isn't skipped):
+
+1. **The problem** — what was asked, in plain terms.
+2. **The verdict** — what the design recommends, one line.
+3. **The substance** — the options compared on the shared criteria,
+   which is recommended and why + what it trades away, its honest
+   weakness, and the flip condition.
+4. **Verified vs assumed** — what was measured vs what's still
+   `reasoned`; every material claim left unprobed, each with
+   owner + named check.
+5. **Still open** — the undecided unknowns and who owns each; what
+   was cut.
+6. **Next action** — what the reader decides, or which skill picks
+   the plan up (`executor`/`coder`).
+
+Everyday words, short sentences; a technical term that can't be
+avoided is explained in a few words on first use. Numbers, metrics,
+and grades stay exact — the language around them simplifies. The
+reader must be able to approve or redirect without opening a file —
+thin is the failure, not length.
 
 ## Boundary — who owns what
 

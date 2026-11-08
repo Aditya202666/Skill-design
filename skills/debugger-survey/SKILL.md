@@ -64,26 +64,55 @@ repo reports clean.
 | `reasoned` | derived from knowledge — not acceptable when the artifact is reachable |
 | `assumed` | unverified — owns an owner + named check |
 
+The report carries one "Assumed / not probed" table — claim · why it
+wasn't probed · owner · the check that would settle it. A `reasoned`/
+`assumed` on a material claim while a probe was reachable is a finding
+against the run, not a grade — probe or explain.
+
 ## Run artifacts
 
 Runs live in the item dir — `work/<item>/` where `<item>` is the
 issue/audit id or a kebab slug (`.devin/work/` if `work/` is taken).
-First run on an item writes item-level `manifest.md` (scope, links,
-assumptions — document before changes). Each run adds
+
+Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
+check `.gitignore`, append the entry if absent (create the file if
+needed); for this read-only skill it is the *sole* exception to
+"changes no code", and the report names it. (2) The ticket goes on
+record: name/number + details (file path, or the ask verbatim) in the
+item manifest. (3) Layout follows the work convention exactly — no
+flat dumps, date-prefixed dirs, or invented filenames.
+
+First run on an item writes item-level `manifest.md` (scope, ticket,
+links, assumptions — document before changes). Each run adds
 `runs/NN-debugger-survey/`: `manifest.md` FIRST (slim — this run's
 scope delta), `coverage.md` as the working file (coverage ledger +
 probe notes), `report.md` LAST (the catalog + verdict). Resume: check
 `work/` for a matching item before starting; trust its files over
-recollection. Repos may gitignore or commit `work/`.
+recollection. `work/` is gitignored, never committed — setup step 1,
+not a team choice.
 
-## The close — plain language
+## The close — the message is the deliverable
 
-The run's last output — the closing message and `report.md` —
-reads for a non-team-member: what's broken, what it affects, and
-what wasn't scanned. Everyday words, short sentences; a technical
-term that can't be avoided is explained in a few words on first
-use. Locations, probe output, and confidence grades stay exact —
-it's the language around them that simplifies.
+The closing message is what the requester reads — `report.md` is the
+annex. Six blocks, in order (an empty one says so, it isn't skipped):
+
+1. **The problem** — what was surveyed and why, in plain terms.
+2. **The verdict** — N real findings / repo is clean, one line.
+3. **The substance** — the top findings: each what breaks, who it
+   affects, and the fix direction.
+4. **Verified vs assumed** — the coverage ledger in one line
+   (files/dirs read vs skipped); then the assumption register:
+   every material claim left unprobed, each with owner + named
+   check.
+5. **Still open** — what wasn't scanned and why.
+6. **Next action** — which findings to take to `debugger-deep`, or
+   what the reader decides.
+
+Everyday words, short sentences; a technical term that can't be
+avoided is explained in a few words on first use. Locations, probe
+output, and confidence grades stay exact — the language around them
+simplifies. The reader must be able to decide without opening a
+file — thin is the failure, not length.
 
 ## Boundary
 

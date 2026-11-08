@@ -7,13 +7,16 @@ description: >
   bench/test design as part of the deliverable (discriminating
   metric → fixtures → arms → ground-truth rules). Descriptions and
   trigger boundaries get designed like body content — a skill that
-  never fires is dead. Produces work/<item>/plan.md. Use for
+  never fires is dead. Produces work/<item>/runs/NN-plan-skill/plan.md.
+  Use for
   "design a skill for X", "new agent skill", "plan an eval/bench
   for this", "should this be a skill" — even when they don't say
   "plan". NOT for code tickets (plan-code), UI/UX (plan-ui),
   system architecture (plan-system), researching methods
   (plan-researcher), or writing the SKILL.md itself — v1 scope ends
   at plan + bench design; building is downstream execution.
+  Read-only on the repo: this skill produces a plan — it never
+  writes the SKILL.md; execution routes to coder/executor.
 ---
 
 # plan-skill — a skill proposal that survives its own audit
@@ -31,6 +34,14 @@ of the plan, not an afterthought.
 NO PLAN WITHOUT CHECKED CLAIMS, OWNED UNKNOWNS, NAMED CUTS
 ```
 
+**A plan run is read-only on the repo.** It changes nothing outside
+`work/<item>/` — suggest, never edit (the sole exception: the
+`.gitignore` entry for the work dir — see Run artifacts). The report
+states clean hands as a checkable claim (`git status` clean outside
+work artifacts + the gitignore line), not asserts it. A "go ahead"
+from the requester starts a `coder`/`executor` run — it doesn't
+extend this one.
+
 ## The Spine — run in order
 
 ```
@@ -39,8 +50,11 @@ S1 CLAIMS   extract every factual claim the proposal makes
 S2 VERIFY   grade each: confirmed / partial / refuted + evidence
 S3 SWEEP    existing-work search — skills catalog + competitive R&D
 S4 GATE     research-sufficiency — what's missing → ask, never bluff
-S5 OPTIONS  ≥2 real approaches; chosen + rejected-with-why
-S6 SLICES   work units, each with verifiable done-evidence
+S5 OPTIONS  diverge then converge — the space enumerated (≥3 real
+            shapes, or "only N exist"), scored on shared criteria;
+            chosen + rejected-with-why + chosen's own weaknesses
+S6 SLICES   work units, each with verifiable done-evidence; every
+            requirement in the proposal mapped to a slice
 S7 UNKNOWNS what the plan can't decide → owner + question
 S8 CUT      what we removed and why — required, not optional
 S9 CEILING  honest limit: "I don't know how — need X research/data"
@@ -49,7 +63,11 @@ S9 CEILING  honest limit: "I don't know how — need X research/data"
 ## Skill mode — the audit is the gate
 
 Load `~/.config/devin/research/skill-design/authoring-and-evals.md`
-BEFORE planning.
+BEFORE planning. `reasoned`/`assumed` on a load-bearing claim while a
+probe is reachable is a finding against the run, not a grade — probe
+or explain; every one lands in the plan's assumption register
+(claim · why unprobed · owner · check), and the extraction surface
+is reported ("claims found: N").
 
 - **S1/S2 — grade the proposal's claims.** "Nothing like it exists"
   and "the triggers are free" are claims, verified against the
@@ -65,6 +83,15 @@ BEFORE planning.
   real residuals get re-scoped into the minimal new surface —
   extend-in-place preferred over a new catalog entry, a thin
   adapter over a duplicate engine.
+- **S5 — diverge before you converge.** Enumerate the option space
+  first: the meaningfully different shapes the skill could take —
+  extend-in-place, thin adapter, new skill, or "cut entirely"
+  (≥3, or "only N real options exist — here's why"). Compare on
+  shared criteria you name — trigger cost, surface overlap,
+  bench-ability — not one criterion per option, which rigs the
+  table. Each option carries strengths AND weaknesses; the chosen
+  one's weaknesses are stated as honestly as the rejected ones'.
+  End with: what evidence would change the pick.
 - **Description/trigger design.** What + when + pushy clause, third
   person; near-miss boundary phrases become routing-bench cases.
   Scored on the four description dims — specificity, trigger
@@ -77,6 +104,16 @@ BEFORE planning.
   verification stops at its own artifact's boundary ships the
   boundary bug into every run it ever makes. (The repo edge is not
   the outcome edge — debugger-deep carries the twin.)
+- **The family contract is part of every proposed skill.** The plan
+  designs the shared conventions in, not as an afterthought: the
+  six-block close (the message is the deliverable), the `work/<item>/`
+  run-artifacts setup (gitignore → ticket → layout, no invented
+  filenames), an assumption register + verdict cap, reported
+  extraction surfaces, a read-only fence + clean-hands claim when the
+  skill doesn't write, and branch naming when it creates branches.
+  These are boilerplate the plan includes by reference — a plan that
+  designs only the skill's unique body ships a skill weaker than the
+  family baseline.
 - **Bench design is part of the deliverable.** Discriminating
   metrics (the delta that justifies shipping — if the existing
   skill ties on it, the new one dies by its own bench), fixtures
@@ -100,21 +137,30 @@ skill's subject), that is a named corpus gap: degrade to convention
 + owned unknowns, and append one line to
 `~/.config/devin/research/gaps.md` — the researcher's work queue.
 
-## The artifact — `work/<item>/plan.md`
+## The artifact — `runs/NN-plan-skill/plan.md`
 
-`work/<item>/plan.md` at item level (chat-native tasks: plan block
-in the response). Sections, in order:
+`work/<item>/runs/NN-plan-skill/plan.md` inside the run dir — never
+overwritten; a re-plan produces the next run's `plan.md`, preserving
+every prior version. The item-level `plan.md` is a two-line pointer
+to the latest. (Chat-native tasks: plan block in the response.)
+Sections, in order:
 
-verified premises (claim → verdict + evidence) · findings reshaping
-scope (residual deltas, bounding neighbors) · options (chosen +
-rejected-with-why — including "cut entirely") · slices —
-residual-delta audit first, description/trigger, body delta, bench —
-each with done-evidence + integration points · bench design ·
-scope fence · unknowns (owner + question each) · risks + rollback ·
-what-we-cut · honest ceiling.
+verified premises (claims found: N → verdict + evidence each) ·
+findings reshaping scope (residual deltas, bounding neighbors) ·
+options (space enumerated · shared-criteria comparison · chosen +
+rejected-with-why — including "cut entirely" · chosen's weaknesses ·
+flip condition) · requirement→slice coverage map (unmapped =
+finding) · slices — residual-delta audit first, description/trigger,
+body delta incl. family-contract clauses, bench — each with
+done-evidence + integration points ·
+bench design · scope fence · unknowns (owner + question each) ·
+assumption register (claim · why unprobed · owner · check) ·
+risks + rollback · what-we-cut · honest ceiling.
 
 A plan a skill-author could execute without this conversation is
-the bar.
+the bar. The run report closes with the clean-hands claim: no repo
+files modified outside `work/` + the `.gitignore` entry — verified,
+not asserted.
 
 ## Anti-rationalization — the excuses this skill exists for
 
@@ -127,10 +173,14 @@ the bar.
 | "This trigger will obviously route right" | Route it against the near-miss cases — ambiguous routing is a designed bench fixture. |
 | "I don't have enough research" | Then SAY so + name what's missing — asking is the output, bluffing is the failure. |
 | "Nothing needs cutting" | Say why nothing needed cutting — most duplication asks are mostly cut. |
+| "Two options is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real option + one strawman fails S5. |
+| "The user's go-ahead means implement" | A go-ahead starts an executor/coder run — building the SKILL.md is downstream execution, not this run. |
 | "The corpus doesn't cover this domain" | Log it to `gaps.md` — convention + unknowns, never bluffed canon. |
 
 ## Red flags — STOP and go back a phase
 
+- An edit/write tool fired on a repo file mid-plan — this run is
+  read-only outside `work/`; building the SKILL.md is a new run's job
 - A capability claim in the proposal not checked against the
   installed catalog
 - An overlap resolved by renaming rather than re-scoping
@@ -144,20 +194,44 @@ the bar.
 
 ## Run artifacts
 
+Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
+check `.gitignore`, append the entry if absent (create the file if
+needed); for this read-only skill it is the *sole* exception to the
+fence, and the report names it. (2) The ticket goes on record:
+name/number + details (file path, or the ask verbatim from chat) in
+the item manifest — `none — ad-hoc` when there is none. (3) Layout
+follows the work convention exactly — no flat dumps, date-prefixed
+dirs, or invented filenames.
+
 Runs live in `work/<item>/` per the work convention — first run
 writes item `manifest.md`, each run adds `runs/NN-plan-skill/`
-(manifest + report), `plan.md` sits at item level. Resume: check
+(manifest + `plan.md` + report), and the item-level `plan.md`
+pointer is updated to the newest run. Resume: check
 `work/` for a matching item; trust its files over recollection.
 
-## The close — plain language
+## The close — the message is the deliverable
 
-The run's last output — the closing message, and `report.md`'s
-verdict — reads for a non-team-member: what the proposal became
-(ship, re-scope, or cut), what the bench would prove, what's
-still undecided and who owns it. Everyday words, short sentences;
-a technical term that can't be avoided is explained in a few
-words on first use. Overlap verdicts and evidence stay exact —
-it's the language around them that simplifies.
+The closing message is what the requester reads — `report.md` is the
+annex. Six blocks, in order (an empty one says so, it isn't skipped):
+
+1. **The problem** — what was asked, in plain terms.
+2. **The verdict** — what the proposal became: ship, re-scope, or
+   cut — one line.
+3. **The substance** — the options compared on the shared criteria
+   (including "cut entirely"), which is recommended and why, its
+   honest weakness, and what the bench would prove.
+4. **Verified vs assumed** — what was checked against the installed
+   catalog; every material claim left unprobed, each with owner +
+   named check.
+5. **Still open** — the undecided unknowns and who owns each.
+6. **Next action** — what the reader decides, or which skill picks
+   the plan up (`executor`/`coder`).
+
+Everyday words, short sentences; a technical term that can't be
+avoided is explained in a few words on first use. Overlap verdicts
+and evidence stay exact — the language around them simplifies. The
+reader must be able to approve or redirect without opening a file —
+thin is the failure, not length.
 
 ## Boundary — who owns what
 

@@ -13,6 +13,12 @@ VERDICT: <ship | fix N, M first | rework> — one line, the decision first
 What this change does: <2–3 sentences, plain English>
 Top unchecked assumptions: <the 1–3 highest-risk reasoned/assumed
 clearances — omit when none exist>
+Assumed / not probed: | claim | why unprobed | owner | check that
+settles it | — the full register, never only the top risks; empty
+means "nothing material left unprobed" — say so
+Clean hands: no repo files modified outside work/ + the .gitignore
+entry — verified (`git status`), not asserted; gitignore noted as
+"added `work/`" or "already covered"
 
 ## Findings index
 | # | severity | file:line | what it is | effort |
@@ -24,12 +30,15 @@ N. <Title> (`path:line`) — SEVERITY · confidence · effort
    Break:  the concrete input/situation → the wrong result → the mechanism.
    Evidence: the read that proves it (the lines, the trace).
    Fix:    smallest change that works (deletion beats addition).
-   Notices: who finds out and how — mandatory on silence/risk findings.
+   Notices: who finds out and how — mandatory on every finding;
+            it's the line that tells the reader why it matters.
 
 ## Coverage
 Hunts: fired <list> · disarmed <list with reasons> · waived <list>
 Survey: <zones swept, each with its artifact> · skipped <zones +
 reasons> · signals <run / disarmed>
+Surface: callers censused <N> · zones <N> · claims extracted <N> —
+the extraction's own size is a reported number, not implied
 Not checked / assumed: <scope limits — never empty; each entry carries
 an owner and a named check — an un-owned assumption is a finding>
 Held back: <N smaller findings — when the caps apply>
@@ -83,7 +92,10 @@ Clearances carry grades too (`verify.md`): `executed` / `traced` /
 `Not checked / assumed`, never in the verdict line — and the report's
 first lines name the highest-risk unchecked clearances. "Compiles" and
 "typechecks" are evidence of syntax, not behavior; they can't appear as
-a reason for a clearance.
+a reason for a clearance. A `reasoned`/`assumed` on a material claim
+while a probe was reachable is a finding, not a grade — and `ship`
+doesn't ship while a load-bearing claim sits unprobed; it becomes
+`fix: verify <claim> first`.
 
 ## Caps
 

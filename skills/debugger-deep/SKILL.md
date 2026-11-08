@@ -179,28 +179,58 @@ is found, fixed or not.
 | `reasoned` | theory — hypotheses start here and must move up or die |
 | `assumed` | an unchecked belief — owns an owner + named check |
 
+The report carries one "Assumed / not probed" table — claim · why it
+wasn't probed · owner · the check that would settle it. A `reasoned`/
+`assumed` on a load-bearing claim while a probe was reachable is a
+finding against the run, not a grade — probe or explain; no "fixed"
+verdict while the root cause itself sits unprobed.
+
 ## Run artifacts
 
 Runs live in the item dir — `work/<item>/` where `<item>` is the
 issue/bug id or a kebab slug (`.devin/work/` if `work/` is taken).
-First run on an item writes item-level `manifest.md` (symptom,
+
+Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
+check `.gitignore`, append the entry if absent (create the file if
+needed); it's the one repo file a run modifies *outside the fix
+itself*, and the report names it. (2) The ticket goes on record: name/number +
+details (file path, or the ask verbatim from chat) in the item
+manifest — `none — ad-hoc` when there is none. (3) Any branch created
+for the fix is named for the ticket/bug id or a clear kebab slug
+carrying it — never `fix`/`patch`/opaque. Layout follows the work
+convention exactly — no flat dumps, date-prefixed dirs, or invented
+filenames.
+
+First run on an item writes item-level `manifest.md` (symptom, ticket,
 source, links, scope — document before changes). Each run adds
 `runs/NN-debugger-deep/`: `manifest.md` FIRST (slim — this run's
 trigger + scope delta), the trigger artifact and `coverage.md` as
 working files, `report.md` LAST (verdict + evidence + coverage
 ledger). Resume: check `work/` for a matching item before starting;
-trust its files over recollection. Repos may gitignore or commit
-`work/`.
+trust its files over recollection. `work/` is gitignored, never
+committed — setup step 1, not a team choice.
 
-## The close — plain language
+## The close — the message is the deliverable
 
-The run's last output — the closing message and `report.md` —
-reads for a non-team-member: what was wrong, what caused it, how
-the fix was proven, and what's still open. Everyday words, short
-sentences; a technical term that can't be avoided is explained in
-a few words on first use. The trigger artifact, commands, and
-evidence grades stay exact — it's the language around them that
-simplifies.
+The closing message is what the requester reads — `report.md` is the
+annex. Six blocks, in order (an empty one says so, it isn't skipped):
+
+1. **The problem** — what was wrong and who it hit, in plain terms.
+2. **The verdict** — what caused it and that it's fixed, one line.
+3. **The substance** — the root cause in plain terms and how the fix
+   was proven: the trigger that failed before and passes now.
+4. **Verified vs assumed** — what was reproduced and watched move
+   red→green; then the assumption register: every material claim
+   left unprobed, each with owner + named check.
+5. **Still open** — deferred causes, adjacent bugs found, and who
+   owns each.
+6. **Next action** — what happens now, or what the reader decides.
+
+Everyday words, short sentences; a technical term that can't be
+avoided is explained in a few words on first use. The trigger
+artifact, commands, and evidence grades stay exact — it's the
+language around them that simplifies. The reader must be able to
+decide without opening a file — thin is the failure, not length.
 
 ## Boundary
 
