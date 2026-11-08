@@ -13,6 +13,7 @@ The user picks both settings per request. If not specified, use the defaults: **
 
 - **1 — UI only (non-technical):** The tester can only use what a normal user sees: storefront pages, admin panel, dashboards, notifications. Steps must never mention logs, databases, queues, queries, pods, or code. Write for someone who has never opened a terminal.
 - **2 — UI + read-only internals (default):** The tester can use everything from level 1, plus read-only access to application logs, MySQL/Postgres SELECT queries, Redis/queue inspection, and pod/job status. Steps may name exact log strings, tables, columns, and queue names — but must never require a DB write, a deployment/kubectl action, an endpoint/curl call, or code access.
+  - **Declared access extensions:** the requester may grant extra access at any level — e.g. "level 2, and the tester can also enqueue sync jobs, edit store-side data, and write the `data_sources` table". Honor every declared capability — write steps that use it, including writes on their own systems — and restate it in the Settings line, e.g. `Settings: tech level 2 (tester can enqueue sync jobs, edit store data, write data_sources.state), scenarios`.
 - **3 — full access:** The tester has engineering-level access: DB writes, running code/scripts locally, calling endpoints, exec'ing into pods, modifying data. Steps may include INSERT/UPDATE statements, local commands, and curl calls. Still scope every step to the change — do not turn "full access" into a license to rebuild the world.
 
 A step that requires access the level does not grant is a broken step — and so is one that names a screen, form, field, or input you haven't verified. Rewrite it at the highest level the tester has, or mark the unverified surface with an owner and a check, instead of writing it from imagination.
@@ -46,8 +47,13 @@ Write the prose in plain English a tester from outside the team can follow. Pref
 
 When `work/<item>/` exists for this MR/ticket, write the section to
 `work/<item>/test-steps.md` as well as printing it — the item dir is
-the unit's record (latest run overwrites). No item dir →
-response-only; don't create one just for this.
+the unit's record. The test section is a singular deliverable: one
+per ticket, latest regeneration overwrites — and a new ticket means
+a new item dir and a new file, never shared. No item dir →
+response-only; don't create one just for this. Writing into `work/`
+carries the same setup duty as any run: the dir must be gitignored —
+check `.gitignore`, append the entry if absent, and say so in the
+presenting message.
 
 ## Rules
 
@@ -55,5 +61,5 @@ response-only; don't create one just for this.
 2. State the chosen settings at the top of the output, e.g. `Settings: tech level 2, scenarios`.
 3. Do not mention environment-specific issues in checks (e.g., type errors that appear only in a local checkout because a submodule or dependency differs). Describe expected results as they hold in CI/production.
 4. If a changed path cannot be verified at the chosen tech level, say so in one line under the section (e.g., "Cannot verify at level 2: cache invalidation needs a Redis write — requires level 3") instead of silently omitting coverage.
-5. The message presenting the section — what was produced, what can't be verified at the chosen level — follows the same plain-English bar: a reader outside the team can follow it.
+5. The message presenting the section is the deliverable's cover — it reads for the requester who wasn't watching: what the change does in plain terms, what was produced (settings used, N checks), what can't be verified at the chosen level and who can, and what's left for the reader. A reader outside the team can follow it — and could hand it to a tester without adding explanation.
 6. Never mention, attribute, or reference AI, Devin, or any AI tool in generated text. The output should read as if written by a human engineer.
