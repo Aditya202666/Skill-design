@@ -57,6 +57,22 @@ Every run that needed knowledge outside the corpus logs one line:
   (S6) + honest ceiling · multi-region PG replication plan
   (bench/scratch/plan-boundary-plan)
 
+- 2026-11-18 · plan/ui · extension-platform UI canon (Chrome popup
+  400×600 lifecycle vs side-panel vs fullpage tri-mode, content-script
+  overlay etiquette on foreign pages, notification/FAB posture rules)
+  — visual-principles.md covers general UI but not extension-surface
+  constraints · degraded: used repo-internal conventions (agents.md
+  platform notes) + kept ambient-chrome decisions conservative ·
+  Daybook extension residual-UI plan (work/fullpage-ui-redesign)
+
+- 2026-11-20 · plan/skill · product-direction canon (JTBD,
+  Kano/prioritization frameworks, feature-adoption failure patterns —
+  "what to build before users feel pain") — no product/ domain in
+  corpus; psychology/judgment-and-decision.md covers decider-bias
+  hygiene, not product sense · degraded: named as corpus gap +
+  human-input surface in the audit · "do we need a PM skill"
+  question (chat) · **RESOLVED 2026-11-20 → product/direction.md**
+
 The `researcher` mode works this queue top-down. Recurring gaps on
 real work = the corpus adequacy signal. Empty queue + probe bench
 green = "enough" — measured at point of use, never claimed.
