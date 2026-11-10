@@ -238,8 +238,8 @@ needed); it's the one repo file a run modifies *outside the change
 itself*, and the report names it. (2) The ticket goes on record: name/number +
 details (file path, or the ask verbatim from chat) in the item
 manifest — `none — ad-hoc` when there is none. (3) Any branch created
-is named for the ticket (`engg-3306`) or a clear kebab slug carrying
-the ticket code — never `fix`/`patch`/opaque. Layout follows the work
+is named exactly for the ticket code (`ENGG-3464`) — no slug suffix,
+never `fix`/`patch`/opaque. Layout follows the work
 convention exactly — no flat dumps, date-prefixed dirs, or invented
 filenames.
 
