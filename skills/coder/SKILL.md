@@ -49,6 +49,10 @@ of the skill.
    wording is not. The list's surface is a number in the report —
    "places the change must reach: N (method: grep `X`, call-graph
    walk)" — an unstated surface can't be audited for completeness.
+   Smallest also means *smallest*: take the first option that fully
+   works — already in this codebase → standard library/platform →
+   installed dependency → minimum new code. Unasked-for features,
+   options, and flexibility are not scope; name them as skipped.
 4. **A plan's unknowns are your obligations.** Working from a plan or
    spec: its unknowns ledger is part of the scope — every item owned
    to the implementer gets closed inside a slice or carried as
@@ -113,6 +117,18 @@ The smallest diff is allowed only after enumerating everything the
 change must touch (frame step 3). A fix that leaves N−1 sites with the
 same bug is not small, it's partial.
 
+**7b. Smallest complete change also means *small*.**
+Walk the diff before shipping and cut what the ask didn't need:
+unasked options, speculative parameters, abstraction before the third
+use, "while I'm here" cleanups. Reuse beats write — a house helper
+used the way surrounding code uses it beats a new utility or a native
+widget. A shortcut that knowingly cuts a corner gets
+`shortcut: <the limit>, <when to upgrade>` — grep-able debt, not
+buried debt. A `shortcut:` marker doesn't license cutting
+validation at trust boundaries, error handling that prevents data
+loss, or security — those aren't corners. The report names what
+was deliberately not built.
+
 **8. Before removing code you can't explain, name what it protects.**
 A ticket that says "clean up" or "simplify" is not a reason to delete a
 guard. Every odd-looking line — temp files, `fsync`s, retries, sleeps,
@@ -165,8 +181,8 @@ the code stays readable* — apply at the keystroke, not as a later pass:
 - **Match the codebase's own conventions** — house style beats your
   taste; a second pattern in one file doubles the reader's load.
 
-Minimality's deep rules live in ponytail — these are the correctness-
-adjacent subset, not a restatement.
+Scope minimality is owned here — frame 3's size axis, check 7b, and
+the `shortcut:` marker (folded from ponytail).
 
 ## The Done Gate — before claiming finished
 
@@ -206,6 +222,7 @@ adjacent subset, not a restatement.
 | "It's a trivial guard" | The trivial guards are the ones that can't fire. |
 | "No test suite to verify against" | A `node -e` probe is 30 seconds. Stub the dependency. |
 | "I already know this pattern" | Knowing the pattern ≠ knowing the input domain. Name a passing AND a firing case. |
+| "While I'm here, I'll add the option too" | Unasked-for flexibility is not scope — name it as skipped, don't build it. |
 | "One more quick fix" (after 2 failures) | 3+ fixes on the same failure = the structure is wrong. Escalate, don't stack. |
 | "Flagging the risk is enough" | A flagged risk that ships unowned is a documented unverified removal — the worst kind. |
 
@@ -272,6 +289,16 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
    who owns it.
 6. **Next action** — what happens now, or what the reader decides.
 
+Explain the change as a flow, not a file list. Cover every part
+the change touched, in the order behavior runs — including
+whatever it touches *outside* the diff: each external system, API,
+config key, or consumer gets a bounded explanation (what it is,
+why it matters at this touch-point) or a named assumption with its
+check — never a bare name the reader must resolve themselves.
+Every term used is defined at first use or pointed. If explaining
+a touch-point needs a fact about the outside thing that isn't
+checkable, the unknown is stated — not papered over or invented.
+
 Everyday words, short sentences; a technical term that can't be
 avoided is explained in a few words on first use. Paths, lines,
 commands, and evidence grades stay exact — the language around them
@@ -280,8 +307,8 @@ file — thin is the failure, not length.
 
 ## Boundary — who owns what
 
-- **Scope and minimality**: ponytail's rules own the size argument;
-  this skill owns the verification half of "complete".
+- **Scope and minimality**: owned here — the reuse-order ladder in
+  frame 3, check 7b, and `shortcut:` markers (folded from ponytail).
 - **Post-hoc hunting**: `review` owns the assembled diff. Review
   findings that were write-time misses come back here as worked
   examples — that's how this file sharpens.

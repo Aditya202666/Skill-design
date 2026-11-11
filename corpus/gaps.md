@@ -7,6 +7,34 @@ Every run that needed knowledge outside the corpus logs one line:
   asked user / degraded / bluffed> · <task context>
 ```
 
+- 2026-11-22 · plan/system · fiction-reader-engagement measurement
+  canon (what predicts reader continuation in serialized fiction;
+  LLM-judge validity for creative prose; blind-anchored preference
+  methods; expectation-modeling evidence) — corpus has
+  decisions/quality.md (judgment structure) + psychology/ (human
+  factors) but no fiction-eval canon; the only evidence lives
+  project-local in webnovel-forge/optimization/engagement-rnd/02
+  (probes beat verdicts; LitBench/EQ-Bench chance-level self-judgment)
+  · degraded: used the local research + decisions/quality.md as the
+  instrument-design canon · webnovel-forge "slow + poor results,
+  understand quality pre-reader" system plan
+  (webnovel-forge/work/forge-architecture/runs/02-plan-system)
+- 2026-11-22 · plan/system · LLM-as-judge pairwise-preference
+  methodology for prose (position-bias magnitude + swap-debiasing
+  gains, pair-difficulty/rank-gap conditioning, pointwise-vs-pairwise
+  bias amplification, judge-consistency auditing) — corpus lacks an
+  eval-judge file; found via web: flip rates 25–50%, swap-debiasing
+  raises consistency 60→85% (Zheng 2023, Wang 2024, Li 2024b);
+  close-rank-gap pairs carry no signal, far-gap pairs do (arXiv
+  2609.37577); pairwise amplifies verbosity/authority bias vs
+  pointwise, PRePair pointwise-in-pairwise mitigates (ACL 2025
+  blackboxnlp-1.5); reliability-without-validity + consistency-bias
+  paradox (arXiv 2606.19544) · degraded: applied as design rules in
+  the forge2 discrimination instrument (pointwise-first, order-swap
+  ×2, far-gap anchors, flip-rate audit, human-grade validation) ·
+  forge2 greenfield engine design
+  (webnovel-forge/work/forge-architecture/runs/03-plan-system)
+
 - 2026-11-17 · plan/system · AWS service-specific capabilities
   (Bedrock prompt-caching support per model, API-gateway response
   streaming modes, cache service choice) — corpus boundary excludes
@@ -76,3 +104,25 @@ Every run that needed knowledge outside the corpus logs one line:
 The `researcher` mode works this queue top-down. Recurring gaps on
 real work = the corpus adequacy signal. Empty queue + probe bench
 green = "enough" — measured at point of use, never claimed.
+
+- 2026-11-21 · plan/skill · deliberation-science canon (Delphi method
+  efficacy, devil's-advocacy vs authentic dissent, groupthink
+  counters, wisdom-of-crowds independence conditions, superforecaster
+  aggregation, optimal committee size) + elicitation canon
+  (motivational interviewing, means-end laddering, behavioral
+  interview, miracle question) — no research/deliberation/ or
+  interview canon in corpus; psychology/judgment-and-decision.md
+  covers solo bias hygiene, not group protocol design · degraded:
+  commissioned live subagent sweep + named as bench-validated
+  unknowns · council skill design (work/council) ·
+  **RESOLVED 2026-11-21 → decisions/deliberation.md +
+  decisions/quality.md**
+- 2026-11-21 · plan/skill · screening/evaluation canon (criteria
+  weighting methods, elimination-by-aspects, conjunctive/
+  disjunctive choice rules, satisficing in search, comparison-
+  evaluation literature, MCDA) — no research/evaluation/ or
+  screening canon in corpus; scout skill design (work/scout)
+  RESOLVED 2026-11-21 → decisions/screening.md
+- 2026-11-22 · forge2-program · fiction-craft canon — **PARTIALLY RESOLVED 2026-11-22** → fiction-craft/reader-measurement.md + fiction-craft/premise-design.md (batch 1) + fiction-craft/line-coherence.md (2026-11-22, batch 2 progress — the "wave"/topic-chain canon; line-level topical continuity only) + fiction-craft/felt-faults.md (2026-11-22 — the felt/texture fault taxonomy F-1…F-12, automatization + foregrounding-economy canon). OPEN: state-and-canon, rest of prose-metrics (batch 2) · forge2 skill audits (work/forge2-program)
+- 2026-11-22 · forge2-program · agent-ops canon — **PARTIALLY RESOLVED 2026-11-22** → agent-ops/judge-canon.md (batch 1). OPEN: pipeline-contexts (batch 2) · forge2 run/read/verify/grade audits (work/forge2-program)
+- 2026-11-23 · chat · explanation/report canon for a proposed "report skill" (complete-but-simple explanation of any subject: ordering, coverage/completeness instruments, cross-reference discipline, formats, validation) — no research/explanation/ domain; psychology/ + fiction-craft/line-coherence.md held only substrate mechanics · **RESOLVED 2026-11-23** → explanation/reader-cognition.md + explanation/report-craft.md · feeds downstream plan-skill run
