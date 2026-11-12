@@ -250,6 +250,16 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
 5. **Still open** — every gap and open ruling, each with its owner.
 6. **Next action** — what happens now, or what the reader decides.
 
+Explain the run's subject as a flow, not a file list. Cover every
+part the subject touches, in the order it runs — including whatever
+it touches outside the artifact: each external system, consumer,
+or dependency gets a bounded explanation (what it is, why it
+matters at this touch-point) or a named assumption with its
+check — never a bare name the reader must resolve themselves.
+Every term used is defined at first use or pointed. If explaining
+a touch-point needs a fact that isn't checkable, the unknown is
+stated — not papered over or invented.
+
 Everyday words, short sentences; a technical term that can't be
 avoided is explained in a few words on first use. Obligation rows
 and grades stay exact — the language around them simplifies. The

@@ -89,6 +89,10 @@ presenting message.
    that can't be avoided get a short explanation on first use. The
    reader must be able to use the description without asking "but
    what does the change do" — thin is the failure, not length.
+   Whatever the change touches outside the diff (an API, a config
+   key, a downstream consumer) gets a bounded one-line explanation
+   or a named assumption with its check — never a bare name the
+   reader must resolve themselves.
 7. **No AI attribution** — never mention or reference AI, Devin, or any AI tool
    in descriptions, commit messages, PR comments, or any generated text. Output
    reads as written by a human engineer.

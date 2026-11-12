@@ -213,6 +213,18 @@ isn't skipped:
 5. **Still open** — what's undecided or unfinished, and who owns it.
 6. **Next action** — what happens now, or what the reader decides.
 
+Explain the run's subject as a flow, not a file list. Cover every
+part the subject touches, in the order it runs — including whatever
+it touches outside the artifact: each external system, consumer,
+or dependency gets a bounded explanation (what it is, why it
+matters at this touch-point) or a named assumption with its
+check — never a bare name the reader must resolve themselves.
+Every term used is defined at first use or pointed. If explaining
+a touch-point needs a fact that isn't checkable, the unknown is
+stated — not papered over or invented. Explanation/report canon:
+`~/.config/devin/research/explanation/` — check before relying on
+memory.
+
 The reader must be able to decide without opening a file. Thin is the
 failure this contract exists for — not length.
 
