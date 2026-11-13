@@ -99,6 +99,8 @@ Plain language; the record stays exact. Explain the decision's
 subject as a flow, not a file list: every part it touches outside
 the record (external system, consumer, dependency) gets a bounded
 explanation or a named assumption + check — never a bare name.
+Bullet points; every file/code reference is a link, not a path
+to hunt for.
 
 ## Boundary — who owns what
 

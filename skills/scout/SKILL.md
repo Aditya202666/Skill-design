@@ -90,7 +90,8 @@ council). Plain language — the reader may never have seen this
 domain. Explain the subject as a flow, not a file list: every
 part it touches outside the matrix (external system, consumer,
 dependency) gets a bounded explanation or a named unverifiable —
-never a bare name the reader must resolve.
+never a bare name the reader must resolve. Bullet points; every
+file/code reference is a link, not a path to hunt for.
 
 ## Boundary — who owns what
 

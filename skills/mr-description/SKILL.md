@@ -92,7 +92,9 @@ presenting message.
    Whatever the change touches outside the diff (an API, a config
    key, a downstream consumer) gets a bounded one-line explanation
    or a named assumption with its check — never a bare name the
-   reader must resolve themselves.
+   reader must resolve themselves. Bullet points, not paragraphs;
+   every file or code reference is a link to the file (and line
+   where it matters).
 7. **No AI attribution** — never mention or reference AI, Devin, or any AI tool
    in descriptions, commit messages, PR comments, or any generated text. Output
    reads as written by a human engineer.

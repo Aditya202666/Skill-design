@@ -138,6 +138,10 @@ Every term used is defined at first use or pointed. If explaining
 a touch-point needs a fact that isn't checkable, the unknown is
 stated — not papered over or invented.
 
+Format the close as bullet points — the reader scans, not reads.
+Every file or code reference is a link to the file (and line where
+it matters), not a path the reader must hunt for.
+
 Everyday words, short sentences; a technical term that can't be
 avoided is explained in a few words on first use. Obligation rows,
 grades, and the verdict stay exact — the language around them

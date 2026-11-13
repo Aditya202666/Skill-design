@@ -227,6 +227,10 @@ stated — not papered over or invented. Explanation/report canon:
 `~/.config/devin/research/explanation/` — check before relying on
 memory.
 
+Format the close as bullet points — the reader scans, not reads.
+Every file or code reference is a link to the file (and line where
+it matters), not a path the reader must hunt for.
+
 The reader must be able to decide without opening a file. Thin is the
 failure this contract exists for — not length.
 
