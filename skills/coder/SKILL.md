@@ -293,8 +293,10 @@ Explain the change as a flow, not a file list. Cover every part
 the change touched, in the order behavior runs — including
 whatever it touches *outside* the diff: each external system, API,
 config key, or consumer gets a bounded explanation (what it is,
-why it matters at this touch-point) or a named assumption with its
-check — never a bare name the reader must resolve themselves.
+why it matters at this touch-point, and what the change's new
+behavior implies at that boundary — duplicates, ordering, partial
+state) or a named assumption with its check — never a bare name
+the reader must resolve themselves.
 Every term used is defined at first use or pointed. If explaining
 a touch-point needs a fact about the outside thing that isn't
 checkable, the unknown is stated — not papered over or invented.

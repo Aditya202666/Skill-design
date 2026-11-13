@@ -1,0 +1,4 @@
+id,kind,payload
+j1,reindex,{"index": "products"}
+j2,resize,{"image": "hero.png"}
+j3,email,{"to": "ops@example.com"}
