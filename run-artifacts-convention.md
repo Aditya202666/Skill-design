@@ -265,6 +265,16 @@ verified with `git status` (or its equivalent), not asserted. The
 gitignore line is the sole permitted exception. Scratch probes live
 outside the repo per each skill's own rule.
 
+## Scratch tests — `tests/` at repo root
+
+Probes and throwaway test files written during a run live in
+`tests/` — gitignored like `work/`; the setup step appends both
+entries. If the repo already has a real committed `tests/`, use
+`work/tests/` instead — a convention must never hide a real test
+dir. Test files the change *ships* belong in the repo's own test
+layout, committed with the diff — `tests/` is for scratch
+verification, not deliverables.
+
 ## Resume rule
 
 Before starting, check `work/` for an item matching this ticket/MR/

@@ -88,7 +88,10 @@ P6   JOURNAL    the durable record (journal.md)
 `case-file.md`, `briefs/`, `positions/`, `cross-exam.md`,
 `verdict.md` + `decision.md` journal pointer. Setup: gitignore →
 ticket → layout. **The case file is sensitive personal material —
-it lives in `work/` (local, gitignored) and nowhere else.**
+it lives in `work/` (local, gitignored) and nowhere else.** Scratch
+probes/tests live in `tests/` at repo root — gitignored like
+`work/`; if the repo already has a real `tests/`, use
+`work/tests/` — never hide real tests.
 
 ## The close — six blocks
 

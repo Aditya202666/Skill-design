@@ -201,7 +201,11 @@ fence, and the report names it. (2) The ticket goes on record:
 name/number + details (file path, or the ask verbatim from chat) in
 the item manifest — `none — ad-hoc` when there is none. (3) Layout
 follows the work convention exactly — no flat dumps, date-prefixed
-dirs, or invented filenames.
+dirs, or invented filenames. (4) Scratch probes and throwaway test
+files live in `tests/` at repo root — gitignored like `work/`
+(append the entry during setup). If the repo already has a real
+committed `tests/`, use `work/tests/` instead — never hide real
+tests.
 
 Runs live in `work/<item>/` per the work convention — first run
 writes item `manifest.md`, each run adds `runs/NN-plan-skill/`

@@ -78,7 +78,9 @@ convention: `criteria.md` (gates + prefs + provenance +
 provisional weights), `matrix.md`, `dives/` (per-candidate),
 `verdict.md`. Setup: `work/` gitignored → ticket on record →
 layout. Sensitive personal criteria stay in `work/` — local and
-gitignored.
+gitignored. Scratch probes/tests live in `tests/` at repo root —
+gitignored like `work/`; if the repo already has a real `tests/`,
+use `work/tests/` — never hide real tests.
 
 ## The close — six blocks
 

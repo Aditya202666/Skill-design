@@ -199,7 +199,10 @@ manifest — `none — ad-hoc` when there is none. (3) Any branch created
 for the fix is named for the ticket/bug id or a clear kebab slug
 carrying it — never `fix`/`patch`/opaque. Layout follows the work
 convention exactly — no flat dumps, date-prefixed dirs, or invented
-filenames.
+filenames. (4) Scratch probes and throwaway test files live in
+`tests/` at repo root — gitignored like `work/` (append the entry
+during setup). If the repo already has a real committed `tests/`,
+use `work/tests/` instead — never hide real tests.
 
 First run on an item writes item-level `manifest.md` (symptom, ticket,
 source, links, scope — document before changes). Each run adds

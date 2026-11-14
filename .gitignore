@@ -5,3 +5,6 @@ __pycache__/
 bench/items/debug-real/repo-*/
 bench/items/debug-bulk/repo-*/
 bench/items/debug-adapter/
+work/
+personal scouts/
+tests/

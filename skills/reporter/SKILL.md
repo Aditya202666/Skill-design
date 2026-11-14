@@ -192,7 +192,11 @@ repo-file exception), item manifest on first run, each run adds
 `runs/NN-reporter/` (manifest → ledger → draft/report → report.md).
 Long reports may live as `report.md` in the run dir; the item's
 `plan.md`-style pointer isn't used — the report dir IS the
-artifact. Resume: check `work/` for a matching item first.
+artifact. Resume: check `work/` for a matching item first. Scratch
+probes and throwaway test files live in `tests/` at repo root —
+gitignored like `work/` (append the entry during setup). If the
+repo already has a real committed `tests/`, use `work/tests/`
+instead — never hide real tests.
 
 ## The close — the message is the deliverable
 

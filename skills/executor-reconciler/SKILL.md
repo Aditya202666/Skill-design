@@ -94,7 +94,11 @@ needed); for this read-only skill it is the *sole* exception to the
 fence, and the report names it. (2) The ticket goes on record:
 name/number + details (file path, or the ask verbatim) in the item
 manifest. (3) Layout follows the work convention exactly — no flat
-dumps, date-prefixed dirs, or invented filenames.
+dumps, date-prefixed dirs, or invented filenames. (4) Scratch
+probes and throwaway test files live in `tests/` at repo root —
+gitignored like `work/` (append the entry during setup). If the
+repo already has a real committed `tests/`, use `work/tests/`
+instead — never hide real tests.
 
 First run on an item writes item-level `manifest.md` (ask, ticket, spec +
 artifact pointers, links, scope — document before changes). Each run
