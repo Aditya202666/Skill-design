@@ -49,15 +49,19 @@ S0 ASK      restate the ask verifiably — what does done look like?
 S1 CLAIMS   extract every factual claim the brief makes
 S2 VERIFY   grade each: confirmed / partial / refuted + evidence
 S3 SWEEP    existing-work search — design system, prior art
+            + obligation audit (promised vs delivered)
 S4 GATE     research-sufficiency — what's missing → ask, never bluff
 S5 OPTIONS  diverge then converge — the space enumerated (≥3 real
-            shapes, or "only N exist"), scored on shared criteria;
+            shapes, or "only N exist"), anchored to the best-known
+            external reference, scored on shared criteria;
             chosen + rejected-with-why + chosen's own weaknesses
 S6 SLICES   work units, each with verifiable done-evidence; every
             requirement in the brief mapped to a slice
 S7 UNKNOWNS what the plan can't decide → owner + question
 S8 CUT      what we removed and why — required, not optional
-S9 CEILING  honest limit: "I don't know how — need X research/data"
+S9 CEILING  honest limit — declared only after the reference check:
+            "nobody solved it" is a finding, "we haven't looked" is
+            a failure → "I don't know how — need X research/data"
 ```
 
 ## UI mode — the gate and the mechanism bar
@@ -93,6 +97,15 @@ is reported ("claims found: N").
   ones'. Say where the design problem is easy vs hard (strength is
   per-area, not global). End with: what evidence would change the
   pick.
+- **S5 — the best-known-world anchor.** Before scoring, name the
+  strongest external reference for this kind of surface — a shipped
+  product, published design system, or pattern the field already
+  proved (T0/T1-tier per the researcher's source bar — dribbble
+  shots are T3). Directions are scored against it, not only against
+  each other — a space enumerated only inward misses the option the
+  world already found. A short live check is in-scope for this run;
+  a hunt needing depth routes to `plan-researcher`/a logged gap —
+  but "we didn't look" is not a legal anchor.
 - **Foundations before surfaces — the design system is named.**
   Every plan defines the scales it draws from: spacing (one base
   unit — every margin/padding a multiple of it, named tokens
@@ -108,6 +121,12 @@ is reported ("claims found: N").
   fields, section gaps. The plan reuses the existing pattern or
   diverges-with-why; a redesign that silently doubles the pattern
   count is a finding.
+- **S3 — grade the incumbent against its own bar.** When the brief
+  touches an existing screen or flow, audit it against what it was
+  supposed to do — its job for the user, the original requirements —
+  graded met/unmet with evidence. Unmet obligations are findings:
+  a screen under-delivering is the brief's real target, not context
+  to accommodate.
 - **States matrix is mandatory per component** — interaction / data
   / extremes / context. An undesigned error, empty, loading, or
   permission state is a finding, not a minimalism choice. Zero-state
@@ -144,8 +163,10 @@ to the latest. (Chat-native tasks: plan block in the response.)
 Sections, in order:
 
 verified premises (claims found: N → verdict + evidence each) ·
+incumbent obligation audit (promised vs delivered, met/unmet each) ·
 findings reshaping scope · the gate (missing inputs, what stays
-decidable) · options (space enumerated · shared-criteria comparison
+decidable) · options (space enumerated · best-known-world anchor
+named · shared-criteria comparison
 on mechanism · chosen + rejected-with-why · chosen's weaknesses ·
 flip condition) · requirement→slice coverage map (unmapped =
 finding) · slices — foundations (spacing/type/radius/elevation
@@ -154,7 +175,7 @@ concrete values (px/rem/token names — adjectives don't ship),
 critique pass incl. consistency audit — each with done-evidence +
 integration points · scope fence · unknowns (owner + question each) ·
 assumption register (claim · why unprobed · owner · check) ·
-risks + rollback · what-we-cut · honest ceiling.
+risks + rollback · what-we-cut · honest ceiling (checked against: <reference>).
 
 A spec an engineer or designer could execute without this
 conversation is the bar. The run report closes with the clean-hands
@@ -172,6 +193,8 @@ entry — verified, not asserted.
 | "Red for the accent" | Red means danger from day one. Hues wait for the brand gate; floors are measured. |
 | "I don't have enough research" | Then SAY so + name what's missing — asking is the output, bluffing is the failure. |
 | "Nothing needs cutting" | Say why nothing needed cutting — an unexamined plan approves everything it saw. |
+| "X is just how it is" | In software the limit is usually craft, not physics — name who solved it better, or the ceiling is unearned. |
+| "The screen does its job" | Graded against what it was supposed to do, or that's an opinion — the obligation audit decides, not the vibe. |
 | "Two directions is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real direction + one strawman fails S5. |
 | "The implementer picks reasonable values" | Invented spacing is how every surface drifts. Name the scale and the px — or the plan specs nothing. |
 | "The chosen option doesn't need a weakness list" | Hiding the pick's cost sells the design instead of checking it. State it — with the flip condition. |
@@ -189,6 +212,9 @@ entry — verified, not asserted.
 - Two similar elements carrying different padding/margin/typography
   with no named mechanism — the consistency audit's job
 - An element with no cited mechanism or principle — decoration
+- An incumbent accepted as context without grading it against what it was supposed to do
+- Options scored against each other with no external reference named
+- A ceiling declared without the reference check — "nobody solved it" ≠ "we haven't looked"
 - A component missing any states-matrix cell (interaction / data /
   extremes / context)
 - A color-only encoding, or a contrast pair with no measured ratio

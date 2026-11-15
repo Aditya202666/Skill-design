@@ -55,15 +55,19 @@ S0 ASK      restate the ask verifiably — what does done look like?
 S1 CLAIMS   extract every factual claim the ticket makes
 S2 VERIFY   grade each: confirmed / partial / refuted + evidence
 S3 SWEEP    existing-work search — capability, not identifier
+            + obligation audit (promised vs delivered)
 S4 GATE     research-sufficiency — what's missing → ask, never bluff
 S5 OPTIONS  diverge then converge — the space enumerated (≥3 real
-            shapes, or "only N exist"), scored on shared criteria;
+            shapes, or "only N exist"), anchored to the best-known
+            external reference, scored on shared criteria;
             chosen + rejected-with-why + chosen's own weaknesses
 S6 SLICES   work units, each with verifiable done-evidence; every
             requirement in the ask mapped to a slice
 S7 UNKNOWNS what the plan can't decide → owner + question
 S8 CUT      what we removed and why — required, not optional
-S9 CEILING  honest limit: "I don't know how — need X research/data"
+S9 CEILING  honest limit — declared only after the reference check:
+            "nobody solved it" is a finding, "we haven't looked" is
+            a failure → "I don't know how — need X research/data"
 ```
 
 S2 verdicts: `CONFIRMED / PARTLY-STALE / REFUTED` with `file:line` or
@@ -110,6 +114,13 @@ BEFORE planning.
   deficit may be consumption. A finding that is a *class*
   ("adapters swallow", "endpoints log the body") gets an instance
   census — every member — before S8 prices it.
+- **S3 — grade the incumbent against its own bar.** When the ticket
+  touches an existing feature, audit it against what it was
+  supposed to do — its original requirements, the ticket's own
+  expectations — graded met/unmet with evidence. Unmet obligations
+  are findings and become the plan's real target: an
+  under-delivering feature is the spec the new work must close,
+  not context to accommodate.
 - **S5 — diverge before you converge.** Enumerate the option space
   first: the meaningfully different shapes the solution could take
   (≥3, or "only N real options exist — here's why"). Compare them on
@@ -119,6 +130,15 @@ BEFORE planning.
   ones' — a plan that hides its pick's cost sells, it doesn't plan.
   Say where the problem is easy vs hard (option strength is per-area,
   not global). End with: what evidence would change the pick.
+- **S5 — the best-known-world anchor.** Before scoring, name the
+  strongest external reference for this problem — the library,
+  published implementation, or pattern the field already proved
+  (T0/T1-tier per the researcher's source bar, not listicles).
+  Options are scored against it, not only against each other — a
+  space enumerated only inward misses the approach the world
+  already found. A short live check is in-scope for this run;
+  a hunt needing depth routes to `plan-researcher`/a logged gap —
+  but "we didn't look" is not a legal anchor.
 - **S6 — vertical slices + the coverage map.** Each slice lands
   independently verifiable; the honest counter-case is
   foundation-first when the end state is unarguable. Output feeds
@@ -163,13 +183,15 @@ item dir: the plan block goes in the response.
 Sections, in order:
 
 verified premises (claims found: N → verdict + evidence each) ·
-findings reshaping scope · options (space enumerated · shared-criteria
+incumbent obligation audit (promised vs delivered, met/unmet each) ·
+findings reshaping scope · options (space enumerated ·
+best-known-world anchor named · shared-criteria
 comparison · chosen + rejected-with-why · chosen's weaknesses · flip
 condition) · requirement→slice coverage map (unmapped = finding) ·
 slices (done-evidence each + integration points) · scope fence
 (files/scope in AND out) · unknowns (owner + question each) ·
 assumption register (claim · why unprobed · owner · check) ·
-risks + rollback · what-we-cut · honest ceiling.
+risks + rollback · what-we-cut · honest ceiling (checked against: <reference>).
 
 A plan an engineer who's never seen the conversation could execute —
 or a human could approve — is the bar. The run report closes with the
@@ -185,6 +207,8 @@ clean-hands claim: no repo files modified outside `work/` + the
 | "It's all been decided already" | Check: git log, docs, prior art. "Already decided" is a verdict you verify, not assume. |
 | "I don't have enough research" | Then SAY so + name what's missing — asking is the output, bluffing is the failure. |
 | "Nothing needs cutting" | Say why nothing needed cutting — an unexamined plan approves everything it saw. |
+| "X is just how it is" | In software the limit is usually craft, not physics — name who solved it better, or the ceiling is unearned. |
+| "The incumbent does its job" | Graded against what it was supposed to do, or that's an opinion — the obligation audit decides, not the vibe. |
 | "The corpus doesn't cover this" | Log it to `gaps.md` — that's how the corpus grows. Don't bluff past the boundary. |
 | "A longer plan is a better plan" | Length ≠ quality. Checkable claims + owned unknowns = good. |
 | "Two options is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real option + one strawman fails S5. |
@@ -200,6 +224,9 @@ clean-hands claim: no repo files modified outside `work/` + the
 - A factual claim in the plan with no evidence attached
 - An unknown phrased as a decision ("we'll use X") instead of owner + question
 - A refuted premise silently ignored — plan built on stale reality
+- An incumbent accepted as context without grading it against what it was supposed to do
+- Options scored against each other with no external reference named
+- A ceiling declared without the reference check — "nobody solved it" ≠ "we haven't looked"
 - "Nothing like it exists" accepted without a capability sweep
 - Needed knowledge absent from corpus with no gap logged and no ask made
 - Slices that can't be verified independently, or only horizontal (all-DB-then-all-API)

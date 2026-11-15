@@ -47,16 +47,20 @@ extend this one.
 S0 ASK      restate the ask verifiably — what does done look like?
 S1 CLAIMS   extract every factual claim the ask makes
 S2 VERIFY   grade each: confirmed / partial / refuted + evidence
-S3 SWEEP    existing-work search — incumbent systems, prior decisions
+S3 SWEEP    existing-work search — incumbent systems, prior
+            decisions, obligation audit (promised vs delivered)
 S4 GATE     research-sufficiency — what's missing → ask, never bluff
 S5 OPTIONS  diverge then converge — the space enumerated (≥3 real
-            shapes, or "only N exist"), scored on shared criteria;
+            shapes, or "only N exist"), anchored to the best-known
+            external reference, scored on shared criteria;
             chosen + rejected-with-why + chosen's own weaknesses
 S6 SLICES   work units, each with verifiable done-evidence; every
             requirement in the ask mapped to a slice
 S7 UNKNOWNS what the plan can't decide → owner + question
 S8 CUT      what we removed and why — required, not optional
-S9 CEILING  honest limit: "I don't know how — need X research/data"
+S9 CEILING  honest limit — declared only after the reference check:
+            "nobody solved it" is a finding, "we haven't looked" is
+            a failure → "I don't know how — need X research/data"
 ```
 
 ## System mode — measurement is the precondition
@@ -78,6 +82,13 @@ check), and the extraction surface is reported ("claims found: N").
 - **ATAM-lite per element.** Every design element names attributes
   served AND sacrificed. An element serving everything sacrifices
   nothing — that's a tell.
+- **S3 — grade the incumbent against its own bar.** The sweep maps
+  what exists AND audits it against what it was supposed to do:
+  the incumbent's own requirements, graded met/unmet with evidence.
+  Unmet obligations are findings and become the plan's real target —
+  an under-delivering system is the spec the new work must close,
+  not context to accommodate. When the original spec is lost, the
+  ask's expectations stand in, named as such.
 - **S5 — diverge before you converge.** Enumerate the option space
   first: the meaningfully different architectures that could serve
   (≥3, or "only N real options exist — here's why"). Compare on
@@ -87,6 +98,15 @@ check), and the extraction surface is reported ("claims found: N").
   one's weaknesses are stated as honestly as the rejected ones'.
   Say where the problem is easy vs hard (strength is per-area, not
   global). End with: what evidence would change the pick.
+- **S5 — the best-known-world anchor.** Before scoring, name the
+  strongest external reference for this problem class — the
+  production system, published design, or postmortem the field
+  already proved (T0/T1-tier per the researcher's source bar, not
+  listicles). Options are scored against it, not only against each
+  other — a space enumerated only inward misses the option the
+  world already found. A short live check is in-scope for this run;
+  a hunt needing depth routes to `plan-researcher`/a logged gap —
+  but "we didn't look" is not a legal anchor.
 - **Essential vs accidental split.** Essential (contain): the core
   loop, contracts, correctness properties. Accidental (delete or
   shrink): re-injection bloat, serial independent I/O, one-size
@@ -131,14 +151,16 @@ to the latest. (Chat-native tasks: plan block in the response.)
 Sections, in order:
 
 verified premises (claims found: N → verdict + evidence each) ·
+incumbent obligation audit (promised vs delivered, met/unmet each) ·
 findings reshaping scope · options (space enumerated ·
+best-known-world anchor named ·
 shared-criteria comparison, ATAM serves/sacrifices · chosen +
 rejected-with-why · chosen's weaknesses · flip condition) ·
 requirement→slice coverage map (unmapped = finding) · slices
 (measurement-first when unmeasured; done-evidence each +
 integration points) · scope fence · unknowns (owner + question
 each) · assumption register (claim · why unprobed · owner ·
-check) · risks + rollback · what-we-cut · honest ceiling.
+check) · risks + rollback · what-we-cut · honest ceiling (checked against: <reference>).
 
 A plan an engineer could execute — or a human could approve —
 without the conversation is the bar. The run report closes with the
@@ -156,6 +178,8 @@ clean-hands claim: no repo files modified outside `work/` + the
 | "The architecture should be future-proof" | Unmeasured generality is speculative plumbing. Revisit triggers > preemptive complexity. |
 | "I don't have enough data" | Then SAY so + name what's missing — asking is the output, bluffing is the failure. |
 | "Nothing needs cutting" | Say why nothing needed cutting — an unexamined plan approves everything it saw. |
+| "X is just how it is" | In software the limit is usually craft, not physics — name who solved it better, or the ceiling is unearned. |
+| "The incumbent does its job" | Graded against what it was supposed to do, or that's an opinion — the obligation audit decides, not the vibe. |
 | "Two options is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real option + one strawman fails S5. |
 | "The chosen option doesn't need a weakness list" | ATAM is the tradeoff bar — a pick with no named sacrifice fails it. State the weaknesses + flip condition. |
 | "The user's go-ahead means implement" | A go-ahead starts an executor/coder run. A plan run never edits the repo. |
@@ -167,6 +191,9 @@ clean-hands claim: no repo files modified outside `work/` + the
   read-only outside `work/`; implementation is a new run's job
 - A latency/cost/scale claim with no number or no owner for the number
 - An architecture decision with no named sacrifice
+- An incumbent accepted as context without grading it against what it was supposed to do
+- Options scored against each other with no external reference named
+- A ceiling declared without the reference check — "nobody solved it" ≠ "we haven't looked"
 - "Essential" used to defend complexity that measurement hasn't proven
 - Observability added without the signal→failure map
 - An unknown phrased as a decision ("we'll use Kafka") instead of owner + question

@@ -49,15 +49,19 @@ S0 ASK      restate the ask verifiably — what does done look like?
 S1 CLAIMS   extract every factual claim the proposal makes
 S2 VERIFY   grade each: confirmed / partial / refuted + evidence
 S3 SWEEP    existing-work search — skills catalog + competitive R&D
+            + obligation audit (incumbent promised vs delivered)
 S4 GATE     research-sufficiency — what's missing → ask, never bluff
 S5 OPTIONS  diverge then converge — the space enumerated (≥3 real
-            shapes, or "only N exist"), scored on shared criteria;
+            shapes, or "only N exist"), anchored to the best-known
+            external reference, scored on shared criteria;
             chosen + rejected-with-why + chosen's own weaknesses
 S6 SLICES   work units, each with verifiable done-evidence; every
             requirement in the proposal mapped to a slice
 S7 UNKNOWNS what the plan can't decide → owner + question
 S8 CUT      what we removed and why — required, not optional
-S9 CEILING  honest limit: "I don't know how — need X research/data"
+S9 CEILING  honest limit — declared only after the reference check:
+            "nobody solved it" is a finding, "we haven't looked" is
+            a failure → "I don't know how — need X research/data"
 ```
 
 ## Skill mode — the audit is the gate
@@ -83,6 +87,12 @@ is reported ("claims found: N").
   real residuals get re-scoped into the minimal new surface —
   extend-in-place preferred over a new catalog entry, a thin
   adapter over a duplicate engine.
+- **S3 — grade the incumbent against its own bar.** When the ask
+  extends, replaces, or fixes an existing skill/procedure, audit it
+  against what it promised — its description's claims, its own
+  contract — graded met/unmet with evidence. An incumbent that owns
+  the trigger but misses the outcome IS the residual delta: the
+  plan's target is the under-delivery, not a parallel surface.
 - **S5 — diverge before you converge.** Enumerate the option space
   first: the meaningfully different shapes the skill could take —
   extend-in-place, thin adapter, new skill, or "cut entirely"
@@ -92,6 +102,15 @@ is reported ("claims found: N").
   table. Each option carries strengths AND weaknesses; the chosen
   one's weaknesses are stated as honestly as the rejected ones'.
   End with: what evidence would change the pick.
+- **S5 — the best-known-world anchor.** Before scoring, name the
+  strongest external reference for this class of skill/procedure —
+  a published skill, eval harness, or agent-pattern writeup the
+  field already proved (T0/T1-tier per the researcher's source bar,
+  not listicles). Options are scored against it, not only against
+  each other — a space enumerated only inward misses the option the
+  world already found. A short live check is in-scope for this run;
+  a hunt needing depth routes to `plan-researcher`/a logged gap —
+  but "we didn't look" is not a legal anchor.
 - **Description/trigger design.** What + when + pushy clause, third
   person; near-miss boundary phrases become routing-bench cases.
   Scored on the four description dims — specificity, trigger
@@ -146,8 +165,10 @@ to the latest. (Chat-native tasks: plan block in the response.)
 Sections, in order:
 
 verified premises (claims found: N → verdict + evidence each) ·
+incumbent obligation audit (promised vs delivered, met/unmet each) ·
 findings reshaping scope (residual deltas, bounding neighbors) ·
-options (space enumerated · shared-criteria comparison · chosen +
+options (space enumerated · best-known-world anchor named ·
+shared-criteria comparison · chosen +
 rejected-with-why — including "cut entirely" · chosen's weaknesses ·
 flip condition) · requirement→slice coverage map (unmapped =
 finding) · slices — residual-delta audit first, description/trigger,
@@ -155,7 +176,7 @@ body delta incl. family-contract clauses, bench — each with
 done-evidence + integration points ·
 bench design · scope fence · unknowns (owner + question each) ·
 assumption register (claim · why unprobed · owner · check) ·
-risks + rollback · what-we-cut · honest ceiling.
+risks + rollback · what-we-cut · honest ceiling (checked against: <reference>).
 
 A plan a skill-author could execute without this conversation is
 the bar. The run report closes with the clean-hands claim: no repo
@@ -173,6 +194,8 @@ not asserted.
 | "This trigger will obviously route right" | Route it against the near-miss cases — ambiguous routing is a designed bench fixture. |
 | "I don't have enough research" | Then SAY so + name what's missing — asking is the output, bluffing is the failure. |
 | "Nothing needs cutting" | Say why nothing needed cutting — most duplication asks are mostly cut. |
+| "X is just how it is" | In software the limit is usually craft, not physics — name who solved it better, or the ceiling is unearned. |
+| "The incumbent does its job" | Graded against what it promised, or that's an opinion — the obligation audit decides, not the vibe. |
 | "Two options is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real option + one strawman fails S5. |
 | "The user's go-ahead means implement" | A go-ahead starts an executor/coder run — building the SKILL.md is downstream execution, not this run. |
 | "The corpus doesn't cover this domain" | Log it to `gaps.md` — convention + unknowns, never bluffed canon. |
@@ -183,6 +206,9 @@ not asserted.
   read-only outside `work/`; building the SKILL.md is a new run's job
 - A capability claim in the proposal not checked against the
   installed catalog
+- An incumbent accepted as context without grading it against what it promised to do
+- Options scored against each other with no external reference named
+- A ceiling declared without the reference check — "nobody solved it" ≠ "we haven't looked"
 - An overlap resolved by renaming rather than re-scoping
 - A new trigger surface proposed without boundary lines vs its
   neighbors
