@@ -1,144 +1,260 @@
 ---
 domain: fiction-craft
-topic: premise-design — what makes a premise carry a serial novel:
-  the gate axes, the verdict model, and the elicitation protocol
-  for an author who arrives with no idea
-last-verified: 2026-11-22
+topic: premise-design — the book level: what a serialized
+  novel's premise must carry for 500+ chapters — the conflict
+  engine, the series promise, the MC engine's longevity, the
+  capital-P destination, register longevity, differentiation,
+  the premortem, and the audit axes that gate a premise before
+  it commits canon
+last-verified: 2026-11-24
 sources:
-  - v1 internal primaries (T0 for this engine):
-    webnovel-forge/.devin/skills/design-gate/SKILL.md — the six
-    axes + LOCKS/MEND-FIRST/RETHINK + rules (author-rule binds,
-    never self-grade, corpus-is-calibration, append-history)
-  - forge2 work/forge-architecture ledger + run-02 plan (premise
-    ceiling slice) — T0-internal
-  - Snyder, "Save the Cat" — logline/high-concept criteria (irony,
-    primal stakes, picture-in-mind) — T1 trade canon
-  - Agent/editor greenlight practice (comp titles, promise-of-the-
-    premise) — T1 trade press, thin empirical backing, marked
-  - Serial-platform conventions (Royal Road early-hook +
-    progression-promise clarity) — T1 platform canon, not academic
-  - existing corpus: decisions/quality.md + deliberation.md (the
-    option-elicitation protocol — cited, not duplicated) — T0
-coverage-manifest: [the six gate axes operationalized, the
-  LOCKS/MEND-FIRST/RETHINK verdict model, disposition discipline,
-  author-rule + never-self-grade rules, corpus-calibration and the
-  unanchored state, the three-deaths premortem, options-as-
-  elicitation for the bare-author case, seed-quality checklist]
-boundary: premise *design properties* — does not cover market
-  outcome prediction (no reliable canon exists; platform signal is
-  the only truth post-publish), does not re-derive the elicitation
-  science (→ decisions/deliberation.md), does not restock the craft
-  banks the options draw from (→ reference-library story-craft/).
+  - forge design-gate SKILL.md — T0-internal: the six premise-
+    audit axes (conflict economics, MC engine longevity,
+    promise differentiation, register longevity, series
+    destination, premortem) + verdict classes
+  - forge blurb-forge SKILL.md — T0-internal: the blurb IS the
+    promise (the north star every chapter delivers or breaks);
+    "the engine is what the blurb sells"; five-beat promise
+    spine; angle-divergence discipline
+  - forge series-planner SKILL.md — T0-internal: the four
+    series-scale engines (series-question, stakes ladder, cast
+    engine, payoff ledger); "same but bigger" = STOP
+  - narrative/serial-craft.md §1 — T0-internal: chapter-1
+    contract, blurb arithmetic (every ~5 ch one beat delivers
+    the advertised promise)
+  - Sanderson promises doctrine — T0 (via serial-craft):
+    promise/progress/payoff; capital-P vs little-p
+coverage-manifest: [the engine test (conflict economics), the
+  promise statement (what the blurb sells), MC engine
+  longevity (lie→want→need across ~100 arcs), capital-P with
+  destination vs treadmill, register longevity (≥3 chords),
+  differentiation (vs corpus, not genre-in-abstract), the
+  premortem (three deaths), the premise.md minimal contract,
+  verdict classes, the four series engines, generation
+  discipline (angle-divergence)]
+boundary: arc/phase shapes live in arc-and-phase.md; chapter
+  machinery in sketch-design; state in state-and-canon; this
+  file owns the BOOK level only — the input everything below
+  designs against. §10 covers the SEED layer (the minimum
+  cast/world that makes premise fields rateable); deep
+  person/world machinery stays a named extension lane.
+
 ---
 
-# Premise-design — the ceiling decision and how to gate it
+# Premise design — the book level
 
-The premise is the one decision that sets the novel's ceiling: it
-determines what conflict is available for free, how long the MC's
-engine can run, and whether the promise is already crowded. v1's
-evidence: a chapter gets six hostile passes; the premise that decides
-whether 1,000 chapters are worth writing got "pick one of three."
-The gate exists to give the ceiling decision its day in court.
+Every tier below designs *inside* the premise: the arc skeleton
+answers to it, the phase map serves it, the chapter delivers on
+it. A premise that's thin upstream starves everything
+downstream — the forge's own diagnosis: "the pipeline gates
+prose hard and premise never; the decision that determines
+whether the book is worth a thousand chapters gets 'generate 3
+options, pick one.'"
 
-## 1. The six gate axes (each a cold, independent hunt)
+## 1. The engine — the load-bearing row
 
-Each axis is a separate hostile pass — one per context, no shared
-findings, mandate "assume it fails your axis."
+**Conflict economics** (the forge's first audit axis): does the
+premise *generate* recurring conflict for free, or must every
+chapter manufacture it? The engine names three things:
 
-| axis | the hunt | the fail it names |
-|---|---|---|
-| **conflict economics** | does the premise *generate* recurring conflict for free? name the engine: what structurally opposes the MC forever, what engagement costs, why it can't be solved once | opposition as a queue of invented antagonists = THIN |
-| **MC engine longevity** | does lie→want→need sustain ~100 arcs? walk the growth ladder: which rung exhausts first | a wound that heals by arc 3 with no successor = a book that ends early |
-| **promise differentiation** | set the premise beside each stocked corpus novel's promise — what does THIS book promise the shelf doesn't already deliver | GENERIC verdicts name the mediocre default they're wearing |
-| **register longevity** | can the pinned register survive ~1M words — ≥3 honest chords (dread/tenderness/comedy…) or one voice wearing hats? does the POV lexicon ceiling leave room | one-chord register = the sameness failure at design scale |
-| **series destination** | is there a bingeable series-question with a *destination*? name the chapter-range it dies unanswered if pacing fails | progression-numbers-only pull = treadmill |
-| **premortem** | write the three ways THIS book dies — ch.50, ch.300, ch.800 — as concrete failure narratives | three deaths all "readers get bored" = the premise wasn't thought about |
+- **what structurally opposes the MC forever** — a system, a
+  scarcity, a role, a knowledge-gap — not a villain-of-the-arc
+- **what it costs to engage** — engagement isn't free; the
+  price is the chapter supply
+- **why it can't be solved once** — the loop is renewable:
+  solve a delivery, another route exists; expose a guild, the
+  ledger deepens
 
-## 2. The verdict model
+**The tell:** a premise whose opposition is a queue of invented
+antagonists = THIN. A premise where *the world itself* produces
+opposition = an engine. "Every delivery is a story" is an
+engine; "she fights stronger enemies" is a treadmill.
 
-- **LOCKS** — every axis PASS/KEEP; canon commits.
-- **MEND-FIRST** — THIN rows exist: named prescriptions route to the
-  owning forge (fix-orders with acceptance criteria); gate re-runs
-  on the delta, ≤3 iterations then escalate.
-- **RETHINK** — any WRONG verdict, or a premise that can't name its
-  conflict engine: returns to the author with evidence + alternatives.
+Engine families (the blurb's menu): system (progression/craft),
+revenge/debt, mystery/uncovering, relationship/bond, survival/
+siege, vocation (the job itself generates: courier, doctor,
+detective — the strongest serial engines are jobs).
 
-Every finding resolves FIXED / KEEP-with-reason /
-FALSE-POSITIVE-with-evidence. "Minor" is not a disposition.
+## 2. The series promise — what every chapter owes
 
-**Rules that bind:**
-- **Author rule binds** — the gate argues, the author rules. An
-  overridden MEND-FIRST locks with a `warrant:` line — the record
-  survives the caution.
-- **Never self-grade** — gate contexts are independent of each other
-  AND of whoever produced the design. A gate run inside the context
-  that designed the premise is void.
-- **Corpus is the calibration** — differentiation is argued against
-  stocked novels, not "the genre." No corpus → the axis reports
-  `unanchored` (documented gap, never a pretend verdict).
-- **One file, forever** — the gate verdict is append-history; re-runs
-  add dated sections.
+The blurb IS the promise — the north star every chapter
+delivers on or breaks (blurb-forge doctrine). Form: the
+five-beat spine — hook → setup (MC in a clause) → disruption
+(pivot) → stakes → kicker open loop. The **engine is what the
+promise sells** — a promise and an engine that disagree means
+the wrong book gets written.
 
-## 3. The elicitation protocol — the bare-author case
+Blurb arithmetic (serial-craft): every ~5 chapters, ≥1 beat
+must deliver on the advertised promise — 2+ off-promise
+chapters straight = drift flag. The premise's promise is the
+check the whole ledger answers to.
 
-An author with no concrete idea cannot answer abstract taste
-questions usefully (measured 2026-11-22: four abstract questions
-returned "na" — options get reactions, questionnaires get silence).
+## 3. The MC engine — does the person sustain the book
 
-**Options-as-elicitation:** taste reveals itself against presented
-candidates, not against interview questions. The wave:
+**lie → want → need** across ~100 arcs: the wound that
+motivates must outlast healing. The audit question: walk the
+ladder — which rung exhausts first? A wound that heals by
+arc 3 with no successor-lie = a book that ends early. The MC's
+*job* must also carry the engine — the best serial MCs hold a
+position that structurally meets the world's opposition (the
+courier meets every letter).
 
-1. **Seed scatter** — 4–6 maximally-divergent seed premises drawn
-   from the stocked banks (arc-shapes' 17 templates, conflict-
-   taxonomy, reader-promises taxonomy, settlement/system shelves)
-   — each one line, each wearing a different pressure.
-2. **Reaction read** — the author kills, keeps, or mixes. The
-   reaction itself IS the taste data: what they killed names the
-   exclusions; what they kept names the appetite.
-3. **Convergent round** — 3–5 refined seeds inside the surviving
-   direction(s), each with a marked recommendation + its pressure
-   named.
-4. **Pick + gate** — the chosen seed runs the six-axis gate before
-   canon commits.
+## 4. The capital-P — destination, not treadmill
 
-The general protocol (divergent→convergent, marked recs, author
-picks once) is `decisions/quality.md` canon — this file adds only
-the fiction-specific scatter source and the reaction-as-data rule.
+The series-question — the thing readers binge for — needs a
+**destination** (an answer that could land) not "more levels."
+Progression-numbers-only pull = treadmill. The audit: name the
+chapter-range where the question dies unanswered if pacing
+fails. Big-P stays open across the book; every arc/phase/
+chapter carries its own little-p inside it (Sanderson via
+serial-craft §5).
 
-## 4. The seed-quality checklist (pre-gate smoke test)
+## 5. Register longevity + differentiation
 
-A seed is gateable when it answers, in one breath each:
-- [ ] the world IS — one line ("a dying empire that pays its debts
-  in children")
-- [ ] the pressure — what the world strains against, unsolvable
-- [ ] the MC's seat — where a protagonist sits inside the pressure
-  with leverage
-- [ ] the engine — what makes conflict recur for free
-- [ ] the promise — what a reader is owed every chapter
-- [ ] the longevity guess — why this still works at ch.300
+- **Register:** can the pinned voice survive ~1M words? ≥3
+  honest chords (dread/tenderness/comedy/wonder) or one voice
+  wearing hats? A single-chord register deadens by arc 2.
+- **Differentiation:** what does this book promise that the
+  shelf doesn't already deliver? Argued against actual
+  comparable titles, not genre-in-abstract — GENERIC verdicts
+  name the mediocre default being worn.
 
-Missing rows aren't failures — they're the gate's first findings.
+## 6. The premortem — three deaths
 
-## 5. Trade-canon picks (T1 — honest tier)
+Write the three ways THIS book dies — at ~ch.50, ~ch.300,
+~ch.800 — as concrete failure narratives, not generic risks
+("readers get bored" isn't a death). The distances matter:
+ch.50 = the engine starves or the MC has no spine; ch.300 =
+midpoint sag, threads unresolved, register worn; ch.800 =
+the destination recedes or the world can't grow.
 
-- **High-concept criteria** (Save the Cat): irony/wrongness hook,
-  primal stakes, picture-in-mind — usable as scatter-quality heuristics,
-  not gate axes.
-- **Comp-title method** (editorial): the differentiation axis is the
-  comp-title hunt formalized against a real shelf.
-- **Serial-platform canon** (Royal Road): early-hook + progression-
-  promise clarity are platform conventions — relevant if publishing,
-  irrelevant to design strength. Mark platform-derived rows as such.
+## 7. The minimal `premise.md` contract
 
-## 6. Honest limits
+```
+# premise — <novel>
+one-line: <the hook sentence>
+engine: <what generates conflict forever — the structural
+  opposition + its cost + why it can't be solved once>
+series promise: <what the book swears to deliver — the
+  five-beat shape>
+capital-P: <the series-question + its destination>
+MC engine: <lie → want → need + the job that meets the
+  opposition + the successor-lie when the first heals>
+register: <the chords it runs — ≥3>
+genre contract: <what the reader is owed by genre>
+differentiation: <what this promises that comps don't>
+premortem: <ch.50 / ch.300 / ch.800 deaths>
+length/shape: <target scale + arc count estimate>
+```
 
-- The gate checks *design properties*, not market outcome. No canon
-  reliably predicts "will readers come" — that verdict belongs to
-  platform signal post-publish, and this file pretends no otherwise.
-- The axes are v1-proven against the author's own shelf; they are
-  not validated against commercial success — the boundary is named,
-  not hidden.
-- Options-as-elicitation produces *a* seed, not *the best* seed —
-  divergence quality depends on the scatter's spread; a narrow
-  scatter is the known failure mode, countered by drawing from
-  maximally-different banks.
+Every field carries provenance. A premise with a THIN engine
+row gets fixed there — not discovered at ch.200.
+
+## 8. Verdict classes (the audit output)
+
+- **LOCKS** — every axis holds; canon commits.
+- **MEND-FIRST** — thin rows named with routes; re-gate the
+  delta.
+- **RETHINK** — no conflict engine or a wrong verdict; the
+  design returns with evidence + alternatives.
+
+## 9. Design consequences for our tier
+
+- The premise skill's gate = the six axes, compressed:
+  engine economics · MC longevity · differentiation ·
+  register chords · destination vs treadmill · premortem.
+- Its generation discipline: options vary on the *premise
+  axes* (engine family, capital-P shape, MC's lie, register),
+  never on costume.
+- `premise.md` is the PRIMARY input to `novel-architect`
+  (already reads it); seeded `[premise]` rows feed the
+  planner's init; the series promise is what the planner's
+  blurb-arithmetic checks against.
+- The audit is hostile by construction — whoever generated
+  the premise doesn't grade it (the forge's never-self-grade
+  rule; our version: the fresh-eyes check at premise scale).
+
+## 10. The seed layer — what makes a premise rateable
+
+A premise can't be audited against an empty cast — the six
+axes need an MC to walk the longevity ladder, an opposition to
+test the engine, world-rules to price the promise. The seed
+sheet is the minimum each field needs. Sources: forge
+character-forge / world-forge / antagonist-forge /
+character-growth.md (all T0-internal).
+
+**The MC row** — what the seed needs, distilled from the
+character-forge wave structure:
+
+- **the conflict triangle** — want / need / fear: what they
+  pursue, what the book says they actually need, what they'll
+  avoid at cost. The triangle IS the person at seed depth.
+- **the hook** — the one thing that makes them readable
+  (character-forge's Wave-1 deliverable).
+- **the job** — the position that meets the engine's
+  opposition structurally (courier, warden, apprentice).
+- **the lie's first shape** — the rule they live by that the
+  book will price (the growth-ladder's Setup-stage fuel).
+- **one image** — the signature visual (the forge's image
+  test: every reader pictures the same person).
+
+**The opposition row** — the engine's face (antagonist-forge
+distilled):
+
+- **systemic vs named** — the engine's opposition can be a
+  machinery (the Registry's filing system) or a person (a
+  rival claimant); the strongest serials carry BOTH — the
+  system generates the steady conflict, the face personalizes
+  it. A seed with only a face runs out by arc 2.
+- **the motivation as a gap** — relative deprivation: what
+  they have vs what they feel owed (promised / had-then-lost /
+  see-others-holding). The "reasonable point" is the named
+  gap — an antagonist without one is a cartoon.
+- **methods + resources** — how they move (paperwork, force,
+  rumor) and what they hold (institution, money, information).
+- **the point of no return** — the moment the relationship
+  changes permanently (the seed names it; the plot earns it).
+- Mirror-type noted: same goals as the MC, different methods
+  — the most compelling opposition shape.
+
+**World-rules rows** — 3–5 mechanics that run the engine
+(world-forge distilled):
+
+- **the difference axis** — each rule names what's different
+  from baseline AND *who profits / who bleeds* under it —
+  "the loser-side is where plot lives" (world-forge's rule).
+- **inventory before design** — the forge's discipline: a
+  world is parts that BECOME a thesis, not a thesis with
+  props. Seed rule: the rules listed must be ones the engine
+  needs — a world-rule with no conflict yield is decoration.
+- **mechanics that price threats** — per the intake rule:
+  a rule carrying the story's threat gets its *how* on the
+  page (dead-mail filing = deliverable to last address); the
+  *why* can stay mysterious.
+
+**The growth-ladder seed** — where the person travels
+(character-growth.md distilled):
+
+- The six stages: **Setup** (the lie works) → **Pressure**
+  (its cost appears) → **Crack** (a real loss the lie caused)
+  → **Crisis** (forced choice) → **Transformation** (the new
+  rule made flesh) → **New Normal** (tested for keeps).
+- The seed maps roughly which stages the book aims for —
+  a wound exhausting at arc 3 without a successor-lie = the
+  MC-longevity THIN verdict.
+- Stage law: transitions move on *evidence*, never time —
+  cost first, change second; the seed just names the
+  direction, the chapters earn it.
+- Three lanes: character-direction (lie/truth) · emotion ·
+  knowledge — capability/progression is NOT growth (a
+  separate budget; best chapters spend both).
+
+**First entities** — 2–4 rows the opening needs (the seed's
+cast beyond MC/opposition: the ally, the institution, the
+place) — entity-row format (one line each; depth accrues by
+recurring, per state-and-canon).
+
+**The seed sheet's sufficiency test:** every premise row
+names which seed rows it depends on — a premise field with no
+backing seed is a wish; a seed row feeding no premise field
+is decoration.
