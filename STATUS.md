@@ -88,8 +88,17 @@ decide → plan → write → debug → review → test → describe → ship
    post-iter1, control matched outcomes). Open: harder outcome-trap
    fixture, iter2 candidate (P0 ambiguity scan), reconciler bench.
 5. **`test` skill** — thin, infra-conditional.
-6. Ship checklist → fold into review's verdict tail.
-7. **Real-world cadence** — every real MR/debug gets logged as bench
+6. ~~Ship checklist → fold into review's verdict tail~~ **DONE
+   2026-11-21** — Deploy-day block in reviewer/output.md (arms on
+   B-3/D-1/D-2: rollback · watch · trigger · expect-the-burst).
+7. **`incident` skill** — parked at work/incident/ (respond +
+   postmortem halves; demand proven by the audit docs — the
+   biggest verified lifecycle hole).
+8. **`council` + `scout`** — ~~plans ready~~ **BUILT 2026-11-21**
+   (live + mirrored + cataloged; file-verified, unbenched —
+   bench fixtures per work/council run-03 + work/scout run-02
+   remain the outstanding verification).
+9. **Real-world cadence** — every real MR/debug gets logged as bench
    data; every real miss becomes a named class.
 
 ## The honest summary
