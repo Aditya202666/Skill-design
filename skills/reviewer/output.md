@@ -47,6 +47,19 @@ claim graded below `traced`)
 Solid: <verified-good pattern worth keeping — one line, omit when
 nothing notable>
 Lean: −<N> lines / <what> (only when a real deletion is proposed)
+
+## Deploy day — only when B-3 / D-1 / D-2 fired
+Rollback: <revertible? — destructive migrations, emitted side-
+effects, new-only formats aren't; is the off-path actually tested;
+does anyone but the author know the undo>
+Watch: <the signal that says this needs the rollback — does it
+exist in the change's telemetry; if nothing detects it, that IS
+the finding>
+Trigger: <the specific observable condition that means revert NOW
+— measurable, not "if things look bad">
+Expect: <the deploy-day surfacing note — suppressed failures going
+loud, alert/retry bursts at scale — named so the on-call doesn't
+misread the expected burst as a new regression>
 ```
 
 ## The finding filter — what earns a number

@@ -279,6 +279,7 @@ to undo it? What signal detects the need — and is that signal present in
 this change's telemetry? **Deploy-day surfacing:** when a suppressor comes
 off, every consumer that was silently failing starts failing loudly on the
 same day — expect the alert/retry burst and say so in the revert answer.
+The answers land in the verdict's Deploy-day block (output.md).
 
 ## R-1 — Ripple sweep (always armed; the survey method)
 
