@@ -69,6 +69,24 @@ request, a probe, or docs. Test: *did I see this field, or remember it?*
 (`OkPacket.message` vs `info`: the difference between a working check
 and dead code is which library the field name came from.)
 
+The contract runs both directions. When you *write* into a shared
+sink — a file, a stream, a queue payload a downstream parser consumes —
+the format claim comes from running *that parser* on your output, not
+from knowing what the format is called. `JSONStream.parse('*')` on a
+line-delimited file emits each object's field *values*; a JSONL file
+"valid for JSONStream" is a reasoning error the parser itself would
+have caught in one command. Writer→reader round-trip: emit a sample,
+parse it with the real consumer, check the record that comes out.
+
+**1b. Destination schema before first write — capacity is a contract.**
+Onboarding data into a typed destination (DB table, typed queue,
+index) — audit every emitted field's observed max against the
+destination's column/type width, on the real payload not the happy
+example. A `varchar(25)` silently rejecting 36-char UUIDs dies at
+`LOAD DATA`/insert — after every upstream stage "succeeded". One
+query + a `max(len(field))` pass over the real feed settles it; the
+first insert is too late to discover this.
+
 **2. New failure path → new cleanup question.**
 Every `throw`, `return`, `continue`, or rejection you add creates an
 exit the happy path never had. List what the new exit leaves behind —
@@ -202,6 +220,14 @@ the `shortcut:` marker (folded from ponytail).
 - **The commit contains only the change** — before committing,
   enumerate the staged set (`git status`): work already staged that
   isn't yours is named, not swept into your commit.
+- **The commit lands on the intended branch, the MR shows only it** —
+  after any branch switch (rebase, checkout, cherry-pick), commit is a
+  claim about *where* the change lands: `git branch --show-current`
+  before committing, `git log -1` after. And the MR's diff is verified
+  against the *target tip* (`git diff origin/<target>..HEAD` or the
+  MR's changed-files list): a diff containing files you didn't touch
+  means the branch's base is wrong — close and re-branch from
+  `origin/<target>` rather than shipping a phantom diff.
 - **Assumption register.** The report carries one "Assumed / not
   probed" table — claim · why it wasn't probed · owner · the check
   that would settle it. `reasoned`/`assumed` on a load-bearing claim
@@ -225,6 +251,9 @@ the `shortcut:` marker (folded from ponytail).
 | "While I'm here, I'll add the option too" | Unasked-for flexibility is not scope — name it as skipped, don't build it. |
 | "One more quick fix" (after 2 failures) | 3+ fixes on the same failure = the structure is wrong. Escalate, don't stack. |
 | "Flagging the risk is enough" | A flagged risk that ships unowned is a documented unverified removal — the worst kind. |
+| "I know what the parser does with this format" | Format names aren't parse semantics — run the consumer on your output. `JSONL` through `JSONStream.parse('*')` emits field values, not records. |
+| "The column is probably wide enough" | `varchar(25)` vs a 36-char UUID dies at LOAD DATA — after every upstream stage "succeeded". Observed max vs declared width, one query. |
+| "The MR diff looks big because of the rebase" | A diff with files you didn't touch is a wrong base, not a rebase artifact — re-branch from `origin/<target>`, don't ship the phantom diff. |
 
 ## Red flags — STOP and restart the check
 
