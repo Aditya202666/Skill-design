@@ -124,7 +124,11 @@ BEFORE planning.
 - **S5 — diverge before you converge.** Enumerate the option space
   first: the meaningfully different shapes the solution could take
   (≥3, or "only N real options exist — here's why"). Compare them on
-  shared criteria you name — one criterion per option rigs the table.
+  shared criteria you name — **blast radius and reversibility are
+  always two of them** (systems and files touched, data at risk, how
+  the option reverts) — one criterion per option rigs the table.
+  Between options that both work, the pick is the smallest blast-
+  radius option; a bigger footprint earns its cost in named reasons.
   Each option carries strengths AND weaknesses + risk + cost; the
   chosen one's weaknesses are stated as honestly as the rejected
   ones' — a plan that hides its pick's cost sells, it doesn't plan.
@@ -148,6 +152,12 @@ BEFORE planning.
   is a finding named in the plan, not a silent omission. One plan
   covers the whole ask unless explicitly sliced for size; a delta on
   an approved plan restates only what changed and says so.
+  **Every slice names its revert path.** An irreversible step inside
+  a slice — a destructive migration, a data rewrite, a write to a
+  shared/prod system — is named + gated in the plan, never buried in
+  the done-evidence. Breaking changes to persistent data route
+  through expand→migrate→contract (each step independently
+  revertible), not big-bang cutovers.
 - **S8 — a cut is a claim too.** A cut justified by "X can't
   happen" carries the S2 evidence bar, or ships tagged `assumed`
   with the refuting check named — "bodies are flat" is true of
@@ -160,7 +170,11 @@ BEFORE planning.
 ## Corpus + gap logging
 
 Domain canon: `~/.config/devin/research/code/` — check BEFORE asking
-the user or relying on memory. Any corpus file is consumable; the
+the user or relying on memory. Change-safety canon:
+`~/.config/devin/research/agent-ops/safe-changes.md` — load when the
+ticket touches destructive ops, migrations, or shared/prod state
+(blast-radius option scoring, the irreversibility gate,
+expand→migrate→contract). Any corpus file is consumable; the
 frontmatter is the contract. Cross-cutting `research/psychology/`
 applies when the ticket touches human factors.
 
@@ -188,8 +202,10 @@ findings reshaping scope · options (space enumerated ·
 best-known-world anchor named · shared-criteria
 comparison · chosen + rejected-with-why · chosen's weaknesses · flip
 condition) · requirement→slice coverage map (unmapped = finding) ·
-slices (done-evidence each + integration points) · scope fence
-(files/scope in AND out) · unknowns (owner + question each) ·
+slices (done-evidence each + integration points + revert path per
+slice, irreversible steps named + gated) · scope fence
+(files/scope in AND out — incl. the data, systems, and environments
+the plan must not touch) · unknowns (owner + question each) ·
 assumption register (claim · why unprobed · owner · check) ·
 risks + rollback · what-we-cut · honest ceiling (checked against: <reference>).
 
@@ -215,6 +231,8 @@ clean-hands claim: no repo files modified outside `work/` + the
 | "The chosen option doesn't need a weakness list" | Hiding the pick's cost sells the plan instead of checking it. State it — with the flip condition. |
 | "I'll just ask the user everything" | Ask only what you can't verify or rule — rulings cover the rest, ledgered. |
 | "The user's go-ahead means implement" | A go-ahead starts an executor/coder run. A plan run never edits the repo. |
+| "The clean rewrite is simpler" | A big-bang cutover can't be half-reverted — expand→migrate→contract exists; the smallest blast-radius option is the default pick. |
+| "Rollback is an ops concern" | Revert path is per-slice plan content — an irreversible step with no gate fails the plan. |
 
 ## Red flags — STOP and go back a phase
 
@@ -230,6 +248,8 @@ clean-hands claim: no repo files modified outside `work/` + the
 - "Nothing like it exists" accepted without a capability sweep
 - Needed knowledge absent from corpus with no gap logged and no ask made
 - Slices that can't be verified independently, or only horizontal (all-DB-then-all-API)
+- A slice containing an irreversible step with no named gate or revert path
+- Options compared with blast radius / reversibility absent from the criteria
 
 ## Run artifacts
 

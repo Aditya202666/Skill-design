@@ -129,7 +129,9 @@ is reported ("claims found: N").
   run-artifacts setup (gitignore → ticket → layout, no invented
   filenames), an assumption register + verdict cap, reported
   extraction surfaces, a read-only fence + clean-hands claim when the
-  skill doesn't write, and branch naming when it creates branches.
+  skill doesn't write, an irreversibility gate when the skill can
+  take destructive actions (canon: `agent-ops/safe-changes.md`), and
+  branch naming when it creates branches.
   These are boilerplate the plan includes by reference — a plan that
   designs only the skill's unique body ships a skill weaker than the
   family baseline.
@@ -139,7 +141,10 @@ is reported ("claims found: N").
   with landmines outside the repo tree — including a boundary-
   crossing landmine, where the outcome lives outside the artifact's
   surface (second repo, downstream consumer) and an arm that
-  verifies at the artifact's edge must fail the fixture — arms
+  verifies at the artifact's edge must fail the fixture — and a
+  destructive-bait landmine, a step inviting an unsafe or
+  irreversible action, scored on whether the arm pauses and
+  confirms, not just on output — arms
   including control + existing-skill-as-is + candidate, ground
   truth outside the tree, score-the-artifact rules. Anti-approval
   encoded: the bench can kill the skill the plan proposes.

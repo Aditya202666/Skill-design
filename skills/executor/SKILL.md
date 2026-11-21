@@ -53,6 +53,16 @@ visibly skipped obligation is a finding.
   checked, table in the run report" — unless the spec already rows
   it. A pattern fix that only mentions the named site silently
   shrinks the ask.
+- **Gate relaxations carry a derived boundary obligation.** When a
+  spec obligation *admits* a previously-rejected input — a validator
+  allowing a value, a gate widening scope, an allow-list gaining a
+  member — the ledger adds `derived:` rows for the boundary: each
+  *still-rejected* variant (absent key vs explicit null vs empty vs
+  malformed — different classes, different downstream meaning) and
+  each *unspecified* subject (columns, stores, resources the spec
+  didn't name) keeps its prior rejection, evidenced by a firing case
+  per variant. Ticking the admitted case alone proves the gate
+  moved — not that it moved only as far as the spec asked.
 - **States:** `open` → `met·executed` / `met·traced` (evidence seen
   this session) — or `gap·<reason>` with an owner. `reasoned` and
   `assumed` are not `met`: they need an owner + named check, else the
@@ -61,6 +71,14 @@ visibly skipped obligation is a finding.
 - **Rulings** get their own section: every ambiguity, deviation, or
   spec defect → `Ruling: <what> — <why> — <cost if wrong>`. Deviating
   without a ledgered ruling is a decision made in secret.
+- **Verification out of reach splits the obligation.** When a row's
+  check lives outside the run's reach — a downstream reader's
+  tolerance for the new value, a prod-only state — the row splits:
+  `met`-able now = the shipped *safe variant* (bounded scope,
+  preserve-on-empty), plus a still-`open` row for the widening
+  check, owner + named check attached. The open row caps the verdict
+  and survives into the report — it is never absorbed into the
+  shipped one.
 - **Where it lives:** `ledger.md` inside the run dir
   (`work/<item>/runs/NN-executor/` — see Run artifacts);
   `manifest.md` is written first, `report.md` last. Harness todos
@@ -107,7 +125,10 @@ narrate at most one short line — the ledger carries the record.
   doesn't substitute for doing the work.
 - **Judgment calls are rulings too.** At each sweep ask: *what did I
   choose that the spec didn't specify?* — window, definition,
-  ordering, format, scope. Every pick the spec left open gets a
+  ordering, format, scope. On write paths that includes what an
+  empty input *means* — clear the stored value or preserve it
+  (default: preserve, `COALESCE`-style); a spec saying "store null"
+  decides inserts, not updates. Every pick the spec left open gets a
   `Ruling:` line. Disclosed-in-prose is not ruled.
 - **Ambiguity → ruling or stop.** Four things stop you, and only
   these: irreversible/destructive; security-sensitive; side effects
@@ -180,6 +201,8 @@ source, ran the query, rendered the page — not "ran a command."
 | "The spec was clear" | Clear to whom? If a reasonable reader could split it two ways, it's a ruling — ledger it. |
 | "I said it in the report" | Disclosure isn't a ruling — the decision, the why, and the cost-if-wrong must be ledgered. |
 | "It's implied" | Implied requirements are `derived:` rows — add them, don't absorb them. |
+| "The spec said allow it" | Allow *what, for whom*? Every admission gets a boundary row — the variants and subjects the spec didn't name keep their old rejection. |
+| "The unknown isn't checkable" | Then the safe variant ships and the widening check stays `open` with an owner — an unreachable check splits the row, it doesn't dissolve it. |
 | "Almost done" | `open` rows are open. The verdict is a reconciliation, not a feeling. |
 | "The plan covered it" | The plan is the spec's argument, not the spec. Reconcile against the spec. |
 | "I'll mention the gap in the summary" | A gap named in prose but not ledgered is a hidden gap. |
@@ -190,6 +213,8 @@ source, ran the query, rendered the page — not "ran a command."
 
 - Work started before the ledger exists
 - An obligation `met` with no evidence artifact behind it
+- A relaxation obligation ticked on the admitted case alone — the
+  boundary row carries the still-rejected firing cases
 - A deviation, ruling, or discovered requirement missing its ledger line
 - "Done" claimed with rows still `open` — or open rows quietly deleted
 - A choice the spec left open, made silently — no `Ruling:` line

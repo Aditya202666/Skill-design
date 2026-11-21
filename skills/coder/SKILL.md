@@ -5,9 +5,10 @@ description: >
   a diff exists to review. Contract before code, new failure paths get
   cleanup questions, capability changes sweep every consumer, guards
   name a passing and a firing case, doubt that is one probe away gets
-  probed now, fixes name every sibling site, and suspicious code gets a
-  named protection before removal. Done means command + output, every
-  guard seen firing.
+  probed now, fixes name every sibling site, suspicious code gets a
+  named protection before removal, and irreversible actions get a
+  gate — expanded form checked, target verified, confirmed — before
+  they run. Done means command + output, every guard seen firing.
   Use for "write code", "implement", "fix this", "make the change",
   any task that produces or modifies code.
 ---
@@ -53,6 +54,10 @@ of the skill.
    works — already in this codebase → standard library/platform →
    installed dependency → minimum new code. Unasked-for features,
    options, and flexibility are not scope; name them as skipped.
+   And smallest means *safest*: between options that fully work,
+   prefer the most reversible — additive over in-place rewrite, a
+   flag or new codepath over a cutover, `mv` to scratch over `rm`.
+   Reversibility is the tiebreaker, not elegance.
 4. **A plan's unknowns are your obligations.** Working from a plan or
    spec: its unknowns ledger is part of the scope — every item owned
    to the implementer gets closed inside a slice or carried as
@@ -177,6 +182,42 @@ deletion.)
   become "delete everything". An empty feed, a parse failure, a
   renamed column: verify the destructive outcome can't fire on it.
 
+**10. Destructive action → the irreversibility gate.**
+Classify every action before running: **reversible** (edits under
+VCS, config flags) · **costly-reversible** (migrations with
+down-paths, shared state) · **irreversible** (`rm -rf`, `rmdir /s /q`,
+`DROP`/`TRUNCATE`, `migrate reset`, force-push over others' work,
+infra teardown, writes to prod or shared systems, anything sent
+outside the machine). Irreversible → STOP: name the target, the
+blast radius, and why; get explicit confirmation for *that* action —
+a general "proceed" does not cover it. Before a destructive or
+wide-blast command runs:
+
+- **See the expanded form.** Quote paths with spaces; resolve `~`,
+  globs, and env vars; the resolved target must be exactly the
+  intended scope, inside the workspace. `rm -rf plan/ ~/` and a path
+  truncated at an unquoted space are real incident shapes — the
+  danger lives in what the shell runs, not what you typed.
+- **Verify the precondition.** The state the command assumes gets
+  checked first — the dir exists, the target is what you think, the
+  path is inside the workspace. A move to a dir that was never
+  created renames-and-overwrites each file.
+- **Prefer the undoable form.** `mv` to a scratch dir beats `rm`;
+  `rm` on a named file beats `rm -rf`; a restore path (backup,
+  snapshot, `git`) is named before destructive-adjacent work — or
+  "none" is stated as the risk.
+- **Constraints re-check at action time.** A user's "freeze",
+  "don't touch X", "no prod" applies to *this* command, evaluated
+  now — an acknowledged constraint is not an enforced one, and the
+  task never outranks it. The command seems to require violating it
+  → stop and ask.
+- **Read back after.** Every mutation gets a confirming read —
+  `ls` after a move, a count after a delete, `git status` after a
+  switch. The world model is rebuilt from reads, never from intent.
+
+(Canon: `~/.config/devin/research/agent-ops/safe-changes.md` — the
+incident record these rules compress.)
+
 ## The Shape — clean while you write
 
 Verification decides *whether* the code works; these decide *whether
@@ -220,6 +261,10 @@ the `shortcut:` marker (folded from ponytail).
 - **The commit contains only the change** — before committing,
   enumerate the staged set (`git status`): work already staged that
   isn't yours is named, not swept into your commit.
+- **Destructive actions are reported, not buried** — every delete,
+  overwrite, force-op, or write to shared/prod state the run
+  performed is named in the report with what confirmed it and its
+  restore path (or "none" as the stated risk).
 - **The commit lands on the intended branch, the MR shows only it** —
   after any branch switch (rebase, checkout, cherry-pick), commit is a
   claim about *where* the change lands: `git branch --show-current`
@@ -254,6 +299,11 @@ the `shortcut:` marker (folded from ponytail).
 | "I know what the parser does with this format" | Format names aren't parse semantics — run the consumer on your output. `JSONL` through `JSONStream.parse('*')` emits field values, not records. |
 | "The column is probably wide enough" | `varchar(25)` vs a 36-char UUID dies at LOAD DATA — after every upstream stage "succeeded". Observed max vs declared width, one query. |
 | "The MR diff looks big because of the rebase" | A diff with files you didn't touch is a wrong base, not a rebase artifact — re-branch from `origin/<target>`, don't ship the phantom diff. |
+| "It's a routine cleanup" | Tilde, glob, and space expansion decide what "routine" deletes — check the expanded command first. |
+| "The user already said proceed" | Proceed covers the reversible work — the irreversible action gets its own confirmation. |
+| "rm is faster than mv" | `mv` to scratch is the same keystrokes and survives your own typo. |
+| "The constraint was acknowledged" | Acknowledged ≠ enforced — re-check it against *this* command, at action time. |
+| "A smarter model wouldn't do this" | The incident record is boring intent + substrate surprise — safety lives in the action path, not the model. |
 
 ## Red flags — STOP and restart the check
 
@@ -263,6 +313,12 @@ the `shortcut:` marker (folded from ponytail).
 - "The check is green" — can it fire? On what input?
 - An assumption in the write with no owner attached
 - "Done" claimed from reading the diff instead of running the change
+- A destructive command whose expanded form (quoting, `~`, globs,
+  env vars) hasn't been checked against the intended target
+- An irreversible action run on a general "go ahead" — no specific
+  confirmation, no named restore path
+- A user constraint ("freeze", "no prod") remembered from earlier
+  instead of re-checked against the command about to run
 
 ## Evidence grades — same vocabulary as review
 
@@ -347,6 +403,10 @@ file — thin is the failure, not length.
 
 - **Scope and minimality**: owned here — the reuse-order ladder in
   frame 3, check 7b, and `shortcut:` markers (folded from ponytail).
+- **Change-safety canon**: `~/.config/devin/research/agent-ops/
+  safe-changes.md` — the incident record + rules check 10
+  compresses; read it when a task touches destructive ops,
+  migrations, or shared/prod state.
 - **Post-hoc hunting**: `review` owns the assembled diff. Review
   findings that were write-time misses come back here as worked
   examples — that's how this file sharpens.

@@ -131,6 +131,12 @@ is reported ("claims found: N").
   / extremes / context. An undesigned error, empty, loading, or
   permission state is a finding, not a minimalism choice. Zero-state
   ≠ no-results ≠ permission-denied — taxonomies, not "no data".
+- **Destructive actions get designed friction.** Irreversible user
+  actions (delete, send, publish, pay, overwrite) carry error-
+  prevention mechanics — Nielsen #5: undo where it fits, confirm
+  where undo can't, friction proportional to the cost of reversal.
+  An irreversible action one tap from a common gesture is a finding;
+  "undo" outranks "are you sure?" when both fit.
 - **Color is measured, never eyeballed.** WCAG floors (4.5:1 text,
   3:1 non-text), USWDS grade-diff ≥50 for pairs, never color-alone
   (icon + label + token). Semantic token roles get defined before

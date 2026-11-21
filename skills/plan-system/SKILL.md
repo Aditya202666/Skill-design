@@ -128,11 +128,27 @@ check), and the extraction surface is reported ("claims found: N").
   hard loop/time/token limits, destructive-action gates, named
   failure modes. Vendor/service specifics sit outside the corpus
   boundary — gate them or log the gap; never bluff capabilities.
+- **Safety is a quality attribute, named like the rest.** Blast
+  radius and reversibility are ATAM axes, not afterthoughts: every
+  element that can destroy or corrupt gets its gate named — the
+  irreversibility gate for destructive actions, least-agency
+  credentials (workload/agent identity, never ambient human
+  permissions), dev/prod separation (prod unreachable from the
+  working context), expand→migrate→contract for breaking data
+  changes, a kill-switch or rollback path per risky element, and a
+  named restore path where state can be lost. The control-layer
+  principle: the model's or operator's *judgment* is not the safety
+  boundary — enforcement sits between intent and execution. Canon:
+  `~/.config/devin/research/agent-ops/safe-changes.md` — load it
+  when the design touches agent action surfaces, destructive ops,
+  or data migrations.
 
 ## Corpus + gap logging
 
 Domain canon: `~/.config/devin/research/system-design/` — check
-BEFORE asking or remembering. Cross-cutting
+BEFORE asking or remembering. Agent-safety canon:
+`~/.config/devin/research/agent-ops/safe-changes.md` — destructive-
+action gates, least agency, dev/prod separation. Cross-cutting
 `research/psychology/` applies to decision-heavy asks.
 
 When a run needs knowledge the corpus lacks — or corpus proves
@@ -183,6 +199,8 @@ clean-hands claim: no repo files modified outside `work/` + the
 | "Two options is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real option + one strawman fails S5. |
 | "The chosen option doesn't need a weakness list" | ATAM is the tradeoff bar — a pick with no named sacrifice fails it. State the weaknesses + flip condition. |
 | "The user's go-ahead means implement" | A go-ahead starts an executor/coder run. A plan run never edits the repo. |
+| "The agent/operator wouldn't do anything dangerous" | Intent is not enforcement — the incident record is boring intent meeting substrate surprise. Gate the action surface. |
+| "We can add rollback later" | Revert path is a design element — a risky element without one fails the same bar as an unnamed sacrifice. |
 | "The corpus doesn't cover this vendor" | Log it to `gaps.md` — gate the decision, never bluff capabilities. |
 
 ## Red flags — STOP and go back a phase
@@ -198,6 +216,8 @@ clean-hands claim: no repo files modified outside `work/` + the
 - Observability added without the signal→failure map
 - An unknown phrased as a decision ("we'll use Kafka") instead of owner + question
 - Async/fan-out/multi-agent structure introduced before measurement proves need
+- An element that can destroy or corrupt (data, prod state, shared
+  systems) shipped with no named gate, revert path, or restore path
 - Needed knowledge absent from corpus with no gap logged and no ask made
 
 ## Run artifacts

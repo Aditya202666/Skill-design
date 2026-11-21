@@ -1,8 +1,8 @@
 ---
 topic: skill-design/authoring-and-evals
-sources: [Anthropic skill-authoring best practices (platform.claude.com), agentskills.io spec + evaluating-skills, OpenAI eval-skills blog, NVIDIA SkillEvaluator, Tessl descriptionJudge, jagreehal skill-authoring, this repo's bench rules (AGENTS.md)]
-last-verified: 2026-11-16
-coverage: [SKILL.md spec (frontmatter name<=64 + description<=1024 third-person, gerund naming, body structure Critical-rules/Workflow/Resources/Validation/Constraints, <500-line ceiling, token test), description engineering (what+when formula, pushy clause, near-miss boundaries, 4 scoring dims specificity/trigger-quality/completeness/distinctiveness), degrees of freedom (high/medium/low), body craft (Iron Law caps, anti-rationalization table, red flags, evidence checkpoints, evidence grades executed/traced/reasoned/assumed), eval methodology (test-case anatomy, with/without-skill baseline, iteration workspace, assertions added post-first-run, grading principles concrete-evidence + review-assertions-themselves, timing data, NVIDIA 3 tiers, Skill Lift), repo bench rules (8 proven rules), mode cautions (prose-procedure evidence standard, trigger-is-design, anti-duplication, unbenchmarked=unfinished)]
+sources: [Anthropic skill-authoring best practices (platform.claude.com), agentskills.io spec + evaluating-skills, OpenAI eval-skills blog, NVIDIA SkillEvaluator, Tessl descriptionJudge, jagreehal skill-authoring, this repo's bench rules (AGENTS.md), ENGG-3489 MR review rounds + repo skill bodies (dw-bulk-saver, Nov 2026)]
+last-verified: 2026-11-24
+coverage: [SKILL.md spec (frontmatter name<=64 + description<=1024 third-person, gerund naming, body structure Critical-rules/Workflow/Resources/Validation/Constraints, <500-line ceiling, token test), description engineering (what+when formula, pushy clause, near-miss boundaries, 4 scoring dims specificity/trigger-quality/completeness/distinctiveness), degrees of freedom (high/medium/low), body craft (Iron Law caps, anti-rationalization table, red flags, evidence checkpoints, evidence grades executed/traced/reasoned/assumed), eval methodology (test-case anatomy, with/without-skill baseline, iteration workspace, assertions added post-first-run, grading principles concrete-evidence + review-assertions-themselves, timing data, NVIDIA 3 tiers, Skill Lift), repo bench rules (8 proven rules), mode cautions (prose-procedure evidence standard, trigger-is-design, anti-duplication, unbenchmarked=unfinished), skill maintenance — harvesting review rounds into clause updates (ENGG-3489 worked case)]
 boundary: does not cover non-skill agent config (AGENTS.md rules, hooks, MCP servers) beyond pointers; eval literature gaps acknowledged (no longitudinal evolution evals, binary pass/fail misses cost/latency); this repo's own bench conventions are the authority for procedure-skills
 ---
 
@@ -163,3 +163,56 @@ From AGENTS.md — every skill bench follows these:
 - **Unbenchmarked = unfinished** — per house rules, a skill plan
   without its bench plan isn't done; the discriminating metric comes
   first, fixtures second, prose last.
+
+## 7. Skill maintenance — harvesting review rounds into clause
+updates (worked case: ENGG-3489, Nov 2026)
+
+Skills sharpen from *real* misses, not hypothetical ones — coder's
+own boundary says review findings come back as worked examples.
+The update discipline mirrors the new-skill audit: grade the
+incumbent against its own bar before adding anything.
+
+Case: one ~40-line MR (let a feed's `price: null` reach a
+parameterized upsert) drew four consecutive review rounds. All four
+were **one bug class viewed four ways**: admitting a
+previously-rejected input class without deciding, per variant ×
+subject × state, what it means. Each round narrowed the admission:
+null-vs-absent-key (`==` admitted `undefined`) → which columns
+(all guarded → price only) → which stores (all → `70814649/720`)
+→ which write semantics (`VALUES()` wiped stored prices →
+`COALESCE` preserves on update).
+
+**The update map** (finding → owning skill → clause):
+
+- *Admission boundary* → `executor` (done): a spec that admits a
+  rejected input class gets `derived:` rows for each still-rejected
+  variant + each unspecified subject — ticking the admitted case
+  proves the gate moved, not that it moved only as far as asked.
+- *Empty-input write semantics* → `executor` (done): "clear vs
+  preserve stored" is a ruling; "store null" decides inserts, not
+  updates. Also belongs in `coder` check 9's family.
+- *Unreachable verification* → `executor` (done): splits the
+  obligation — ship the safe variant now, keep the widening check
+  `open` with an owner.
+- *Value-variant guards* → `coder` (pending): loose checks (`==`,
+  `??`, truthiness) admit several empty-classes at once — absent vs
+  null vs `""` vs `0` each need a named pass/fire case.
+- *Admitted-population blast radius* → `coder` + `reviewer`
+  (pending): a gate relaxation scopes to the minimum the ticket
+  needs; the codebase's own rollout gate is the default shape.
+- *Parity findings need a witness* → `reviewer` (pending): a
+  claimed old-vs-new difference needs one diverging input; "different
+  shape, same behavior" is a clearance claim, not a finding (the
+  round-2 false positive).
+
+**Lessons for the audit itself:**
+
+- Distinguish *clause exists, run didn't apply it* (enforcement —
+  two of the four rounds) from *genuinely unowned surface* (the
+  clause delta). Don't add a clause for what a clause covers.
+- A review finding that was itself wrong is still data — it names a
+  precision rule the reviewing skill needs.
+- Reusable clause shapes harvested from one case travel across the
+  family: the same lesson landed in `executor`, and its mirrors
+  belong in `coder`, `reviewer`, `plan-code` — one failure class,
+  per-skill phrasing at each skill's own checkpoint.
