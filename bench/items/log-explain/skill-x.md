@@ -3,7 +3,8 @@ name: reporter
 description: >
   Produce a detailed-but-simple explanation of any subject — a
   system, a flow, a codebase, a concept, an incident — where the
-  explanation IS the deliverable. Builds a coverage ledger of the
+  explanation IS the deliverable — always delivered in chat, in
+  everyday language. Builds a coverage ledger of the
   subject's parts before writing, drafts in dependency order,
   boxes every outside thing the subject touches, reasons about
   what the subject's behavior implies at each boundary, and
@@ -144,15 +145,20 @@ against the run.
 
 ### R5 — the report + its close
 
-- Default output is the chat message for ad-hoc asks; a file
-  (`report.md` or a requester-named path) when asked or when
-  length demands. `work/<item>/` run artifacts per convention
-  either way.
+- The report always lands in chat — the chat message IS the
+  report, not a summary of one. A file (`report.md` or a
+  requester-named path) only when the requester explicitly asks;
+  length gets layering (summary → detail), never a file by
+  default. `work/<item>/` run artifacts per convention either way.
+- The report obeys the close's language bar — everyday words,
+  short sentences, every term defined at first use. That bar
+  isn't only for the epilogue; it governs the report body.
 - The report reads top-down: the contract line, the layered
   explanation, the named unknowns, the coverage statement
   ("ledger: N parts, all covered / M deferred").
 - The chat close is the report's cover — six blocks per the
-  family convention.
+  family convention; for a chat-native report the report and the
+  close are the same message — the six blocks are its shape.
 
 ## Evidence grades
 
@@ -174,6 +180,7 @@ against the run.
 | "I checked it reads well" | Fluency masks gaps. Validation is the instruments, not a re-read. |
 | "The timeout means it failed" | Failed-looking ≠ failed — reason about what the behavior implies at the boundary before reporting it. |
 | "The source docs are complete" | The ledger is built from the subject, not the source — source text can be incomplete too. |
+| "A file is cleaner for a long report" | The chat report IS the deliverable — files only on explicit request; length gets layering, not an attachment. |
 
 ## Red flags — STOP and go back
 
@@ -190,7 +197,8 @@ against the run.
 `work/<item>/` per the work convention — gitignore first (sole
 repo-file exception), item manifest on first run, each run adds
 `runs/NN-reporter/` (manifest → ledger → draft/report → report.md).
-Long reports may live as `report.md` in the run dir; the item's
+A `report.md` copy in the run dir is the archive — never a
+substitute for the chat report; the item's
 `plan.md`-style pointer isn't used — the report dir IS the
 artifact. Resume: check `work/` for a matching item first. Scratch
 probes and throwaway test files live in `tests/` at repo root —

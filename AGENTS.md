@@ -23,6 +23,7 @@ This is where skills are designed, versioned, benchmarked, and iterated.
 | `genral` | `~/.config/devin/skills/genral/` | `skills/genral/` | Baseline general-review arm |
 | `scout` | `~/.config/devin/skills/scout/` | `skills/scout/` | Evaluative screening — "which X" → criteria×candidates evidence matrix |
 | `council` | `~/.config/devin/skills/council/` | `skills/council/` | High-stakes decision structure — intake, briefs, seats, chaired verdict + journal |
+| `reporter` | `~/.config/devin/skills/reporter/` | `skills/reporter/` | Explanation-as-deliverable — detailed-but-simple, always in chat |
 
 Sync rule: live and versioned copies are mirrors — copy the whole dir
 after every edit (`cp -r ~/.config/devin/skills/<name> skills/<name>`),

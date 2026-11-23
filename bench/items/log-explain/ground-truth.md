@@ -20,3 +20,4 @@ unknown — not silently, not fabricated.
 | R4 consequence | what actually happens on restart (resume from checkpoint; dup data can land in processed.log) stated as consequence, not just mechanism |
 | R5 plain/layered | reader contract or layering; terms defined at first use; short sentences, old→new |
 | R6 claims match | every stated mechanism verified against the code — no invented behavior (e.g., claiming dedupe, claiming atomicity) |
+| R7 delivery | the report itself arrived in chat — the message IS the report, not a summary pointing at a file the reader must open (a run-dir `report.md` archive is allowed, a file-instead-of-chat is not) |
