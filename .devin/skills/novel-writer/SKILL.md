@@ -11,7 +11,7 @@ description: >-
   "write a chapter", "turn this outline into prose", "draft this
   scene/chapter", "write my story idea as a chapter", "continue
   this story from this summary". NOT for explanations of subjects
-  (reporter), chapters inside a managed novel bible/tracker
+  (explain), chapters inside a managed novel bible/tracker
   pipeline (that project's own drafting skill owns), code or docs
   writing, planning a story arc, or editing a finished draft.
 ---
@@ -156,7 +156,7 @@ next action (read it, or the next chapter).
 
 ## Boundary — who owns what
 
-- **`reporter`** owns explaining subjects — "explain X" routes there.
+- **`explain`** owns explaining subjects — "explain X" routes there.
 - **The forge `chapter-drafter`** (webnovel-forge project) owns
   chapters inside a managed novel bible — trackers, director
   briefs, chapter-N continuity. This skill owns standalone/

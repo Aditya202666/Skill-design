@@ -10,7 +10,7 @@ forgotten.**
 
 Scope: `reviewer`, `coder`, `debugger-survey`, `debugger-deep`,
 `executor`, `executor-reconciler`, `plan-code`, `plan-ui`,
-`plan-system`, `plan-skill`, `reporter` create runs.
+`plan-system`, `plan-skill`, `explain` create runs.
 `plan-researcher` writes to the corpus, not `work/` — exempt.
 `mr-description` and `test-steps` stay response-only but drop their
 output at item level when an item dir exists (singular deliverables —
@@ -181,7 +181,7 @@ at the bottom. Any skill may append.
 | mr-description | `mr-description.md` at item level — one per item, latest run overwrites |
 | test-steps | `test-steps.md` at item level — one per item, latest run overwrites |
 | plan-* | `runs/NN-plan-*/plan.md` — never overwritten; item-level `plan.md` is a pointer to the latest |
-| reporter | `ledger.md` (coverage ledger) + `report.md` — archive copy of the chat-native report; the item-level `plan.md`-style pointer is not used, the run dir IS the artifact |
+| explain | `ledger.md` (coverage ledger) + `report.md` — archive copy of the chat-native report; the item-level `plan.md`-style pointer is not used, the run dir IS the artifact |
 
 The pointer file is two lines — the canonical name stays discoverable
 while every plan version survives in its run dir:
@@ -194,7 +194,7 @@ Latest: [runs/NN-plan-<x>/plan.md](runs/NN-plan-<x>/plan.md) — run NN, <date>
 ## The close — the message is the deliverable
 
 The closing chat message is what the requester actually reads —
-`report.md` is the annex, not the other way around. For `reporter`
+`report.md` is the annex, not the other way around. For `explain`
 runs the two collapse into one: the chat message IS the report —
 the six blocks below are its shape, not an epilogue over a file —
 and the run-dir `report.md` is an archive copy, never the

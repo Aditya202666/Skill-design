@@ -1,5 +1,5 @@
 ---
-name: reporter
+name: explain
 description: >
   Produce a detailed-but-simple explanation of any subject — a
   system, a flow, a codebase, a concept, an incident — where the
@@ -19,7 +19,7 @@ description: >
   (scout).
 ---
 
-# reporter — the explanation is the deliverable
+# explain — the explanation is the deliverable
 
 Every other skill ends with a report. This skill's report IS the
 job: take a subject the reader can reach — a repo, a flow, a
@@ -196,7 +196,7 @@ against the run.
 
 `work/<item>/` per the work convention — gitignore first (sole
 repo-file exception), item manifest on first run, each run adds
-`runs/NN-reporter/` (manifest → ledger → draft/report → report.md).
+`runs/NN-explain/` (manifest → ledger → draft/report → report.md).
 A `report.md` copy in the run dir is the archive — never a
 substitute for the chat report; the item's
 `plan.md`-style pointer isn't used — the report dir IS the

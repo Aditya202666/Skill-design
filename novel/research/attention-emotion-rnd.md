@@ -26,7 +26,7 @@ Already on the shelf (read, not duplicated): `reader-measurement.md`
 P1–P5), `line-coherence.md` (the wave — sentence-level flow),
 `felt-faults.md` (foregrounding economy, F-1…F-12),
 `premise-design.md`, `explanation/reader-cognition.md` (the
-reporter's comprehension canon — the "attention research" the user
+explain skill's comprehension canon — the "attention research" the user
 remembered), `psychology/perception-cognition-emotion.md`.
 
 Internal primaries consumed: `webnovel-forge/optimization/

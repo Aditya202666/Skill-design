@@ -10,7 +10,7 @@ description: >-
   "turn this idea into an outline", "help me figure out what
   happens", "what should happen next in my story", "I have a story
   idea". NOT for writing the chapter itself (novel-writer drafts),
-  explaining story concepts (reporter), premise/arc/book-level
+  explaining story concepts (explain), premise/arc/book-level
   design, code planning (plan-*), or chapters inside a managed
   novel bible.
 ---
@@ -180,7 +180,7 @@ the chain in plain language), verified vs assumed (every
 - **`premise-design`** (corpus canon) owns book/arc-scale gating —
   an idea with no conflict engine gets flagged upstream, not
   solved inside a chapter.
-- **`reporter`** owns explaining — "explain X" routes there.
+- **`explain`** owns explaining — "explain X" routes there.
 - **`plan-*`** owns code/systems planning.
 - **Forge `chapter-planner`** owns planning inside a managed
   novel bible — this skill owns standalone sketches only.
