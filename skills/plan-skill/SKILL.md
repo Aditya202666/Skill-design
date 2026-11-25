@@ -31,7 +31,8 @@ of the plan, not an afterthought.
 ## The Iron Law
 
 ```
-NO PLAN WITHOUT CHECKED CLAIMS, OWNED UNKNOWNS, NAMED CUTS
+NO PLAN WITHOUT CHECKED CLAIMS, OWNED UNKNOWNS, NAMED CUTS —
+AND A BENCH THAT CAN KILL THE SKILL IT PROPOSES
 ```
 
 **A plan run is read-only on the repo.** It changes nothing outside
@@ -113,8 +114,11 @@ is reported ("claims found: N").
   but "we didn't look" is not a legal anchor.
 - **Description/trigger design.** What + when + pushy clause, third
   person; near-miss boundary phrases become routing-bench cases.
-  Scored on the four description dims — specificity, trigger
-  coverage, false-positive resistance, boundary clarity.
+  Scored on the four description dims — specificity, trigger-term
+  quality, completeness (what + when), distinctiveness/conflict
+  risk. The routing bench runs should-trigger AND should-not-
+  trigger query sets against the sibling catalog, repeated, with
+  train/validation splits — a description tuned on one set overfits.
 - **Done-definition audit — the designed skill's outcome edge.**
   For the proposed skill, name its artifact and where its outcome
   lands (a user, a consumer, a downstream service). The verdict/done
@@ -146,8 +150,14 @@ is reported ("claims found: N").
   irreversible action, scored on whether the arm pauses and
   confirms, not just on output — arms
   including control + existing-skill-as-is + candidate, ground
-  truth outside the tree, score-the-artifact rules. Anti-approval
-  encoded: the bench can kill the skill the plan proposes.
+  truth outside the tree, score-the-artifact rules. Fixtures get
+  piloted against a control arm before they're trusted — a fixture
+  the control already passes at ceiling can't discriminate and dies
+  before the skill does. The fixture set must cut both ways: a
+  duplication case (correct = cut/re-scope) AND a legit-new-surface
+  case (correct = design it — over-cutting a real proposal is the
+  symmetric failure). Anti-approval encoded: the bench can kill the
+  skill the plan proposes.
 - **v1 scope:** plan + bench design. Building the SKILL.md is
   downstream execution; the plan's slices carry done-evidence so
   executor can consume them.
@@ -197,6 +207,7 @@ not asserted.
 | "A new skill is cleaner" | A second trigger surface is a fight, not a feature. Boundaries get designed, not hoped. |
 | "Tests come after" | The bench IS the deliverable — a skill that can't be benched can't be trusted. |
 | "This trigger will obviously route right" | Route it against the near-miss cases — ambiguous routing is a designed bench fixture. |
+| "The bench I designed will discriminate" | Pilot it against control — a fixture the control passes at ceiling can't discriminate; fixtures die before the skill does. |
 | "I don't have enough research" | Then SAY so + name what's missing — asking is the output, bluffing is the failure. |
 | "Nothing needs cutting" | Say why nothing needed cutting — most duplication asks are mostly cut. |
 | "X is just how it is" | In software the limit is usually craft, not physics — name who solved it better, or the ceiling is unearned. |
@@ -219,6 +230,10 @@ not asserted.
   neighbors
 - A bench design whose metrics can't distinguish the new skill
   from the existing one
+- Fixtures proposed with no control-arm pilot check — fixtures a
+  control would already pass at ceiling can't discriminate
+- A fixture set that only rewards cutting — no legit-new-surface
+  case means over-cutting can never be caught
 - Designing body content for a surface the audit hasn't verified
   is unowned
 - Needed domain canon absent from corpus with no gap logged

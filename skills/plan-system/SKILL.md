@@ -30,7 +30,8 @@ measurement" instead of bluffing. Undeclared sacrifice is a finding.
 ## The Iron Law
 
 ```
-NO PLAN WITHOUT CHECKED CLAIMS, OWNED UNKNOWNS, NAMED CUTS
+NO PLAN WITHOUT CHECKED CLAIMS, OWNED UNKNOWNS, NAMED CUTS —
+AND EVERY SACRIFICE DECLARED
 ```
 
 **A plan run is read-only on the repo.** It changes nothing outside
@@ -79,9 +80,24 @@ check), and the extraction surface is reported ("claims found: N").
   baseline, and bottleneck rankings stay `reasoned`-graded until
   measured. No profiler → instrument: per-stage traces and token
   counts ARE the profiler for agent systems.
-- **ATAM-lite per element.** Every design element names attributes
-  served AND sacrificed. An element serving everything sacrifices
-  nothing — that's a tell.
+- **Brownfield vs greenfield fork.** Measurement-first applies when
+  something exists to measure. Greenfield inverts it: there is no
+  baseline — the quality-attribute scenarios ARE the targets, and
+  measurement moves to post-build instrumentation slices. Demanding
+  a baseline for a system that doesn't exist is the same bluff in
+  the other direction; structure the scenarios don't demand is the
+  symmetric one.
+- **Unanswerable unknowns gate, they don't evaporate.** When the
+  S4 ask goes unanswered — nobody can supply the number, access,
+  or context — the dependent decision is marked `[GATED]` and the
+  plan continues what it can decide (same mechanic plan-ui uses).
+  Assumed-away is the failure, not the gate.
+- **ATAM-lite per element.** Quality-attribute scenarios come
+  first — stimulus → measurable response, prioritized importance ×
+  risk (utility-tree-lite); they are the targets the design must
+  satisfy, not a wishlist. Then every design element names
+  attributes served AND sacrificed. An element serving everything
+  sacrifices nothing — that's a tell.
 - **S3 — grade the incumbent against its own bar.** The sweep maps
   what exists AND audits it against what it was supposed to do:
   the incumbent's own requirements, graded met/unmet with evidence.
@@ -215,7 +231,8 @@ clean-hands claim: no repo files modified outside `work/` + the
 - "Essential" used to defend complexity that measurement hasn't proven
 - Observability added without the signal→failure map
 - An unknown phrased as a decision ("we'll use Kafka") instead of owner + question
-- Async/fan-out/multi-agent structure introduced before measurement proves need
+- Async/fan-out/multi-agent structure introduced before measurement
+  — or, greenfield, the target scenarios — proves need
 - An element that can destroy or corrupt (data, prod state, shared
   systems) shipped with no named gate, revert path, or restore path
 - Needed knowledge absent from corpus with no gap logged and no ask made
