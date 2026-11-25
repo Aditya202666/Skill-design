@@ -19,13 +19,13 @@ description: >
 
 # Novel Architect — the spans above the chapter
 
-A serialized novel is a ladder of movements: the arc (~a hundred
-chapters) contains phases (~ten each) contain chapters. The
-chapter skills know beats; the planner knows position. This skill
-knows **shape** — it designs the two maps nothing else writes:
-the arc skeleton and the phase map. Without them "slot 7" is a
-counter; with them it's "the tightening descent that pays L-4
-before the peak."
+A serialized novel is a ladder of movements: the book contains
+arcs (~a hundred chapters each) containing phases (~ten each)
+containing chapters. The chapter skills know beats; the planner
+knows position. This skill knows **shape** — it designs the three
+maps nothing else writes: the book map, the arc skeleton, and the
+phase map. Without them "slot 7" is a counter; with them it's
+"the tightening descent that pays L-4 before the peak."
 
 ## Iron Law
 
@@ -45,6 +45,7 @@ redefines it.
 
 | mode | produces | runs when |
 |---|---|---|
+| **book-mode** | `plans/book.md` (~1 page) | novel start (post-premise), arc close (re-check + next arc row), re-shape |
 | **arc-mode** | `plans/arc.md` (~1 page) | novel start, arc close, re-shape |
 | **phase-mode** | `plans/phase-NN.md` (~½ page) | phase close → next phase, or a fresh phase start |
 
@@ -69,15 +70,22 @@ novel). Read, in order:
   the maps design *against the ledgers*. A map ignoring the
   ledger is the starved-loop landmine — every owed promise
   must land on a slot.
+- `plans/book.md` — the destination layer (arc sequence,
+  capital-P ledger, escalation budget): arc skeletons design
+  *inside* it — the arc's role (ramp/valley) and its capital-P
+  job come from here, not invented per-arc. Missing at novel
+  start → book-mode is the ask, not arc-mode.
 
 ## Step 1 — elicit (only when the span is open)
 
 When the shape isn't given, run ONE options wave — never a
 questionnaire. Options must differ on the **movement axes**
 (canon §3): the span-question · escalation shape · pay-vs-open
-balance · register. For arc-mode, also offer **template**
-options from the canon shelf (refuge, infiltration, heist,
-siege, uncovering — pinned to the concrete threads they'd
+balance · register. For book-mode, options differ on the
+**destination path** — how arcs divide the capital-P's beats,
+arc count, ramp/valley roles. For arc-mode, also offer
+**template** options from the canon shelf (refuge, infiltration,
+heist, siege, uncovering — pinned to the concrete threads they'd
 spend, worst-when shown). 3–5 options → kill/keep/mix → pick.
 Marked recommendation, author decides; no author → default-pick
 declared. Options collapsing to plot-summary variants = STOP.
@@ -86,6 +94,10 @@ declared. Options collapsing to plot-summary variants = STOP.
 
 Per mode — cite, never redefine:
 
+- **book-mode** → `references/book-map.md`: destination + arc
+  sequence (per arc: question + capital-P job + declared role)
+  · capital-P ledger (promise-beats: planted/due/runway) ·
+  escalation budget · cast-through lines · fatigue record.
 - **arc-mode** → `references/arc-skeleton.md`: arc question/
   spine · phase list (question + planned peak + entry→exit per
   phase) · escalation ladder · thread budget (arc-long vs
@@ -102,8 +114,10 @@ invented it — parked in OPEN rows for the author).
 
 ## Step 3 — the gate
 
-Before the map ships, check — each fail is a finding, not a
-silence:
+First run `tools/legality.py <map> --state state.md` — its
+slot-legality + coverage candidates are checked, not trusted;
+the semantic checks (escalation axis, big-P question) stay
+manual. Then check — each fail is a finding, not a silence:
 
 - **escalation** — this peak costs more than the last phase's
   (stakes/scale/cost/intimacy/irreversibility — name the axis);
@@ -126,6 +140,13 @@ silence:
   `needs-spec` (with the slot they're needed by) and routed to
   `novel-entity`; a map staging scenes in undesigned places
   plans on sand
+- **book-mode additions** — every arc row names a capital-P
+  job (an arc with none is filler by design); the budget
+  declares each arc's role *before* its skeleton designs peaks
+  (undeclared dip = regression, declared valley = shape);
+  every `book`-class loop in state.md cites a beat here or an
+  exit-promise — orphaned book loops flag; destination stays
+  answerable or the map re-shapes
 
 ## Step 4 — close
 
@@ -160,8 +181,9 @@ the map's teeth).
 - **`novel-sketcher`** — the chapter contract (it receives
   slot assignments from the phase map).
 - **`novel-writer`** — prose.
-- **premise/book-level design** — unnamed; the arc skeleton
-  accepts a premise input or derives `[assumed]`.
+- **`novel-premise`** — the book-level *contract* (premise.md);
+  book-mode designs the book-level *shape* inside it — never
+  invents a new contract.
 - **managed novel bibles** — the forge's arc/phase-planner
   pair owns that weight class.
 

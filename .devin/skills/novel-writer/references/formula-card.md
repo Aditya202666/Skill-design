@@ -8,7 +8,8 @@ don't invent new ones here.
 
 Apply in ≤5-rule chunks per scene (constraint collapse). The
 chunking below is the suggested order — structural rules first,
-line rules second.
+line rules second; E delivers the spec's GROUND/TEXTURE rows
+while drafting.
 
 ## Chunk A — the skeleton of the sentence (apply while drafting)
 
@@ -23,7 +24,7 @@ line rules second.
 
 | # | rule | number |
 |---|---|---|
-| B1 | average sentence length | ~12–15 words |
+| B1 | average sentence length | ~10–13 words standard (density dial: lean ~8–11 · rich ~13–18) — re-derived from 5 produced chapters (9.6–12.5w observed; the mass-market 12–15 sat high for this register) |
 | B2 | routine cap | ~25 words (comprehension halves at 28) |
 | B3 | action/panic/dialogue cap | ~15–20 words |
 | B4 | absolute cap | ~40 words — lyric peaks only, marked |
@@ -49,6 +50,20 @@ line rules second.
 | D4 | paragraph length | ≤ ~3–4 sentences (a break is a WM checkpoint) |
 | D5 | fragments legal | only where the antecedent sits on the same or previous line — completable without assembly |
 | D6 | metaphor budget | ≤1 vehicle per sentence; the vehicle dies in its own sentence |
+
+## Chunk E — the ground (detail delivery — apply while drafting,
+on the spec's GROUND/TEXTURE rows)
+
+Detail is the world's body, delivered at parse-cheap prices — the
+rules below place it, they don't forbid it.
+
+| # | rule | number |
+|---|---|---|
+| E1 | through the perceiver | every description enters via the POV's gaze, touch, or declared thought — no free-floating camera (easy-language §6) |
+| E2 | wide → narrow | the place anchor lands first, then the prop the action touches — establishing order, not inventory order |
+| E3 | sensory rotation | a scene's ground spans ≥2 channels (sound / smell / touch-air count — never sight alone) |
+| E4 | texture rides action | world-details attach to what the POV does or notices; ≤ ~2 detail-clauses per paragraph, never a free-standing block |
+| E5 | the accumulating line | at calm/establishing beats, the long line may stack comma-chained concretes up to the routine cap — richness lives in one sentence's concrete tail, not in more sentences |
 
 ## The counterfeits (what easy is NOT)
 

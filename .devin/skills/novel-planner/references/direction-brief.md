@@ -9,6 +9,8 @@ invented pressure.
 # Direction brief — <slug> ch.N+1
 
 ## position
+book: arc N of M — <this arc's capital-P job> (when book.md
+  exists; absent → note it, briefs run on arc position alone)
 arc: <spine> · phase N "<question>" · slot K/N · peak in <n>
   slots (<planned shape>)
 

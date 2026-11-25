@@ -1,13 +1,17 @@
 # chapter-spec — the pull pass template (~1 page)
 
 The drafting object. Every field must fill honestly or the chain
-gets fixed — `READER-EXIT ≈ READER-ENTRY`, `PRICE: abstract`, and
-`K-MODE: ?` are dishonest fills.
+gets fixed — `READER-EXIT ≈ READER-ENTRY`, `PRICE: abstract`,
+`K-MODE: ?`, and `GROUND: a room` are dishonest fills.
 
 ```
 CQUESTION: <the question the chapter is about — resolves or pivots at close>
 ASSUMED:   <cosmetic intake defaults, one per row>
 PRIOR:     <prior-chapter summary or "standalone">
+DENSITY:   <lean | standard | rich — the register dial; feeds the
+  formula-card's B1 band + texture rules. Declared, never drifted:
+  rich = denser description/world texture (band ~13–18w), lean =
+  dialogue-forward (band ~8–11w)>
 
 PULL-CURVE:
   opening-pull: first priced question lands ≤ ~30% (by ~<N>w)
@@ -24,6 +28,11 @@ READER-EXIT:  <what the reader holds leaving>
 PRICE: <what's lost if the POV fails> · visible at <beat>
 TEMP:  <cold / rising / hot / rest>
 K-MODE: <reader<POV curiosity | reader=POV discovery | reader>POV irony>
+GROUND:  <2–3 anchors pinning where the scene sits — place-shape
+  + ≥1 non-visual channel; lands at the open, in motion>
+TEXTURE: <1–3 world-detail beats from the WORLD bank (material /
+  rule-in-use / implied system), each tagged to the beat or prop
+  it rides — texture never stands as a free-standing block>
 LOOP: opens <q> · pays <q> · holds <q>
 
 ## SCENE 2 — <name>
@@ -47,6 +56,23 @@ LOOP: opens <q> · pays <q> · holds <q>
   more (irony/suspense — the plant must happen before the tension).
   Same events, three different emotions — the ordering is the
   decision (Brewer & Lichtenstein).
+- **GROUND** — the anchor set that pins the scene's place before
+  the action needs it: 2–3 concrete details spanning ≥2 sensory
+  channels, arriving through what the POV notices — what she
+  notices is who she is. `GROUND: a room` is a dishonest fill,
+  the same class as entry≈exit; a reader standing in fog holds
+  nothing.
+- **TEXTURE** — the scene's worldbuilding spend: 1–3 named
+  details from the WORLD bank, each tagged to the beat or prop it
+  rides. Good texture implies machinery off-page (the postage
+  somebody paid, the clerk who bound the index) — the reader
+  keeps a world, not a stage. Caps: ≤ ~2 detail-clauses a
+  paragraph; texture rides action or attention, never a
+  free-standing block. A scene whose beats run too hot to spend
+  texture spends it at the rest beat instead — or names
+  `TEXTURE: deferred-to-rest`, which is a legal fill; `TEXTURE:
+  none` is not. A TEXTURE row not landed by its tagged beat is a
+  spec↔page delta — the same class as an unlanded READER-EXIT.
 - **LOOP rows** — `opens` a new marked question, `pays` an
   existing one, `holds` one open without progress. A chapter with
   zero `holds` exiting = a held-loop gap; zero `pays` total = a

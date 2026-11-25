@@ -4,10 +4,12 @@ description: >-
   Writes a standalone light-novel chapter (~1k–1.5k words) from a
   rough sketch — beats, notes, or a one-line outline. Builds the
   reader-side spec first (what the reader holds entering each
-  scene, what it costs, what the chapter leaves open), drafts
-  under an easy-language formula card (short sentences,
-  concrete-first, flowing chains), then verifies with mechanical
-  counts plus an intent-stripped cold-reader probe. Use for
+  scene, what it costs, where the scene stands, what the world
+  shows, what the chapter leaves open), drafts under an
+  easy-language formula card plus the detail-delivery rules
+  (short sentences, concrete-first, flowing chains, texture
+  riding action), then verifies with mechanical counts plus an
+  intent-stripped cold-reader probe. Use for
   "write a chapter", "turn this outline into prose", "draft this
   scene/chapter", "write my story idea as a chapter", "continue
   this story from this summary". NOT for explanations of subjects
@@ -47,6 +49,8 @@ draft can't invent them.
 - `PRICE` — what failure costs, nameable on-page
 - `OPEN` — questions the sketch already carries
 - `OWED` — world-facts the reader needs ≤ ~500 words in
+- `WORLD` — the texture bank: named/placed/working details the
+  reader gets to keep (harvest + infer; thin bank = `ASSUMED:`)
 - `HOOK` — exit pull type (question / threat / decision / emotional)
 - `PRIOR` — prior-chapter summary (if chapter ≥2; empty = standalone)
 
@@ -65,8 +69,9 @@ Fill `references/chapter-spec.md` (~1 page). Required:
 - `SCENES:` 2–3 at this length. Per scene:
   `READER-ENTRY → READER-EXIT` (page-state only — what the reader
   has actually seen, never sketch secrets) · `PRICE` + the beat it
-  becomes visible · `TEMP` · `K-MODE` (reader<POV curiosity /
-  reader=POV discovery / reader>POV irony) · `LOOP` opens/pays/holds
+  becomes visible · `GROUND` anchors + `TEXTURE` spend · `TEMP` ·
+  `K-MODE` (reader<POV curiosity / reader=POV discovery /
+  reader>POV irony) · `LOOP` opens/pays/holds
 - `PULL-CURVE:` first priced question ≤ ~30% in · peak ~70–85% ·
   ≥1 marked rest if 3 scenes
 - `SPIKE:` the beat carrying the peak
@@ -90,6 +95,9 @@ Per scene, in order:
 3. **Prose** — under `references/formula-card.md`, applied in
    ≤5-rule chunks per scene (the constraint-collapse evidence:
    ~5+ simultaneous rules silently drop, engagement rules first).
+   Chunks A–C run while drafting, D on polish, E delivers the
+   spec's GROUND/TEXTURE rows — anchors at the open, texture on
+   its tagged beat.
 
 Flow rules (non-negotiable inside every chunk): each sentence
 opens on what the reader already holds and lands the new; turns
@@ -102,15 +110,20 @@ chains by speech-act. A metaphor dies in its own sentence.
 A draft cannot grade its own felt quality — the probe is the
 instrument, not your read of it.
 
-1. **Mechanical pass** — run the formula-card counts on the text:
-   sentence bands, subject–verb gaps, nesting depth, paragraph
-   length, cold referents, term glosses. Counts, not judgments.
+1. **Mechanical pass** — run `tools/counts.py <chapter>`: the
+   formula-card's mechanical rows as real numbers (sentence bands,
+   caps, band-runs, paragraph lengths). SV-gap + nesting come back
+   `approx`-labeled — the cold-reader probe still owns those.
+   Counts, not judgments.
 2. **Cold-reader probe** — `references/cold-probe.md`, shown ONLY
    the produced chapter: (a) question ledger per scene — empty =
    dead zone; (b) confusion ledger — every re-read/unresolvable
    line quoted; (c) continuation verdict — trivially-right /
-   surprised-with-cause / confused; (d) held-loop check at close.
-   Subagent where the environment allows; else a self-read of the
+   surprised-with-cause / confused; (d) held-loop check at close;
+   (e) the world check — the reader's picture of each scene's
+   place + one working world-fact, `no ground` / `stage, not
+   world` flagged. Subagent where the environment allows; else a
+   self-read of the
    produced text only, tagged `self-read` (weaker — say so).
 3. **Spec↔page diff** — each `READER-EXIT` claim vs what the cold
    read actually holds. Disagreement = the intent never reached
@@ -142,6 +155,8 @@ next action (read it, or the next chapter).
 | "It reads well to me" | Self-felt scores ≈ chance. The probe's ledgers are the evidence; your read is the metric of record, not the check. |
 | "The rules are all on the card, I'll apply them" | >5 simultaneous constraints drop silently — chunk them, per scene, or they were never applied. |
 | "The mystery makes it intriguing" | Marked gap = pull; unmarked gap = confusion. The confusion ledger decides which you wrote. |
+| "Pull is the spec's job; texture is the prose's" | Unscheduled texture never lands — the page renders what the spec names. Ground and texture are spec fields, not draft instincts. |
+| "Detail will slow the chapter" | The caps are the budget — ≤2 detail-clauses a paragraph, ≤3 texture rows a scene, anchors at the open. Placed texture is bought slow; a stage set is what actually reads slow. |
 
 ## Red flags — STOP
 
@@ -153,6 +168,12 @@ next action (read it, or the next chapter).
 - Naming an emotion the page never priced ("packaged emotion" —
   the label replaces the appraisal)
 - A held loop at close that isn't marked on-page (silent ≠ open)
+- A scene whose GROUND is blank or generic ("a room", "the hall")
+  — the reader stood in fog for the whole scene
+- A texture block with no perceiver on-page — description that
+  floats is teleporting, not worldbuilding
+- An empty WORLD bank at spec time — the page can't keep what was
+  never banked
 
 ## Boundary — who owns what
 

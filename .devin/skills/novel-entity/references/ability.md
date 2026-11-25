@@ -33,6 +33,10 @@ name + classification: <spell / technique / skill /
 
 ## progression path
 - <stages / evolution / combo — if the system has one>  […]
+- for systems novels: name the numeric surface this spec
+  registers in `progression.md` (metrics + starting values)
+  so deltas are checkable — a stat with no ledger row moves
+  invisibly  […]
 
 ## provenance
 - <taught / copied / granted / awakened / researched>  […]

@@ -15,6 +15,7 @@ assumed + declared).
 | `PRICE` | what failure costs, nameable on-page | yes — unpriced risk reads as no risk |
 | `OPEN` | questions the sketch already opens | no — infer from the beats |
 | `OWED` | world-facts the reader needs ≤~500w in | no — extract from sketch; note thin spots as `ASSUMED:` |
+| `WORLD` | the texture bank — named/placed/working details the reader gets to *keep* (OWED = needed to parse; WORLD = kept as the world's body) | no — harvest the sketch, infer thin spots, declare `ASSUMED:` |
 | `HOOK` | exit pull: question / threat / decision / emotional | no — pick from the beats, rotate if a series |
 | `PRIOR` | prior-chapter summary (if ch ≥2) | n/a — empty = standalone |
 
@@ -50,6 +51,15 @@ assumed + declared).
   reader never sees is not an open question.
 - `OWED` is ordered by dependency — facts a later beat needs get
   scheduled before it, not at it.
+- `WORLD` harvests differently than `OWED` — owed facts are
+  scheduled by dependency; the texture bank is *spent* per-scene
+  in the spec (GROUND anchors + TEXTURE rows). Harvest the named
+  things the sketch implies — materials, customs, rules in use,
+  money that moved — and the inferred layer a working bank needs
+  that a thin sketch lacks.
+- A WORLD bank under ~3 usable details is a thin-world flag:
+  infer a modest bank (a named prop, a material, a rule-in-use)
+  and declare it — never spec a chapter whose world is empty.
 - **A mechanic that prices the threat gets its how on-page.** If
   the reader must picture what's coming to fear it, the *how* is
   owed — mystery lives in the *why*, never in the mechanism.

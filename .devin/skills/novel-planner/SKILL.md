@@ -73,33 +73,54 @@ Seed the three files from `references/state-schema.md` templates:
    + state deltas). For imported novels, rows can be backfilled
    shallow — mark them `[backfill]` and let the first audit
    deepen them.
+4. `tools/` — copy the suite's `tools/` dir (canonical home:
+   `novel-planner/tools/`) into `novels/<slug>/tools/` — each
+   novel folder stays self-contained.
 
 Report what's seeded and what's OPEN — never fake completeness.
 
 ## Step 2 — sync (the state update)
 
-Consume the last chapter's `handoff.md` (or the chapter itself
-when importing). Apply, in order:
+First run `tools/sync_check.py state.md handoff.md` — its
+candidate flags (aging math, dormancy sweeps, field mismatches,
+missing sections) are *proposals the planner rules semantically*.
+The arithmetic lives in code so it can't be misremembered; the
+ruling stays here. Then consume the last chapter's `handoff.md`
+(or the chapter itself when importing). Apply, in order:
 
 1. **log row** — append the handoff's summary row verbatim.
 2. **open-loops** — apply deltas: new loops enter with cite;
    paid loops mark `[paid ch.N]` and migrate out of the live
    list; held loops carry and their age +1. A loop aging past
    its threshold (short ~10 ch, mid ~phase, long ~arc — defaults,
-   not laws) flags `OVERDUE` as a finding.
+   not laws) flags `OVERDUE` as a finding. **`book`-class loops
+   don't age-flag** — their `due` cites a book.md promise-beat
+   or the arc's exit-promise; the cite must resolve or the row
+   flags `UNSCHEDULED-BOOK` (a book loop with no named schedule
+   is an abandoned thread wearing a longer leash).
 3. **promises** — seeds planted, payments due; a promise owed
    and unpaid past its window flags.
 4. **canon** — append new facts/terms with cites; dedupe against
-   existing rows.
+   existing rows. New rows land rules-class or texture at write
+   time (the schema's split test); texture stays live until
+   phase close, when it migrates to `canon-archive.md`.
 5. **entities** — update rows (location · condition · carrying ·
    knows · last-seen); new entities get rows; per-entity
-   dormancy sweep (no show ~10+ ch → `dormant`).
+   dormancy sweep (no show ~10+ ch → `dormant`). `## dormant`
+   past ~10 rows → `cold-cast.md`; a returning entity gets
+   its row rebuilt from cold-cast + log grep (cite the source),
+   never re-invented.
 6. **knowledge** — update the matrix; a character acting on
    unlearned knowledge in the handoff = a knowledge-leak
    finding.
 7. **time** — advance in-world date + travel/recovery timers;
    a handoff that skips time flags.
-8. **reader-state** — held loops + secrets' awareness, as the
+8. **progression** (systems novels only) — apply the handoff's
+   `## progression` deltas to `progression.md` like entity rows,
+   cite required; `tools/progress_check.py` already flagged
+   moved-without-row metrics — the deltas must reconcile or they
+   land as findings.
+9. **reader-state** — held loops + secrets' awareness, as the
    probe verified them (not just the spec's claims).
 
 **The contradiction rule — the Iron Law at work:** when a handoff
@@ -122,6 +143,14 @@ misses (bench wave-1, c2):**
   when the page reconciles cleanly with the index, flag it for
   author ruling — the row updates, but the ruling isn't the
   index's to make silently.
+- `MAP-DRIFT` — the page contradicts the *plan* (not the
+  index): a chapter landed off its slot's assignment, an
+  entity debuted or a promise paid off-schedule vs the live
+  phase map. The map isn't canon — the page is — but a
+  stale map keeps feeding briefs it no longer describes.
+  One drift = a finding; ~3 accumulated in a phase routes to
+  `novel-architect` re-shape (the trigger that exists only if
+  something detects it).
 
 Missing/malformed handoff → mark findings, never reconstruct
 silently. A chapter that skipped its handoff gets the sync it
@@ -132,17 +161,27 @@ prose]` and flag the missing handoff.
 
 - **Phase close** (slot = phase length, default ~10 ch):
   run the phase review — question answered? peak landed? vs
-  last phase's peak (escalation check) → hand the next phase's
+  last phase's peak (escalation check) + the register/types
+  spread vs the prior arc's same-position phases (arc-over-arc
+  fatigue — a book can alternate two shapes for 500 chapters
+  and pass every last-phase check) → hand the next phase's
   design to `novel-architect` (phase-mode → `plans/phase-NN.md`);
   arc.md updates position, it doesn't design the map.
-- **Arc close** (~arc length): hand the next arc's design to
-  `novel-architect` (arc-mode → `plans/arc.md`) — it runs the
-  spine wave; arc.md updates position when the map lands.
+- **Arc close** (~arc length): run the **destination check**
+  first — update `plans/book.md`'s capital-P ledger (beats
+  paid / outstanding, cite the chapters that paid them),
+  compare paid-vs-runway (a book 70% spent and 20% paid is a
+  pacing finding, not a vibe), then hand the next arc's design
+  to `novel-architect` (arc-mode → `plans/arc.md`) — it runs
+  the spine wave; arc.md updates position when the map lands.
 - **Audit due** (every ~10 ch or at phase close): reverse-derive
-  — read the last 3–5 chapters' pages, re-derive what state
-  should say, diff against state.md. Drift = findings; the
-  rows get corrected with `[audit-corrected]` cites. Shipped
-  prose is canon — a stale row is the row being wrong.
+  — read the last 3–5 shipped chapters (`chapters/ch-NNN.md`),
+  re-derive what state should say, diff against state.md. Drift
+  = findings; the rows get corrected with `[audit-corrected]`
+  cites. Shipped prose is canon — a stale row is the row being
+  wrong. Phase close also runs the cold-file migrations: canon
+  texture → `canon-archive.md`, dormant overflow →
+  `cold-cast.md`.
 
 Boundary steps produce findings + artifacts; they never block a
 brief (run alongside, not before).
@@ -152,10 +191,12 @@ brief (run alongside, not before).
 One brief per run (~½ page, template in
 `references/direction-brief.md`):
 
-1. **Position** — arc spine, phase question, current slot,
-   planned peak distance — plus the phase map's slot intent
-   when `plans/phase-NN.md` exists ("slot 7: descent paying
-   L-4" — cite the map, never counters alone).
+1. **Position** — book position (`arc N of M — its capital-P
+   job`, when `plans/book.md` exists), arc spine, phase
+   question, current slot, planned peak distance — plus the
+   phase map's slot intent when `plans/phase-NN.md` exists
+   ("slot 7: descent paying L-4" — cite the map, never
+   counters alone).
 2. **Pressure** — the ledger's demand: loops due/aging (pay,
    escalate, or name them `hold deliberately`), promises owed,
    dormant entities approaching their cast clock, register
@@ -227,6 +268,8 @@ handoff → next sync).
   sync is the sequence, not a batch job
 - a phase's second peak lower than its first — escalation
   violation, flag not hide
+- a brief citing slot intents the page already violated —
+  MAP-DRIFT accumulates; the third one routes to re-shape
 
 ## Boundaries
 

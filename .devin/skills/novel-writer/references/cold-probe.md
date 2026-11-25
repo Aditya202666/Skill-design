@@ -35,6 +35,12 @@ Then answer — from the text only, quoting lines where asked:
    sense), or CONFUSED (couldn't predict).
 5. THE EXIT — at the last lines, is there an open question the
    page itself marked? Name it, or say "nothing held."
+6. THE WORLD — describe the setting of each scene in one line
+   (could you picture where this happens?), then name one thing
+   you learned about how this world works beyond the immediate
+   action. If you can't picture a scene's place, say "no
+   ground." If the world was only the props the action touched,
+   say "stage, not world."
 ```
 
 ## Reading the ledgers
@@ -49,6 +55,8 @@ Then answer — from the text only, quoting lines where asked:
 | trivially-right | zero surprisal — predictable | the order gave the answer away |
 | confused | unbounded surprisal or unmarked gap | the ordering failed, not the events |
 | nothing held at exit | closed every loop — return decision is cold | name the held question on-page |
+| "no ground" on a scene | ungrounded scene — the reader stood in fog | the GROUND anchors never reached the page — land them at the scene's open, through the POV |
+| "stage, not world" | texture never spent — props only, no implied machinery | the TEXTURE rows never reached the page — land them on their tagged beats |
 
 ## The spec↔page diff
 

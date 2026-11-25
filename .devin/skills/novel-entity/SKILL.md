@@ -85,6 +85,10 @@ Every field `[input|picked|assumed]`; `[assumed]` → OPEN rows.
 
 ## Step 3 — the gates (all three, every spec)
 
+First run `tools/validate_spec.py` on the spec — contract shape
+(missing fields, untagged rows, absent OPEN rows) is mechanical;
+the three gates stay judgment:
+
 - **image test** — could two readers draw the same thing?
   signature visual + concrete spec, never adjectives
 - **earn-its-place** — the spec names the scene-function it

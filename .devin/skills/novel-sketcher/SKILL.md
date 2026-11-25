@@ -121,8 +121,10 @@ Fill `references/sketch-template.md`:
 
 ## Step 3 — the sufficiency gate
 
-Run the checklist (sketch-design §8 — the sketcher's own verify,
-there is no probe at this scale):
+Optionally run `tools/validate_spec.py --type sketch` on the
+contract — field-tag presence is mechanical; the checklist's
+content stays manual. Run the checklist (sketch-design §8 — the
+sketcher's own verify, there is no probe at this scale):
 
 - [ ] POV + chapter-want (measurable)
 - [ ] the job declared
