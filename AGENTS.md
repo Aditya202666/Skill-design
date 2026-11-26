@@ -24,6 +24,13 @@ This is where skills are designed, versioned, benchmarked, and iterated.
 | `scout` | `~/.config/devin/skills/scout/` | `skills/scout/` | Evaluative screening — "which X" → criteria×candidates evidence matrix |
 | `council` | `~/.config/devin/skills/council/` | `skills/council/` | High-stakes decision structure — intake, briefs, seats, chaired verdict + journal |
 | `explain` | `~/.config/devin/skills/explain/` | `skills/explain/` | Explanation-as-deliverable — detailed-but-simple, always in chat |
+| `novel-premise` | `~/.config/devin/skills/novel-premise/` | `skills/novel-premise/` | Book-level design: premise contract + MC/opposition/world specs |
+| `novel-architect` | `~/.config/devin/skills/novel-architect/` | `skills/novel-architect/` | Book/arc/phase maps — the spans above the chapter |
+| `novel-planner` | `~/.config/devin/skills/novel-planner/` | `skills/novel-planner/` | Continuity state, open loops, direction briefs; owns `tools/` |
+| `novel-sketcher` | `~/.config/devin/skills/novel-sketcher/` | `skills/novel-sketcher/` | Idea → spec-complete chapter sketch (want/price/questions/beats) |
+| `novel-writer` | `~/.config/devin/skills/novel-writer/` | `skills/novel-writer/` | Sketch → ~1–1.5k-word chapter, formula card + cold-reader verify |
+| `novel-entity` | `~/.config/devin/skills/novel-entity/` | `skills/novel-entity/` | Any story entity at spec depth (people/creatures/places/abilities/orgs) |
+| `novel-runner` | `~/.config/devin/skills/novel-runner/` | `skills/novel-runner/` | Pipeline routing — run-state ledger, names the next skill |
 
 Sync rule: live and versioned copies are mirrors — copy the whole dir
 after every edit (`cp -r ~/.config/devin/skills/<name> skills/<name>`),
