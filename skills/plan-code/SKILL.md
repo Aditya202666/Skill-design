@@ -129,6 +129,11 @@ BEFORE planning.
   the option reverts) — one criterion per option rigs the table.
   Between options that both work, the pick is the smallest blast-
   radius option; a bigger footprint earns its cost in named reasons.
+  When the ticket touches a shared contract — an exported signature,
+  request or response shape, event payload — the space must include a
+  contract-preserving shape (optional param, additive field, new
+  function, versioned path); a break that can't name its consumers is
+  the bigger-blast-radius option by definition.
   Each option carries strengths AND weaknesses + risk + cost; the
   chosen one's weaknesses are stated as honestly as the rejected
   ones' — a plan that hides its pick's cost sells, it doesn't plan.
@@ -155,9 +160,13 @@ BEFORE planning.
   **Every slice names its revert path.** An irreversible step inside
   a slice — a destructive migration, a data rewrite, a write to a
   shared/prod system — is named + gated in the plan, never buried in
-  the done-evidence. Breaking changes to persistent data route
-  through expand→migrate→contract (each step independently
-  revertible), not big-bang cutovers.
+  the done-evidence. Breaking changes route through
+  expand→migrate→contract (each step independently revertible), not
+  big-bang cutovers — for shared contracts (signatures, request and
+  response shapes, event payloads) as for persistent data. Where the consumer set
+  can't be enumerated — other repos, external callers — the
+  contract-preserving shape is the default pick, and a breaking
+  option carries the migration path or is cut at S8.
 - **S8 — a cut is a claim too.** A cut justified by "X can't
   happen" carries the S2 evidence bar, or ships tagged `assumed`
   with the refuting check named — "bodies are flat" is true of
@@ -232,6 +241,7 @@ clean-hands claim: no repo files modified outside `work/` + the
 | "I'll just ask the user everything" | Ask only what you can't verify or rule — rulings cover the rest, ledgered. |
 | "The user's go-ahead means implement" | A go-ahead starts an executor/coder run. A plan run never edits the repo. |
 | "The clean rewrite is simpler" | A big-bang cutover can't be half-reverted — expand→migrate→contract exists; the smallest blast-radius option is the default pick. |
+| "Nothing calls this anyway" | You counted *local* callers — exported/published contracts have consumers grep can't see; the preserving shape is the default. |
 | "Rollback is an ops concern" | Revert path is per-slice plan content — an irreversible step with no gate fails the plan. |
 
 ## Red flags — STOP and go back a phase

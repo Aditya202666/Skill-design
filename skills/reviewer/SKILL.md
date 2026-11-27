@@ -161,6 +161,9 @@ capped; mechanism and fix direction each; the hunts table; mandatory
       checkable) — where it exits reach, the stopping point gets an
       owner inside the loop
 - [ ] Callers census for every changed signature/behavior
+- [ ] Contract break against unbounded consumers (exported/published/
+      external): a finding unless it carries expand→contract or a
+      deprecation path
 - [ ] Every candidate finding passed `verify.md`'s evidence bar
 - [ ] "What would make me revert this at 2am?" — asked and answered
 - [ ] Every clearance in the verdict carries an evidence grade ≥ traced —

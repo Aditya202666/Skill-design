@@ -296,7 +296,9 @@ traced or probed) or `skipped: <reason>`:
   review isn't applied to the tree, signals can't see it: say so, run
   them as baseline, or probe a scratch copy.
 - **Callers**: the census goes one hop past the touched symbols when a
-  contract moved — callers' callers inherit the new shape too.
+  contract moved — callers' callers inherit the new shape too. Where
+  the consumer set can't be enumerated (exported, published,
+  externally consumed), D-3's unbounded-consumers rule applies.
 - **Neighbors**: sibling paths sharing a helper, predicate, config key,
   cache namespace, queue, table, or file — does the change alter THEIR
   world (a shared default, a tightened check, a renamed key, a new
@@ -348,6 +350,16 @@ ordering, nullability, exception/error vocabulary, timing. The classic
 miss: the fix applied at one call site while the shared function stays
 broken — or the shared function "fixed" for one caller while eleven others
 relied on the old shape.
+
+**Unbounded consumers.** The census ends where grep ends — a published
+artifact, a cross-repo import, an API or event consumed externally
+can't be enumerated. A break runs both directions — a new required
+parameter, renamed request field, or tightened validation breaks the
+same consumers as a changed response shape. A contract break there
+can't be cleared by census: it is a finding unless the diff carries
+the expand→contract or deprecation path (new alongside old,
+consumers migrated, old removed last). "No callers found" on an
+exported symbol is the edge of the map, not a clearance.
 
 ## D-4 — Cursor & checkpoint discipline (arms on any watermark, bookmark, page token, or "already-seen" marker)
 

@@ -103,6 +103,13 @@ design (see REPORT.md).
   coder/executor/reconciler/mr-description + 7 mechanics (literal
   sweep, class census, staged-set, plan-unknowns, cut-evidence,
   runs index); analysis in live-run-review-ENGG-3306.md
+- unbounded-consumers iter (this commit): contract frozen by default
+  when the consumer set can't be enumerated — exported/published/
+  external consumers make a local grep the edge of the map, not
+  clearance. coder check 3 + anti-rat row; reviewer D-3 block +
+  R-1 callers + operative row; plan-code S5 preserving-shape option +
+  S6 expand→contract widened off data-only + anti-rat row;
+  plan-system twin clause.
 
 ## Working conventions
 

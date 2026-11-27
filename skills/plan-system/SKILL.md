@@ -150,9 +150,9 @@ check), and the extraction surface is reported ("claims found: N").
   irreversibility gate for destructive actions, least-agency
   credentials (workload/agent identity, never ambient human
   permissions), dev/prod separation (prod unreachable from the
-  working context), expand→migrate→contract for breaking data
-  changes, a kill-switch or rollback path per risky element, and a
-  named restore path where state can be lost. The control-layer
+  working context), expand→migrate→contract for breaking data or
+  shared-contract changes, a kill-switch or rollback path per risky
+  element, and a named restore path where state can be lost. The control-layer
   principle: the model's or operator's *judgment* is not the safety
   boundary — enforcement sits between intent and execution. Canon:
   `~/.config/devin/research/agent-ops/safe-changes.md` — load it

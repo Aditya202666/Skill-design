@@ -106,6 +106,18 @@ Grep the call sites; at each, name where the new failure lands at the
 15 crashes — every site handled or deferred in writing, and the count
 is reported: "consumers: N sites (pattern `X`)".
 
+The census ends where grep ends. An exported symbol, a shared
+package, an API or event consumed by repos not on this machine has
+consumers the sweep can't count — there the contract is frozen by
+default, both directions: keep the signature, the accepted-input
+domain, and the return shape. A new required parameter, a renamed
+request field, or tightened validation breaks clients the same as a
+changed response — add capability additively (optional param, new
+function, versioned path). A break ships only as an explicit
+decision with a migration path (expand→contract), named in the
+report — "consumers: 0 sites" from a local grep is the edge of the
+map, not clearance.
+
 **3b. Pattern fix → sibling census, tabulated in the report.**
 A bug repaired in code matching a repeatable pattern — an idiom, a
 call shape, a config idiom the codebase uses elsewhere — gets the
@@ -288,6 +300,7 @@ the `shortcut:` marker (folded from ponytail).
 |---|---|
 | "The field name is obvious" | The cost of typing it wrong is a dead guard that looks like protection. One probe. |
 | "Sweep is overkill for a 2-line fix" | The sites you don't check are where the crash lives. A grep is 5 seconds. |
+| "No callers found — safe to change" | Zero local callers on an exported/published contract is the edge of the map — the contract freezes, or the break ships named with its migration path. |
 | "Can't verify — dep not installed" | Then it's `assumed` with an owner — it is not `verified`. Don't round the grade up. |
 | "The ticket says clean it up" | Name the protection first. Ticket authority doesn't transfer risk. |
 | "It's a trivial guard" | The trivial guards are the ones that can't fire. |
