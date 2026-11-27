@@ -66,6 +66,10 @@ description — a thing.
   before anything else.
 - **Reproduce on a safe copy** — never debug live production as your
   first move.
+- **Reproduce on the base the bug lives on** — fetch first:
+  prod-reported bugs reproduce against `origin/master`,
+  beta-reported against `origin/beta`. Can't reproduce → check the
+  other base before "unreproduced" is a verdict.
 - Stimulate, don't simulate: a mocked "failure" that isn't the real
   mechanism proves nothing.
 

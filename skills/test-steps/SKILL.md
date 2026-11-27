@@ -46,10 +46,12 @@ Write the prose in plain English a tester from outside the team can follow. Pref
 ## Work dir
 
 When `work/<item>/` exists for this MR/ticket, write the section to
-`work/<item>/test-steps.md` as well as printing it — the item dir is
-the unit's record. The test section is a singular deliverable: one
-per ticket, latest regeneration overwrites — and a new ticket means
-a new item dir and a new file, never shared. No item dir →
+`work/<item>/mrs/<slug>/test-steps.md` as well as printing it — the
+item dir is the unit's record, and each MR gets its own dir
+(`mrs/mr-318/`, or the branch slug before the id is known). The test
+section describes one MR's surface: a per-MR deliverable, latest
+regeneration overwrites; a second MR on the same ticket gets its own
+`mrs/<slug>/`, never shares the file. No item dir →
 response-only; don't create one just for this. Writing into `work/`
 carries the same setup duty as any run: the dir must be gitignored —
 check `.gitignore`, append the entry if absent, and say so in the

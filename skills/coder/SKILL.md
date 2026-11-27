@@ -277,14 +277,25 @@ the `shortcut:` marker (folded from ponytail).
   overwrite, force-op, or write to shared/prod state the run
   performed is named in the report with what confirmed it and its
   restore path (or "none" as the stated risk).
-- **The commit lands on the intended branch, the MR shows only it** —
-  after any branch switch (rebase, checkout, cherry-pick), commit is a
-  claim about *where* the change lands: `git branch --show-current`
-  before committing, `git log -1` after. And the MR's diff is verified
+- **The commit lands on the intended branch — which is never
+  `master` or `beta` themselves** — after any branch switch (rebase,
+  checkout, cherry-pick), commit is a claim about *where* the change
+  lands: `git branch --show-current` before committing, `git log -1`
+  after. Integration branches take MRs only — a fix that must reach
+  `master` gets a branch *from* `origin/master` and an MR;
+  cherry-picking onto `master`/`beta` directly is a violation, not a
+  shortcut. And the MR's diff is verified
   against the *target tip* (`git diff origin/<target>..HEAD` or the
   MR's changed-files list): a diff containing files you didn't touch
   means the branch's base is wrong — close and re-branch from
   `origin/<target>` rather than shipping a phantom diff.
+- **A branch that already has an MR gets its state checked before
+  more work.** Fetch; the MR merged or the remote tip moved → the
+  follow-up is a NEW branch from the base + new MR + new `mrs.md`
+  row — a merged MR takes no more commits, and pushing onto it
+  writes to a dead ref. Remote moved → update local before adding,
+  never blind-push. Every raised MR lands in `work/<item>/mrs.md`
+  at raise time.
 - **Assumption register.** The report carries one "Assumed / not
   probed" table — claim · why it wasn't probed · owner · the check
   that would settle it. `reasoned`/`assumed` on a load-bearing claim
@@ -312,6 +323,9 @@ the `shortcut:` marker (folded from ponytail).
 | "I know what the parser does with this format" | Format names aren't parse semantics — run the consumer on your output. `JSONL` through `JSONStream.parse('*')` emits field values, not records. |
 | "The column is probably wide enough" | `varchar(25)` vs a 36-char UUID dies at LOAD DATA — after every upstream stage "succeeded". Observed max vs declared width, one query. |
 | "The MR diff looks big because of the rebase" | A diff with files you didn't touch is a wrong base, not a rebase artifact — re-branch from `origin/<target>`, don't ship the phantom diff. |
+| "The MR's still open, just push the fix" | Open is a claim you check, not remember — merged MRs take no more commits; the follow-up is a new branch + new `mrs.md` row. |
+| "It's a one-line cherry-pick onto master" | Integration branches take MRs only — branch from `origin/master`, MR it; "one line" is the diff's size, not permission. |
+| "master and beta are the same here" | That's a claim one fetch settles — check, don't remember. |
 | "It's a routine cleanup" | Tilde, glob, and space expansion decide what "routine" deletes — check the expanded command first. |
 | "The user already said proceed" | Proceed covers the reversible work — the irreversible action gets its own confirmation. |
 | "rm is faster than mv" | `mv` to scratch is the same keystrokes and survives your own typo. |
@@ -332,6 +346,8 @@ the `shortcut:` marker (folded from ponytail).
   confirmation, no named restore path
 - A user constraint ("freeze", "no prod") remembered from earlier
   instead of re-checked against the command about to run
+- `git branch --show-current` says `master` or `beta` with
+  uncommitted work to land — stop, branch first
 
 ## Evidence grades — same vocabulary as review
 
@@ -354,7 +370,10 @@ itself*, and the report names it. (2) The ticket goes on record: name/number +
 details (file path, or the ask verbatim from chat) in the item
 manifest — `none — ad-hoc` when there is none. (3) Any branch created
 is named exactly for the ticket code (`ENGG-3464`) — no slug suffix,
-never `fix`/`patch`/opaque. Layout follows the work
+never `fix`/`patch`/opaque — and is cut from `origin/beta`
+(domain-scoped fix or an ask naming master → `origin/master`);
+never from local HEAD. Canon: work convention → "Git & MR
+workflow". Layout follows the work
 convention exactly — no flat dumps, date-prefixed dirs, or invented
 filenames. (4) Scratch probes and throwaway test files live in
 `tests/` at repo root — gitignored like `work/` (append the entry

@@ -132,7 +132,8 @@ narrate at most one short line — the ledger carries the record.
   `Ruling:` line. Disclosed-in-prose is not ruled.
 - **Ambiguity → ruling or stop.** Four things stop you, and only
   these: irreversible/destructive; security-sensitive; side effects
-  outside the workspace (merge, push, publish); spec too broken that
+  outside the workspace (merge, push, publish, MR notes/comments);
+  spec too broken that
   every path is a guess. Everything else: rule it, ledger it, keep
   going — don't pause to ask "should I continue?"
 - **Spec conflicts** resolve against the spec as binding authority —
@@ -242,7 +243,12 @@ changes*, and the report names it. (2) The ticket goes on record: name/number +
 details (file path, or the ask verbatim from chat) in the item
 manifest — `none — ad-hoc` when there is none. (3) Any branch created
 is named for the ticket/spec (`engg-3306`) or a clear kebab slug
-carrying the code — never `fix`/`patch`/opaque. Layout follows the
+carrying the code — never `fix`/`patch`/opaque — and is cut from
+`origin/beta` (domain-scoped fix or an ask naming master →
+`origin/master`); never from local HEAD. Integration branches take
+MRs only — no direct commits on `master`/`beta`; returning to a
+branch that already has an MR means checking merged/head first
+(canon: work convention → "Git & MR workflow"). Layout follows the
 work convention exactly — no flat dumps, date-prefixed dirs, or
 invented filenames. (4) Scratch probes and throwaway test files
 live in `tests/` at repo root — gitignored like `work/` (append

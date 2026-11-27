@@ -66,6 +66,13 @@ each, then the interaction matrix — ships-A-only / ships-B-only / both /
 reverse order. Do they double-handle or contradict? Is a shared status or
 vocabulary used differently on each side? Which deploy order is safe?
 
+**Reviewing a branch/MR → check it against its real base.** Fetch, then
+diff against the MR's *actual* target (`origin/beta` or `origin/master`)
+— a bug-behavior claim checked on the wrong base is the wrong claim;
+when the bases disagree, the finding names which base it lives on.
+And findings ship in the report/chat — posting them to the MR requires
+an explicit ask. (Canon: work convention → "Git & MR workflow".)
+
 ## The hunting loop — six passes
 
 **0. Arming.** Detect mode + ecosystem. Read the repo's own law first:

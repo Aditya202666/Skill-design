@@ -110,6 +110,18 @@ design (see REPORT.md).
   R-1 callers + operative row; plan-code S5 preserving-shape option +
   S6 expand→contract widened off data-only + anti-rat row;
   plan-system twin clause.
+- git-mr-workflow iter (this commit): canon + mirrors — convention
+  doc gains "Git & MR workflow" (fetch-before-inspect, branch from
+  origin/beta default + domain-scoped/named→master, never commit on
+  master/beta incl. cherry-picks, merged+head check before re-push,
+  no MR comments without explicit ask, mrs.md ledger at raise time)
+  + multi-MR layout (`mrs.md` + `mrs/<slug>/`, replaces singular
+  item-level mr-description/test-steps). Mirrors: coder setup + done
+  gate + 3 anti-rat rows + red flag; executor setup + stop-list;
+  mr-description/test-steps per-MR paths + ledger duty +
+  generate-don't-post; reviewer right-base + comment gate;
+  plan-code verify-on-right-base; debugger-deep
+  reproduce-on-right-base.
 
 ## Working conventions
 

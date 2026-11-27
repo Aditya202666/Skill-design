@@ -93,7 +93,11 @@ BEFORE planning.
   every factual claim in the ticket: symbol names, file paths,
   "already exists / already wired / already decided", causal claims,
   counts, "nothing like it exists". Verify each against the live
-  repo — `file:line` or the command that answers it. Refuted
+  repo — `file:line` or the command that answers it — on the base
+  the claim lives on: bug-behavior claims against `origin/master`,
+  new-development claims against `origin/beta` (fetch first; a
+  claim verified on the wrong base grades nothing — canon: work
+  convention → "Git & MR workflow"). Refuted
   premises reshape the plan as rulings, never silent compliance.
   Claim grades: `executed` (check ran) · `traced` (followed
   end-to-end) · `reasoned` · `assumed` (never rounds up).

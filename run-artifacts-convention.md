@@ -13,9 +13,9 @@ Scope: `reviewer`, `coder`, `debugger-survey`, `debugger-deep`,
 `plan-system`, `plan-skill`, `explain` create runs.
 `plan-researcher` writes to the corpus, not `work/` — exempt.
 `mr-description` and `test-steps` stay response-only but drop their
-output at item level when an item dir exists (singular deliverables —
-latest overwrites). `ponytail` is a mode overlay, exempt. `genral` is
-a bench arm, exempt.
+output under `mrs/<slug>/` when an item dir exists (per-MR
+deliverables — latest overwrites). `ponytail` is a mode overlay,
+exempt. `genral` is a bench arm, exempt.
 
 ## Layout
 
@@ -26,10 +26,14 @@ a bench arm, exempt.
   comments.md        ← append-only: human review comments, decisions,
                        replies, cross-run notes
   plan.md            ← pointer only: "latest → runs/NN-plan-*/plan.md"
-  mr-description.md  ← the item's current MR text — one per item,
-                       latest run overwrites
-  test-steps.md      ← the item's current test section — one per
-                       item, latest run overwrites
+  mrs.md             ← ledger of every MR this item raised — one
+                       row per MR, appended at raise time, updated
+                       on every status check
+  mrs/
+    <slug>/          ← one dir per MR — slug = `mr-318` when the
+                       id is known, else the branch slug
+      mr-description.md
+      test-steps.md
   runs/
     01-coder/
       manifest.md    ← slim: this run's scope delta + assumptions
@@ -68,11 +72,11 @@ gets a new `runs/NN-…` dir. Inside it:
   overwritten; a re-plan produces the next run's `plan.md`. The
   item-level `plan.md` is a two-line pointer to the latest —
   updating a pointer loses nothing because it holds no content.
-- **Descriptions and test steps are singular** — they are the
-  current text for this MR/ticket, so `mr-description.md` and
-  `test-steps.md` live at item level and the latest regeneration
-  overwrites them. One per ticket: a new ticket means a new item
-  dir and new files — history between items is never shared.
+- **Descriptions and test steps are per-MR** — they are the current
+  text for one MR, so they live in `mrs/<slug>/` and the latest
+  regeneration overwrites them. A ticket that raises a second MR
+  gets a second `mrs/<slug>/` dir — the item's history is the
+  `mrs.md` ledger, and a new ticket still means a new item dir.
 
 ## Run setup — before the first artifact
 
@@ -98,6 +102,54 @@ Every run, in this order:
    ticket exists, a clear kebab slug carrying whatever code/id is
    available (`woo-products-invalid-datetime`). Never `fix`,
    `patch-1`, `my-branch`, or a name that says nothing.
+4. **The base is chosen, not defaulted.** `git fetch origin`, then
+   cut the branch from `origin/beta` — or `origin/master` when the
+   fix is domain-scoped or the ask names master (see "Git & MR
+   workflow" below). Never branch from local HEAD.
+
+## Git & MR workflow — the base is part of the change
+
+Every run that branches, commits, pushes, or touches an MR follows
+these. The branch a change sits on is part of what it *is* — a
+correct diff on the wrong base is the wrong change.
+
+1. **Fetch before you inspect.** `git fetch origin` before checking
+   code, reproducing a bug, or verifying a claim — then look at the
+   right base: bug behavior gets checked against `origin/master`,
+   new development against `origin/beta`. When the ticket is vague
+   about where the behavior lives, check both — a bug present on
+   master but absent on beta (or vice versa) is itself a finding.
+2. **New branches come from a base, never from HEAD.** Default base
+   is `origin/beta`. Two exceptions: the ask names another base, or
+   the change is domain-scoped — an `if` guard, a domain-keyed
+   config, a code path that only runs for one domain/store — which
+   branches from `origin/master`. Naming stays per setup step 3.
+   Already on the ticket's own branch → stay; don't re-base it.
+   Repo has no `origin/beta` → the base rule is inert; say so in the
+   run manifest.
+3. **`master` and `beta` never receive a commit.** No direct
+   commits, no cherry-picking *onto* them, no "it's one line". A fix
+   that must reach master gets a branch *from* master and an MR —
+   the integration branch only ever changes through an MR.
+   `git branch --show-current` ∈ {master, beta} → stop, branch
+   first.
+4. **Returning to a branch with an MR means checking its state
+   first.** Before committing or pushing onto a branch that already
+   has an MR: fetch; check whether the MR merged (forge tooling —
+   `glab mr view` / `gh pr view` / API — or, failing that, whether
+   `origin/<base>` already contains the branch tip) and whether
+   local HEAD matches `origin/<branch>`. Merged → the follow-up is a
+   NEW branch + new MR + new `mrs.md` row, not another push onto a
+   dead branch. Remote moved → update local before adding to it,
+   never blind-push. Update the row's `status`/`last-checked`.
+5. **Nothing gets commented on an MR without an explicit ask.** No
+   notes, replies, or posted descriptions; no review findings pasted
+   to the thread — output stays in chat/`work/` until the requester
+   says post it. Resolving threads, approving, merging follow the
+   task; only the *comment* is gated.
+6. **Every raised MR lands in `mrs.md` at raise time.** The row is
+   written when the MR is created — not at run end, not "when I
+   remember". An undocumented MR is an unfinished run.
 
 ## manifest.md — item level, written once
 
@@ -168,6 +220,21 @@ Anything a human said about the work, plus decisions that span runs
 (e.g. "retry removal confirmed intentional — author, run 03"). Newest
 at the bottom. Any skill may append.
 
+## mrs.md — the MR ledger, item level
+
+```markdown
+# MRs — <item>
+| MR | branch | base | status | raised | last-checked | notes |
+| !318 | engg-3306 | beta | open | 2026-11-28 · run 03 | 2026-11-28 | coordinates with !312 |
+```
+
+One row per MR the item raises — written at raise time (rule 6 of
+"Git & MR workflow"), updated on every state check (rule 4).
+`status` ∈ `open` · `merged` · `closed`. `last-checked` updates on
+every rule-4 check — a stale row is a stated risk, not a hidden one.
+The file exists once the item has raised ≥1 MR; before that, no
+file.
+
 ## Working files — per skill, inside the run dir
 
 | Skill | Working artifact(s) |
@@ -178,9 +245,10 @@ at the bottom. Any skill may append.
 | debugger-survey | `coverage.md` (coverage ledger + probe notes) |
 | reviewer | `hunt-table.md` (when hunts exceed response size) |
 | coder | none required — manifest + report suffice |
-| mr-description | `mr-description.md` at item level — one per item, latest run overwrites |
-| test-steps | `test-steps.md` at item level — one per item, latest run overwrites |
+| mr-description | `mrs/<slug>/mr-description.md` — one per MR, latest run overwrites; the `mrs.md` row is appended/updated in the same pass |
+| test-steps | `mrs/<slug>/test-steps.md` — one per MR, latest run overwrites |
 | plan-* | `runs/NN-plan-*/plan.md` — never overwritten; item-level `plan.md` is a pointer to the latest |
+| any skill that raises an MR | `mrs.md` row at raise time + `mrs/<slug>/` for its artifacts |
 | explain | `ledger.md` (coverage ledger) + `report.md` — archive copy of the chat-native report; the item-level `plan.md`-style pointer is not used, the run dir IS the artifact |
 
 The pointer file is two lines — the canonical name stays discoverable

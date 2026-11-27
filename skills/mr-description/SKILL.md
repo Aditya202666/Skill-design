@@ -47,13 +47,17 @@ and never folded into the issue as if it were the cause.
 ## Work dir
 
 When `work/<item>/` exists for this MR/ticket, write the description
-to `work/<item>/mr-description.md` as well as printing it — the item
-dir is the unit's record. The description is a singular deliverable:
-one per ticket, latest regeneration overwrites — and a new ticket
-means a new item dir and a new file, never shared. No item dir →
-response-only; don't create one just for this. Writing into `work/`
-carries the same setup duty as any run: the dir must be gitignored —
-check `.gitignore`, append the entry if absent, and say so in the
+to `work/<item>/mrs/<slug>/mr-description.md` as well as printing it —
+the item dir is the unit's record, and each MR gets its own dir
+(`mrs/mr-318/`, or the branch slug before the id is known). The
+description is a per-MR deliverable: latest regeneration overwrites;
+a second MR on the same ticket gets its own `mrs/<slug>/`, never
+shares the file. When writing for an MR, append or update its row in
+`work/<item>/mrs.md` **in the same pass** — the ledger is part of
+the deliverable, not a follow-up. No item dir → response-only; don't
+create one just for this. Writing into `work/` carries the same
+setup duty as any run: the dir must be gitignored — check
+`.gitignore`, append the entry if absent, and say so in the
 presenting message.
 
 ## Rules
@@ -98,3 +102,6 @@ presenting message.
 7. **No AI attribution** — never mention or reference AI, Devin, or any AI tool
    in descriptions, commit messages, PR comments, or any generated text. Output
    reads as written by a human engineer.
+8. **Generate, don't post** — the description is handed to the requester
+   (chat + `work/`). Posting it to the MR, or any note/reply on the MR,
+   requires an explicit ask.
