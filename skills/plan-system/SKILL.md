@@ -178,8 +178,8 @@ blind.
 
 `work/<item>/runs/NN-plan-system/plan.md` inside the run dir — never
 overwritten; a re-plan produces the next run's `plan.md`, preserving
-every prior version. The item-level `plan.md` is a two-line pointer
-to the latest. (Chat-native tasks: plan block in the response.)
+every prior version. The card's `Plan:` line points to the latest.
+(Chat-native tasks: plan block in the response.)
 Sections, in order:
 
 verified premises (claims found: N → verdict + evidence each) ·
@@ -253,15 +253,14 @@ committed `tests/`, use `work/tests/` instead — never hide real
 tests.
 
 Runs live in `work/<item>/` per the work convention — first run
-writes item `manifest.md`, each run adds `runs/NN-plan-system/`
-(manifest + `plan.md` + report), and the item-level `plan.md`
-pointer is updated to the newest run. Each run ends by appending
-its line (dir, date, verdict) to the item manifest's run index
-and, before `report.md`, updating `context.md` (where it stands ·
-bugs · test+connect finds · start-here) + the item's
-`work/index.md` row — they are the next session's memory.
-Resume: check `work/` for a matching item — read its
-`context.md` first; trust its files over recollection.
+writes the item's `manifest.md` — the card; each run adds
+`runs/NN-plan-system/` — plan runs always take the dir form since
+`plan.md` ships (never overwritten) + `report.md` — and the card's
+`Plan:` line points to the newest plan. Each run ends by updating
+the card's sections (where it stands · bugs · MRs · test+connect ·
+runs row) + the item's `work/index.md` row — they are the next
+session's memory. Resume: check `work/` for a matching item — read
+its `manifest.md` first; trust its files over recollection.
 
 ## The close — the message is the deliverable
 

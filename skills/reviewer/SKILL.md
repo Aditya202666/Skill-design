@@ -210,19 +210,19 @@ like `work/` (append the entry during setup). If the repo already
 has a real committed `tests/`, use `work/tests/` instead — never
 hide real tests.
 
-First run on an item writes item-level `manifest.md` (ask, ticket,
-source, links, scope — document before changes). Each run adds
-`runs/NN-reviewer/`: `manifest.md` FIRST (slim — this run's scope
-delta + assumptions), `hunt-table.md` when hunts exceed response size,
-`report.md` LAST (findings per `output.md` + verdict + not-checked);
-each run ends by appending its line (dir, date, verdict) to the item
-manifest's run index — a drifting index is how runs get lost — and,
-before `report.md`, updating `context.md` (where it stands · bugs ·
-test+connect finds · start-here) and the item's `work/index.md`
-row — they are the next session's memory.
-Human comments and cross-run decisions append to the item's
-`comments.md`. Resume: check `work/` for a matching item before
-starting; trust its files over recollection. Repos may gitignore or
+First run on an item writes the item's `manifest.md` — the card
+(ask, ticket, source, links, scope — document before changes).
+Each run adds `runs/NN-reviewer.md` — run header first, report
+appended at close (findings per `output.md` + verdict +
+not-checked); `hunt-table.md` when hunts exceed response size
+pushes it to the dir form `runs/NN-reviewer/`. Each run ends by
+updating the card's sections (where it stands · bugs · MRs ·
+test+connect · runs row) and the item's `work/index.md` row — they
+are the next session's memory.
+Human comments and cross-run decisions append to the card's
+Comments section. Resume: check `work/` for a matching item before
+starting; read its `manifest.md` first; trust its files over
+recollection. Repos may gitignore or
 commit `work/`.
 
 ## The close — the message is the deliverable

@@ -208,19 +208,17 @@ filenames. (4) Scratch probes and throwaway test files live in
 during setup). If the repo already has a real committed `tests/`,
 use `work/tests/` instead — never hide real tests.
 
-First run on an item writes item-level `manifest.md` (symptom, ticket,
-source, links, scope — document before changes). Each run adds
-`runs/NN-debugger-deep/`: `manifest.md` FIRST (slim — this run's
-trigger + scope delta), the trigger artifact and `coverage.md` as
-working files, `report.md` LAST (verdict + evidence + coverage
-ledger). Each run ends by appending its line (dir, date, verdict)
-to the item manifest's run index and, before `report.md`,
-updating `context.md` (where it stands · bugs · test+connect
-finds · start-here) + the item's `work/index.md` row — they are
-the next session's memory. Resume: check `work/` for a matching
-item before starting — read its `context.md` first; trust its
-files over recollection. `work/` is gitignored, never
-committed — setup step 1, not a team choice.
+First run on an item writes the item's `manifest.md` — the card
+(symptom, ticket, source, links, scope — document before changes).
+Each run adds `runs/NN-debugger-deep/` — the dir form because the
+run ships the trigger artifact + `coverage.md` + `report.md`
+(verdict + evidence + coverage ledger), run header inside
+report.md. Each run ends by updating the card's sections (where it
+stands · bugs · MRs · test+connect · runs row) + the item's
+`work/index.md` row — they are the next session's memory. Resume:
+check `work/` for a matching item before starting — read its
+`manifest.md` first; trust its files over recollection. `work/` is
+gitignored, never committed — setup step 1, not a team choice.
 
 ## The close — the message is the deliverable
 

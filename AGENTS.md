@@ -133,6 +133,15 @@ design (see REPORT.md).
   11 run-creating skills; exempt: mr-description, test-steps,
   plan-researcher, novel-*, genral, council, scout, ponytail.
   unbenched.
+- work-layout v2 iter (this commit): compact — context.md +
+  comments.md + mrs.md + plan-pointer files MERGED into one
+  `manifest.md` card (written-once header + living sections:
+  where-it-stands, bugs, MRs ledger, test&connect, given, runs
+  index, comments); runs are ONE file `runs/NN-<skill>.md`
+  (header first, report appended; dir form only when extra
+  artifacts ship); `_shared/` files → index.md sections that
+  split on demand (~50 lines). Item files 5→1, run files 2→1.
+  unbenched.
 
 ## Working conventions
 

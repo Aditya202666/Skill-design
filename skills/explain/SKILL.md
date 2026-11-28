@@ -195,17 +195,17 @@ against the run.
 ## Run artifacts
 
 `work/<item>/` per the work convention — gitignore first (sole
-repo-file exception), item manifest on first run, each run adds
-`runs/NN-explain/` (manifest → ledger → draft/report → report.md).
-A `report.md` copy in the run dir is the archive — never a
-substitute for the chat report; the item's
-`plan.md`-style pointer isn't used — the report dir IS the
-artifact. Each run ends by appending its line (dir, date,
-verdict) to the item manifest's run index and, before closing,
-updating `context.md` (where it stands · bugs · test+connect
-finds · start-here) + the item's `work/index.md` row — they are
-the next session's memory. Resume: check `work/` for a matching
-item first — read its `context.md` before anything else. Scratch
+repo-file exception), the item's `manifest.md` (the card) on first
+run, each run adds `runs/NN-explain/` (ledger → draft → report.md)
+— the dir form because explain ships a coverage ledger; a
+`report.md` copy in the run dir is the archive — never a
+substitute for the chat report; the card's `Plan:`-style pointer
+isn't used — the report dir IS the artifact. Each run ends by
+updating the card's sections (where it stands · bugs · MRs ·
+test+connect · runs row) + the item's `work/index.md` row — they
+are the next session's memory. Resume: check `work/` for a
+matching item first — read its `manifest.md` before anything else.
+Scratch
 probes and throwaway test files live in `tests/` at repo root —
 gitignored like `work/` (append the entry during setup). If the
 repo already has a real committed `tests/`, use `work/tests/`

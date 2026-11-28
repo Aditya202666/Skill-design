@@ -380,18 +380,20 @@ filenames. (4) Scratch probes and throwaway test files live in
 during setup). If the repo already has a real committed `tests/`,
 use `work/tests/` instead — never hide real tests.
 
-First run on an item writes item-level `manifest.md` (ask, ticket,
-source, links, scope — document before changes). Each run adds
-`runs/NN-coder/`: `manifest.md` FIRST (slim — this run's scope
-delta + assumptions), `report.md` LAST (evidence tiers + what wasn't
-checked + risks); each run ends by appending its line (dir, date,
-verdict) to the item manifest's run index — a drifting index is how
-runs get lost — and, before `report.md`, updating `context.md`
-(where it stands · bugs · test+connect finds · start-here) and the
-item's `work/index.md` row — they are the next session's memory. Human comments and cross-run decisions append to
-the item's `comments.md`. Resume: check `work/` for a matching item
-before starting; trust its files over recollection. `work/` is
-gitignored, never committed — setup step 1, not a team choice.
+First run on an item writes the item's `manifest.md` — the card
+(ask, ticket, source, links, scope — document before changes; the
+living sections below the header are updated by every run). Each
+run adds `runs/NN-coder.md` — run header first (scope delta +
+assumptions), report appended at close (evidence tiers + what
+wasn't checked + risks); a run shipping extra artifacts gets
+`runs/NN-coder/` instead. Each run ends by updating the card's
+sections (where it stands · bugs · MRs · test+connect · runs row)
+and the item's `work/index.md` row — they are the next session's
+memory. Human comments and cross-run decisions append to the card's
+Comments section. Resume: check `work/` for a matching item before
+starting; read its `manifest.md` first; trust its files over
+recollection. `work/` is gitignored, never committed — setup step
+1, not a team choice.
 
 ## The close — the message is the deliverable
 

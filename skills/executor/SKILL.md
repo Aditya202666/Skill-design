@@ -255,20 +255,18 @@ live in `tests/` at repo root — gitignored like `work/` (append
 the entry during setup). If the repo already has a real committed
 `tests/`, use `work/tests/` instead — never hide real tests.
 
-First run on an item writes item-level `manifest.md` (ask, ticket,
-source, links, scope — document before changes). Each run adds
-`runs/NN-executor/`: `manifest.md` FIRST (slim — this run's scope
-delta + assumptions), `ledger.md` as the working file, `report.md`
-LAST (the reconcile verdict + rulings + gaps + evidence); each run
-ends by appending its line (dir, date, verdict) to the item
-manifest's run index — a drifting index is how runs get lost — and,
-before `report.md`, updating `context.md` (where it stands · bugs ·
-test+connect finds · start-here) and the item's `work/index.md`
-row — they are the next session's memory. Cross-run
-decisions append to the item's `comments.md`. Resume: check `work/`
-for a matching item before starting; trust its files over
-recollection. `work/` is gitignored, never committed — setup step 1,
-not a team choice.
+First run on an item writes the item's `manifest.md` — the card
+(ask, ticket, source, links, scope — document before changes).
+Each run adds `runs/NN-executor/` — the dir form because the run
+ships `ledger.md` (working file) + `report.md` LAST (the reconcile
+verdict + rulings + gaps + evidence), with the run header inside
+report.md. Each run ends by updating the card's sections (where it
+stands · bugs · MRs · test+connect · runs row) and the item's
+`work/index.md` row — they are the next session's memory. Cross-run
+decisions append to the card's Comments section. Resume: check
+`work/` for a matching item before starting — read its
+`manifest.md` first; trust its files over recollection. `work/` is
+gitignored, never committed — setup step 1, not a team choice.
 
 ## The close — the message is the deliverable
 

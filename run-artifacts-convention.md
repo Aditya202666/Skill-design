@@ -15,51 +15,30 @@ Scope: `reviewer`, `coder`, `debugger-survey`, `debugger-deep`,
 `mr-description` and `test-steps` stay response-only but drop their
 output under `mrs/<slug>/` when an item dir exists (per-MR
 deliverables — latest overwrites). `ponytail` is a mode overlay,
-exempt. `genral` is a bench arm, exempt. The `context.md`/`index.md`
+exempt. `genral` is a bench arm, exempt. The card/`index.md`
 update duty belongs to run-creating skills only — response-only
 drops and exempt skills don't carry it.
 
-## Layout
+## Layout — one card per item, one file per run
 
 ```
 <workspace>/work/
-  index.md           ← item table + `_shared/` file list — the entry
-                       point a new session opens first
-  _shared/           ← cross-item knowledge that outlived its item —
-                       fixed name set, created on demand
-    db-connections.md
-    environments.md
-    test-recipes.md
-    repo-quirks.md
+  index.md           ← entry point: item table + shared-knowledge
+                       SECTIONS (db connections, environments, test
+                       recipes, repo quirks). A section outgrowing
+                       ~50 lines splits to `_shared/<topic>.md`
   <item>/            ← one dir per unit of work
-    manifest.md      ← the unit of work: ask, ticket, source, scope —
-                       written ONCE, by the first run
-    context.md       ← living orientation file — written by the first
-                       run, updated by EVERY run before it closes; a
-                       cold session reads this first
-    comments.md      ← append-only: human review comments, decisions,
-                       replies, cross-run notes
-    plan.md          ← pointer only: "latest → runs/NN-plan-*/plan.md"
-    mrs.md           ← ledger of every MR this item raised — one
-                       row per MR, appended at raise time, updated
-                       on every status check
-    mrs/
-      <slug>/        ← one dir per MR — slug = `mr-318` when the
-                       id is known, else the branch slug
-        mr-description.md
-        test-steps.md
+    manifest.md      ← THE CARD — the whole item in one file:
+                       written-once header + living sections
+                       (template below)
     runs/
-      01-coder/
-        manifest.md  ← slim: this run's scope delta + assumptions
-        report.md    ← verdict + skill-native report
-      02-plan-code/
-        manifest.md
-        plan.md      ← this run's plan — never overwritten
-        report.md
-      03-reviewer/   ← re-review after fixes: same item, next number
-        manifest.md
-        hunt-table.md
-        report.md
+      NN-<skill>.md  ← ONE file per run — run header first,
+                       report appended at close
+      NN-<skill>/    ← dir form ONLY when the run ships extra
+                       artifacts (plan, ledger, coverage,
+                       hunt-table) — same report.md inside
+    mrs/<slug>/      ← only when MRs exist — mr-description.md +
+                       test-steps.md per MR
 ```
 
 - `<item>` = the durable external id first — `mr-1234`, `issue-89`,
@@ -80,17 +59,17 @@ drops and exempt skills don't carry it.
 
 **Runs never overwrite each other — but each deliverable keeps its
 own history rule.** The tree IS the item's history; a new run always
-gets a new `runs/NN-…` dir. Inside it:
+gets a new `runs/NN-…` file or dir. Inside it:
 
-- **Plans are preserved, plural** — `runs/NN-plan-*/plan.md` is never
-  overwritten; a re-plan produces the next run's `plan.md`. The
-  item-level `plan.md` is a two-line pointer to the latest —
-  updating a pointer loses nothing because it holds no content.
+- **Plans are preserved, plural** — a plan run always takes the dir
+  form (`runs/NN-plan-*/plan.md` is never overwritten; a re-plan
+  produces the next run's `plan.md`). The card's `Plan:` line points
+  to the latest — updating a pointer loses nothing.
 - **Descriptions and test steps are per-MR** — they are the current
   text for one MR, so they live in `mrs/<slug>/` and the latest
   regeneration overwrites them. A ticket that raises a second MR
-  gets a second `mrs/<slug>/` dir — the item's history is the
-  `mrs.md` ledger, and a new ticket still means a new item dir.
+  gets a second `mrs/<slug>/` dir — the card's MRs table is the
+  ledger, and a new ticket still means a new item dir.
 
 ## Run setup — before the first artifact
 
@@ -120,9 +99,9 @@ Every run, in this order:
    cut the branch from `origin/beta` — or `origin/master` when the
    fix is domain-scoped or the ask names master (see "Git & MR
    workflow" below). Never branch from local HEAD.
-5. **Read `work/index.md` + the item's `context.md` before
+5. **Read `work/index.md` + the item's `manifest.md` before
    starting.** They are the previous sessions' memory — where the
-   item stands, which shared files exist, what was already
+   item stands, which shared knowledge exists, what was already
    fumbled into. Skipping them is how sessions re-discover what
    a prior session already wrote down.
 
@@ -158,19 +137,24 @@ correct diff on the wrong base is the wrong change.
    `glab mr view` / `gh pr view` / API — or, failing that, whether
    `origin/<base>` already contains the branch tip) and whether
    local HEAD matches `origin/<branch>`. Merged → the follow-up is a
-   NEW branch + new MR + new `mrs.md` row, not another push onto a
-   dead branch. Remote moved → update local before adding to it,
-   never blind-push. Update the row's `status`/`last-checked`.
+   NEW branch + new MR + new card MRs-table row, not another push
+   onto a dead branch. Remote moved → update local before adding to
+   it, never blind-push. Update the row's `status`/`last-checked`.
 5. **Nothing gets commented on an MR without an explicit ask.** No
    notes, replies, or posted descriptions; no review findings pasted
    to the thread — output stays in chat/`work/` until the requester
    says post it. Resolving threads, approving, merging follow the
    task; only the *comment* is gated.
-6. **Every raised MR lands in `mrs.md` at raise time.** The row is
-   written when the MR is created — not at run end, not "when I
-   remember". An undocumented MR is an unfinished run.
+6. **Every raised MR lands in the card's MRs table at raise
+   time.** The row is written when the MR is created — not at run
+   end, not "when I remember". An undocumented MR is an unfinished
+   run.
 
-## manifest.md — item level, written once
+## manifest.md — the card, item level
+
+The card is the whole item in one file. The header block below is
+written ONCE by the first run — never edited. Every `##` section
+under it is fair to update.
 
 ```markdown
 # Work item — <item>
@@ -181,99 +165,19 @@ correct diff on the wrong base is the wrong change.
 - links: <MR/issue URLs, or "none">
 - scope: <in / out>
 - assumptions: <explicit list>
-```
 
-Written by the FIRST run that touches the item — document before
-changes: ask, assumptions, and intended scope on record before the
-first edit/probe. Later runs reference it; they don't rewrite it
-unless the ask itself changed (then update it and note why in
-`comments.md`).
-
-The item manifest also carries a `Runs:` index — one line per run
-(`NN-<skill>`, date, verdict). The first run writes it; **every run's
-last act is appending its own line.** A drifting index is how runs
-get lost — sanity-check it against `ls runs/` before trusting it.
-
-## runs/NN-<skill>/manifest.md — per run, slim
-
-```markdown
-# Run NN — <skill>
-- started: <ISO-8601>
-- item: ../../manifest.md
-- this run: <what this pass is for — scope delta, trigger, diff pointer>
-- assumptions: <only ones new to this run>
-```
-
-Shared fields (ask, links, source) live in the item manifest — never
-duplicated. The run manifest carries only what this pass adds.
-
-## report.md — written last, per run
-
-Wraps the skill's native report format (review's output.md contract,
-debug's coverage ledger, coder's evidence tiers, executor's
-rulings+gaps) with a shared header:
-
-```markdown
-# Report — <skill> — run NN
-- finished: <ISO-8601>
-- verdict: <skill's verdict scale>
-- links: <MR/issue URLs>
-- artifacts: <files this run produced>
-```
-
-Body = the skill's own report content, unchanged. The header keeps
-every run greppable: `grep -r "verdict:" work/*/runs/*/report.md`.
-The report follows the same plain-language bar as the skill's
-closing message — a non-team-member can read it (see "The close"
-in each SKILL.md).
-
-## comments.md — append-only
-
-```markdown
-## <date> — <source: human review / MR comment / decision>
-<the comment or decision, verbatim or close>
-- status: addressed in run NN / open / won't-fix — <why>
-```
-
-Anything a human said about the work, plus decisions that span runs
-(e.g. "retry removal confirmed intentional — author, run 03"). Newest
-at the bottom. Any skill may append.
-
-## mrs.md — the MR ledger, item level
-
-```markdown
-# MRs — <item>
-| MR | branch | base | status | raised | last-checked | notes |
-| !318 | engg-3306 | beta | open | 2026-11-28 · run 03 | 2026-11-28 | coordinates with !312 |
-```
-
-One row per MR the item raises — written at raise time (rule 6 of
-"Git & MR workflow"), updated on every state check (rule 4).
-`status` ∈ `open` · `merged` · `closed`. `last-checked` updates on
-every rule-4 check — a stale row is a stated risk, not a hidden one.
-The file exists once the item has raised ≥1 MR; before that, no
-file.
-
-## context.md — the orientation file, item level
-
-```markdown
-# Context — <item>
-_Living file — written by the first run, updated by every run
-before it closes. Latest state wins; history lives in runs/ and
-comments.md._
-
-## The ask
-<1-2 lines + ticket numbers/links — ENGG-3306 (+bug ENGG-3307)>
-
-## Where it stands
-<2-4 lines: current state · blocked on · next action>
+## Where it stands — updated EVERY run before close
+<current state · blocked on · next action · the thing a cold
+session must not redo>
 
 ## Bugs & findings
 | # | bug/finding | where | state | evidence |
 <aggregated across runs — run reports stay the detail layer>
 
-## MRs — ledger: mrs.md
-<one-line rollup: !318 open→beta · !321 merged→master>
+## MRs — ledger
+| MR | branch | base | status | raised | last-checked | notes |
+<rows written at raise time, `status`/`last-checked` updated on
+every state check — section exists only when ≥1 MR is raised>
 
 ## Test & connect — the fumbling, written down
 Already documented (point, don't copy):
@@ -286,60 +190,104 @@ Found this session:
 <files, creds LOCATIONS (never values), constraints, decisions
 handed over mid-ticket>
 
-## Start here
-<3 bullets for a cold session — last run + verdict, the next
-action, the one thing it must not redo>
+## Plan
+Latest: runs/NN-plan-<x>/plan.md — run NN, <date>
+<one line, present only when a plan run exists>
+
+## Runs — index
+| NN | skill | date | verdict |
+<every run appends its row — a drifting index is how runs get
+lost; sanity-check against `ls runs/`>
+
+## Comments — append-only, newest at the bottom
+## <date> — <source: human review / MR comment / decision>
+<the comment or decision, verbatim or close>
+- status: addressed in run NN / open / won't-fix — <why>
 ```
 
 Rules:
 
-- **Every run's second-last act** — before writing `report.md`,
-  update `context.md` (where-it-stands, new bugs, new
-  test+connect finds, start-here). Written by the first run;
-  latest state wins.
+- **Every run's second-last act** — before closing, update the
+  card's sections (Where it stands, Bugs & findings, MRs status,
+  Test & connect, Runs row) and the item's `index.md` row. One
+  file to update — the lowest-friction last-act there is.
 - **Pointer-first** — info already documented (repo docs,
-  COVERAGE.md, `_shared/` files) gets cited path+section, never
-  copied. Big state stays put; the file carries pins.
+  COVERAGE.md, index.md sections) gets cited path+section, never
+  copied. Big state stays put; the card carries pins.
 - **No secrets inline** — locations and names only
   ("creds in ~/.env.beta"), never values.
-- **No double bookkeeping** — `mrs.md` stays the MR ledger of
-  record (context.md carries a rollup line); the run index stays
-  in `manifest.md` (context.md points).
+- **No double bookkeeping** — the MRs table is the ledger; the
+  Runs index is the run list. Nothing lives in two places.
 - **Graduation** — a test/connect find that outlives the item →
-  promoted into `_shared/<topic>.md` (fixed name set below; a new
-  topic gets a ruling), or repo docs when team-facing; the
-  promotion is noted in context.md.
+  promoted into `index.md`'s shared-knowledge sections (split to
+  `_shared/<topic>.md` when a section outgrows ~50 lines), or repo
+  docs when team-facing; the promotion is noted in the card.
 
-## work/index.md + `_shared/` — the root layer
+## runs/NN-<skill>.md — one file per run
+
+A run is one file unless it ships extra artifacts (plan, ledger,
+coverage, hunt-table) — then it's a dir `runs/NN-<skill>/` with
+the same report.md inside. The header is written FIRST (document
+before changes); the report is appended at close.
+
+```markdown
+# Run NN — <skill>
+- started: <ISO-8601>
+- item: ../manifest.md
+- this run: <what this pass is for — scope delta, trigger, diff pointer>
+- assumptions: <only ones new to this run>
+
+# Report — <skill> — run NN
+- finished: <ISO-8601>
+- verdict: <skill's verdict scale>
+- links: <MR/issue URLs>
+- artifacts: <files this run produced>
+
+<skill-native report — review's output.md contract, debug's
+coverage ledger, coder's evidence tiers, executor's rulings+gaps>
+```
+
+Shared fields (ask, links, source) live in the card — never
+duplicated. The header keeps every run greppable:
+`grep -r "verdict:" work/*/runs/`. The report follows the same
+plain-language bar as the skill's closing message — a
+non-team-member can read it (see "The close" in each SKILL.md).
+
+## work/index.md — the root layer
 
 ```markdown
 # work/ index — the entry point
 | item | ticket | state | last run | open thread |
 | engg-9999 | ENGG-9999 | MR open | 07-coder | waiting review |
 
-## _shared/ — cross-item knowledge
-- db-connections.md — envs, hosts, creds locations (never values)
-- environments.md — beta/prod shapes, how to reach them
-- test-recipes.md — repro commands, seeds that outlived an item
-- repo-quirks.md — env vars, submodule traps, footguns
+## Shared knowledge
+### db connections
+<envs, hosts, creds LOCATIONS (never values)>
+### environments
+<beta/prod shapes, how to reach them>
+### test recipes
+<repro commands, seeds that outlived an item>
+### repo quirks
+<env vars, submodule traps, footguns>
 ```
 
 Every run updates its item's row at close (same last-act
-discipline as the run-index append). The index is read at session
-start to route: which item, what state, which shared file to
-load. `_shared/` files are created on demand from the fixed name
-set — a fifth topic needs a ruling noted in the item's
-`comments.md`, not an invented filename.
+discipline as the card's Runs index). The index is read at session
+start to route: which item, what state, which shared section to
+load. A shared section outgrowing ~50 lines splits to
+`_shared/<topic>.md` on demand — small state stays in the index,
+big state earns a file. A genuinely new topic needs a ruling noted
+in the card's Comments, not an invented filename.
 
 ## Append-only vs curated — concurrent tabs
 
-Two sessions can hold the same item. **Append-only** files —
-`comments.md`, `mrs.md` rows, `runs/NN/` dirs — are
-collision-safe; **curated** files — `context.md`, `index.md`,
-`plan.md` — are last-writer-wins rollups. Facts live in
-append-only files; the curated ones carry rollups, so a clobber
-loses a pointer, not a fact. Before picking `NN`, `ls runs/` —
-two tabs must not claim the same number.
+Two sessions can hold the same item. **Append-only** sections —
+Comments, MRs rows, Runs rows — are collision-safe; **curated**
+sections — Where it stands, Bugs, index rows — are
+last-writer-wins rollups. Facts live in append sections; curated
+ones carry rollups, so a clobber loses a pointer, not a fact.
+Before picking `NN`, `ls runs/` — two tabs must not claim the
+same number.
 
 ## Working files — per skill, inside the run dir
 
@@ -350,20 +298,20 @@ two tabs must not claim the same number.
 | debugger-deep | trigger artifact path, `coverage.md` |
 | debugger-survey | `coverage.md` (coverage ledger + probe notes) |
 | reviewer | `hunt-table.md` (when hunts exceed response size) |
-| coder | none required — manifest + report suffice |
-| mr-description | `mrs/<slug>/mr-description.md` — one per MR, latest run overwrites; the `mrs.md` row is appended/updated in the same pass |
+| coder | none required — run file suffices |
+| mr-description | `mrs/<slug>/mr-description.md` — one per MR, latest run overwrites; the card's MRs row is written in the same pass |
 | test-steps | `mrs/<slug>/test-steps.md` — one per MR, latest run overwrites |
-| plan-* | `runs/NN-plan-*/plan.md` — never overwritten; item-level `plan.md` is a pointer to the latest |
-| any skill that raises an MR | `mrs.md` row at raise time + `mrs/<slug>/` for its artifacts |
-| every run | `context.md` update + `index.md` row — written before `report.md` |
-| explain | `ledger.md` (coverage ledger) + `report.md` — archive copy of the chat-native report; the item-level `plan.md`-style pointer is not used, the run dir IS the artifact |
+| plan-* | dir form `runs/NN-plan-*/plan.md` — never overwritten; the card's `Plan:` line points to the latest |
+| any skill that raises an MR | card MRs-table row at raise time + `mrs/<slug>/` for its artifacts |
+| every run | card sections (Where it stands · Bugs · MRs · Test & connect · Runs row) + `index.md` row — before close |
+| explain | dir form `runs/NN-explain/` (ledger + report.md archive — the chat message IS the report; the run dir IS the artifact) |
 
-The pointer file is two lines — the canonical name stays discoverable
-while every plan version survives in its run dir:
+The card's `Plan:` line is one line — the canonical name stays
+discoverable while every plan version survives in its run dir:
 
 ```markdown
-# Plan — <item>
-Latest: [runs/NN-plan-<x>/plan.md](runs/NN-plan-<x>/plan.md) — run NN, <date>
+## Plan
+Latest: runs/NN-plan-<x>/plan.md — run NN, <date>
 ```
 
 ## The close — the message is the deliverable
@@ -459,12 +407,12 @@ verification, not deliverables.
 ## Resume rule
 
 Before starting, check `work/` for an item matching this ticket/MR/
-task — same source or links. Found: join it — read `context.md`
-first (the orientation surface: where it stands, bugs, how to
-connect/test), then create the next `NN-<skill>` run dir, and
-trust its manifest + working files over recollection (same rule as
-the executor ledger). Not found: the first run creates the item
-dir, item manifest, and `context.md`.
+task — same source or links. Found: join it — read the item's
+`manifest.md` first (the card: where it stands, bugs, how to
+connect/test), then create the next `NN-<skill>` run file, and
+trust the card + run files over recollection (same rule as the
+executor ledger). Not found: the first run creates the item dir and
+the card.
 
 ## What this is NOT
 
