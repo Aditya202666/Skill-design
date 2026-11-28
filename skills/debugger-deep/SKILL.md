@@ -213,8 +213,13 @@ source, links, scope — document before changes). Each run adds
 `runs/NN-debugger-deep/`: `manifest.md` FIRST (slim — this run's
 trigger + scope delta), the trigger artifact and `coverage.md` as
 working files, `report.md` LAST (verdict + evidence + coverage
-ledger). Resume: check `work/` for a matching item before starting;
-trust its files over recollection. `work/` is gitignored, never
+ledger). Each run ends by appending its line (dir, date, verdict)
+to the item manifest's run index and, before `report.md`,
+updating `context.md` (where it stands · bugs · test+connect
+finds · start-here) + the item's `work/index.md` row — they are
+the next session's memory. Resume: check `work/` for a matching
+item before starting — read its `context.md` first; trust its
+files over recollection. `work/` is gitignored, never
 committed — setup step 1, not a team choice.
 
 ## The close — the message is the deliverable

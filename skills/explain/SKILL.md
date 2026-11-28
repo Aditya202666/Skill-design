@@ -200,7 +200,12 @@ repo-file exception), item manifest on first run, each run adds
 A `report.md` copy in the run dir is the archive — never a
 substitute for the chat report; the item's
 `plan.md`-style pointer isn't used — the report dir IS the
-artifact. Resume: check `work/` for a matching item first. Scratch
+artifact. Each run ends by appending its line (dir, date,
+verdict) to the item manifest's run index and, before closing,
+updating `context.md` (where it stands · bugs · test+connect
+finds · start-here) + the item's `work/index.md` row — they are
+the next session's memory. Resume: check `work/` for a matching
+item first — read its `context.md` before anything else. Scratch
 probes and throwaway test files live in `tests/` at repo root —
 gitignored like `work/` (append the entry during setup). If the
 repo already has a real committed `tests/`, use `work/tests/`

@@ -255,8 +255,13 @@ tests.
 Runs live in `work/<item>/` per the work convention — first run
 writes item `manifest.md`, each run adds `runs/NN-plan-system/`
 (manifest + `plan.md` + report), and the item-level `plan.md`
-pointer is updated to the newest run. Resume: check
-`work/` for a matching item; trust its files over recollection.
+pointer is updated to the newest run. Each run ends by appending
+its line (dir, date, verdict) to the item manifest's run index
+and, before `report.md`, updating `context.md` (where it stands ·
+bugs · test+connect finds · start-here) + the item's
+`work/index.md` row — they are the next session's memory.
+Resume: check `work/` for a matching item — read its
+`context.md` first; trust its files over recollection.
 
 ## The close — the message is the deliverable
 

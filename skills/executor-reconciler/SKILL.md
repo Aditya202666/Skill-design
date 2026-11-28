@@ -107,7 +107,9 @@ this run's scope delta + assumptions), `ledger.md` as the working
 file (obligation rows + evidence found), `report.md` LAST (gap list +
 verdict + orphans); each run ends by appending its line (dir, date,
 verdict) to the item manifest's run index — a drifting index is how
-runs get lost. Read-only on the artifact under audit — like
+runs get lost — and, before `report.md`, updating `context.md`
+(where it stands · bugs · test+connect finds · start-here) and the
+item's `work/index.md` row — they are the next session's memory. Read-only on the artifact under audit — like
 `reviewer`, you report; you don't fix — and the report states clean
 hands as a checkable claim: no repo files modified outside `work/` +
 the `.gitignore` entry, verified (`git status`), not asserted. `work/`

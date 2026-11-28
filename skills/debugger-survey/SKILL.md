@@ -90,8 +90,13 @@ First run on an item writes item-level `manifest.md` (scope, ticket,
 links, assumptions — document before changes). Each run adds
 `runs/NN-debugger-survey/`: `manifest.md` FIRST (slim — this run's
 scope delta), `coverage.md` as the working file (coverage ledger +
-probe notes), `report.md` LAST (the catalog + verdict). Resume: check
-`work/` for a matching item before starting; trust its files over
+probe notes), `report.md` LAST (the catalog + verdict). Each run
+ends by appending its line (dir, date, verdict) to the item
+manifest's run index and, before `report.md`, updating
+`context.md` (where it stands · bugs · test+connect finds ·
+start-here) + the item's `work/index.md` row — they are the next
+session's memory. Resume: check `work/` for a matching item before
+starting — read its `context.md` first; trust its files over
 recollection. `work/` is gitignored, never committed — setup step 1,
 not a team choice.
 

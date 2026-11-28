@@ -261,7 +261,10 @@ source, links, scope — document before changes). Each run adds
 delta + assumptions), `ledger.md` as the working file, `report.md`
 LAST (the reconcile verdict + rulings + gaps + evidence); each run
 ends by appending its line (dir, date, verdict) to the item
-manifest's run index — a drifting index is how runs get lost. Cross-run
+manifest's run index — a drifting index is how runs get lost — and,
+before `report.md`, updating `context.md` (where it stands · bugs ·
+test+connect finds · start-here) and the item's `work/index.md`
+row — they are the next session's memory. Cross-run
 decisions append to the item's `comments.md`. Resume: check `work/`
 for a matching item before starting; trust its files over
 recollection. `work/` is gitignored, never committed — setup step 1,

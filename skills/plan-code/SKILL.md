@@ -285,7 +285,10 @@ writes item `manifest.md`, each run adds `runs/NN-plan-code/`
 (manifest + `plan.md` + report), and the item-level `plan.md`
 pointer is updated to the newest run. Each run ends by
 appending its line (dir, date, verdict) to the item manifest's run
-index — a drifting index is how runs get lost. Resume: check `work/`
+index — a drifting index is how runs get lost — and, before
+`report.md`, updating `context.md` (where it stands · bugs ·
+test+connect finds · start-here) and the item's `work/index.md`
+row — they are the next session's memory. Resume: check `work/`
 for a matching item; trust its files over recollection.
 
 ## The close — the message is the deliverable

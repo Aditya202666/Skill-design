@@ -122,6 +122,17 @@ design (see REPORT.md).
   generate-don't-post; reviewer right-base + comment gate;
   plan-code verify-on-right-base; debugger-deep
   reproduce-on-right-base.
+- session-continuity iter (this commit): context-layer — living
+  `context.md` per item (ask, where-it-stands, bugs, MR rollup,
+  test&connect with "already documented → pointer / found this
+  session → inline", given/inputs, start-here; every run updates
+  before close) + `work/index.md` entry point + `_shared/`
+  fixed-name cross-item files (db-connections, environments,
+  test-recipes, repo-quirks; new topic = ruling) + append-vs-
+  curated file-class rule (NN collision check). Mirror clause in
+  11 run-creating skills; exempt: mr-description, test-steps,
+  plan-researcher, novel-*, genral, council, scout, ponytail.
+  unbenched.
 
 ## Working conventions
 

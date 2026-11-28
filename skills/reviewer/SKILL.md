@@ -216,7 +216,10 @@ source, links, scope — document before changes). Each run adds
 delta + assumptions), `hunt-table.md` when hunts exceed response size,
 `report.md` LAST (findings per `output.md` + verdict + not-checked);
 each run ends by appending its line (dir, date, verdict) to the item
-manifest's run index — a drifting index is how runs get lost.
+manifest's run index — a drifting index is how runs get lost — and,
+before `report.md`, updating `context.md` (where it stands · bugs ·
+test+connect finds · start-here) and the item's `work/index.md`
+row — they are the next session's memory.
 Human comments and cross-run decisions append to the item's
 `comments.md`. Resume: check `work/` for a matching item before
 starting; trust its files over recollection. Repos may gitignore or

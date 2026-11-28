@@ -15,37 +15,51 @@ Scope: `reviewer`, `coder`, `debugger-survey`, `debugger-deep`,
 `mr-description` and `test-steps` stay response-only but drop their
 output under `mrs/<slug>/` when an item dir exists (per-MR
 deliverables — latest overwrites). `ponytail` is a mode overlay,
-exempt. `genral` is a bench arm, exempt.
+exempt. `genral` is a bench arm, exempt. The `context.md`/`index.md`
+update duty belongs to run-creating skills only — response-only
+drops and exempt skills don't carry it.
 
 ## Layout
 
 ```
-<workspace>/work/<item>/
-  manifest.md        ← the unit of work: ask, ticket, source, scope —
+<workspace>/work/
+  index.md           ← item table + `_shared/` file list — the entry
+                       point a new session opens first
+  _shared/           ← cross-item knowledge that outlived its item —
+                       fixed name set, created on demand
+    db-connections.md
+    environments.md
+    test-recipes.md
+    repo-quirks.md
+  <item>/            ← one dir per unit of work
+    manifest.md      ← the unit of work: ask, ticket, source, scope —
                        written ONCE, by the first run
-  comments.md        ← append-only: human review comments, decisions,
+    context.md       ← living orientation file — written by the first
+                       run, updated by EVERY run before it closes; a
+                       cold session reads this first
+    comments.md      ← append-only: human review comments, decisions,
                        replies, cross-run notes
-  plan.md            ← pointer only: "latest → runs/NN-plan-*/plan.md"
-  mrs.md             ← ledger of every MR this item raised — one
+    plan.md          ← pointer only: "latest → runs/NN-plan-*/plan.md"
+    mrs.md           ← ledger of every MR this item raised — one
                        row per MR, appended at raise time, updated
                        on every status check
-  mrs/
-    <slug>/          ← one dir per MR — slug = `mr-318` when the
+    mrs/
+      <slug>/        ← one dir per MR — slug = `mr-318` when the
                        id is known, else the branch slug
-      mr-description.md
-      test-steps.md
-  runs/
-    01-coder/
-      manifest.md    ← slim: this run's scope delta + assumptions
-      report.md      ← verdict + skill-native report
-    02-plan-code/
-      manifest.md
-      plan.md        ← this run's plan — never overwritten
-      report.md
-    03-reviewer/     ← re-review after fixes: same item, next number
-      manifest.md
-      hunt-table.md
-      report.md
+        mr-description.md
+        test-steps.md
+    runs/
+      01-coder/
+        manifest.md  ← slim: this run's scope delta + assumptions
+        report.md    ← verdict + skill-native report
+      02-plan-code/
+        manifest.md
+        plan.md      ← this run's plan — never overwritten
+        report.md
+      03-reviewer/   ← re-review after fixes: same item, next number
+        manifest.md
+        hunt-table.md
+        report.md
 ```
 
 - `<item>` = the durable external id first — `mr-1234`, `issue-89`,
@@ -106,6 +120,11 @@ Every run, in this order:
    cut the branch from `origin/beta` — or `origin/master` when the
    fix is domain-scoped or the ask names master (see "Git & MR
    workflow" below). Never branch from local HEAD.
+5. **Read `work/index.md` + the item's `context.md` before
+   starting.** They are the previous sessions' memory — where the
+   item stands, which shared files exist, what was already
+   fumbled into. Skipping them is how sessions re-discover what
+   a prior session already wrote down.
 
 ## Git & MR workflow — the base is part of the change
 
@@ -235,6 +254,93 @@ every rule-4 check — a stale row is a stated risk, not a hidden one.
 The file exists once the item has raised ≥1 MR; before that, no
 file.
 
+## context.md — the orientation file, item level
+
+```markdown
+# Context — <item>
+_Living file — written by the first run, updated by every run
+before it closes. Latest state wins; history lives in runs/ and
+comments.md._
+
+## The ask
+<1-2 lines + ticket numbers/links — ENGG-3306 (+bug ENGG-3307)>
+
+## Where it stands
+<2-4 lines: current state · blocked on · next action>
+
+## Bugs & findings
+| # | bug/finding | where | state | evidence |
+<aggregated across runs — run reports stay the detail layer>
+
+## MRs — ledger: mrs.md
+<one-line rollup: !318 open→beta · !321 merged→master>
+
+## Test & connect — the fumbling, written down
+Already documented (point, don't copy):
+- <repo path + section — e.g. ../e2e-tests/COVERAGE.md suite X>
+Found this session:
+- <connection names/env vars (never secrets), the repro query,
+  seed/setup commands, the quirk that cost an hour>
+
+## Given / inputs
+<files, creds LOCATIONS (never values), constraints, decisions
+handed over mid-ticket>
+
+## Start here
+<3 bullets for a cold session — last run + verdict, the next
+action, the one thing it must not redo>
+```
+
+Rules:
+
+- **Every run's second-last act** — before writing `report.md`,
+  update `context.md` (where-it-stands, new bugs, new
+  test+connect finds, start-here). Written by the first run;
+  latest state wins.
+- **Pointer-first** — info already documented (repo docs,
+  COVERAGE.md, `_shared/` files) gets cited path+section, never
+  copied. Big state stays put; the file carries pins.
+- **No secrets inline** — locations and names only
+  ("creds in ~/.env.beta"), never values.
+- **No double bookkeeping** — `mrs.md` stays the MR ledger of
+  record (context.md carries a rollup line); the run index stays
+  in `manifest.md` (context.md points).
+- **Graduation** — a test/connect find that outlives the item →
+  promoted into `_shared/<topic>.md` (fixed name set below; a new
+  topic gets a ruling), or repo docs when team-facing; the
+  promotion is noted in context.md.
+
+## work/index.md + `_shared/` — the root layer
+
+```markdown
+# work/ index — the entry point
+| item | ticket | state | last run | open thread |
+| engg-9999 | ENGG-9999 | MR open | 07-coder | waiting review |
+
+## _shared/ — cross-item knowledge
+- db-connections.md — envs, hosts, creds locations (never values)
+- environments.md — beta/prod shapes, how to reach them
+- test-recipes.md — repro commands, seeds that outlived an item
+- repo-quirks.md — env vars, submodule traps, footguns
+```
+
+Every run updates its item's row at close (same last-act
+discipline as the run-index append). The index is read at session
+start to route: which item, what state, which shared file to
+load. `_shared/` files are created on demand from the fixed name
+set — a fifth topic needs a ruling noted in the item's
+`comments.md`, not an invented filename.
+
+## Append-only vs curated — concurrent tabs
+
+Two sessions can hold the same item. **Append-only** files —
+`comments.md`, `mrs.md` rows, `runs/NN/` dirs — are
+collision-safe; **curated** files — `context.md`, `index.md`,
+`plan.md` — are last-writer-wins rollups. Facts live in
+append-only files; the curated ones carry rollups, so a clobber
+loses a pointer, not a fact. Before picking `NN`, `ls runs/` —
+two tabs must not claim the same number.
+
 ## Working files — per skill, inside the run dir
 
 | Skill | Working artifact(s) |
@@ -249,6 +355,7 @@ file.
 | test-steps | `mrs/<slug>/test-steps.md` — one per MR, latest run overwrites |
 | plan-* | `runs/NN-plan-*/plan.md` — never overwritten; item-level `plan.md` is a pointer to the latest |
 | any skill that raises an MR | `mrs.md` row at raise time + `mrs/<slug>/` for its artifacts |
+| every run | `context.md` update + `index.md` row — written before `report.md` |
 | explain | `ledger.md` (coverage ledger) + `report.md` — archive copy of the chat-native report; the item-level `plan.md`-style pointer is not used, the run dir IS the artifact |
 
 The pointer file is two lines — the canonical name stays discoverable
@@ -352,10 +459,12 @@ verification, not deliverables.
 ## Resume rule
 
 Before starting, check `work/` for an item matching this ticket/MR/
-task — same source or links. Found: join it — create the next
-`NN-<skill>` run dir, and trust its manifest + working files over
-recollection (same rule as the executor ledger). Not found: the first
-run creates the item dir and item manifest.
+task — same source or links. Found: join it — read `context.md`
+first (the orientation surface: where it stands, bugs, how to
+connect/test), then create the next `NN-<skill>` run dir, and
+trust its manifest + working files over recollection (same rule as
+the executor ledger). Not found: the first run creates the item
+dir, item manifest, and `context.md`.
 
 ## What this is NOT
 
