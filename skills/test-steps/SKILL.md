@@ -65,3 +65,9 @@ presenting message.
 4. If a changed path cannot be verified at the chosen tech level, say so in one line under the section (e.g., "Cannot verify at level 2: cache invalidation needs a Redis write — requires level 3") instead of silently omitting coverage.
 5. The message presenting the section is the deliverable's cover — it reads for the requester who wasn't watching: what the change does in plain terms, what was produced (settings used, N checks), what can't be verified at the chosen level and who can, and what's left for the reader. A reader outside the team can follow it — and could hand it to a tester without adding explanation. Whatever the change touches outside the diff (a queue, a config key, another service) gets a bounded one-line explanation or a named assumption — never a bare name the reader must resolve. Bullet points; every file/code reference is a link to the file, not a path to hunt for.
 6. Never mention, attribute, or reference AI, Devin, or any AI tool in generated text. The output should read as if written by a human engineer.
+
+## Boundary
+
+- **`tester`** owns authored test artifacts — runnable specs and
+  suites. This skill writes instructions a human follows; it never
+  authors test code.

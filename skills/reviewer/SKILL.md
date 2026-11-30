@@ -208,6 +208,9 @@ capped; mechanism and fix direction each; the hunts table; mandatory
 - [ ] Literal signatures: a finding named by a literal value (hardcoded
       secret, magic constant/string) — the sibling sweep greps the
       literal itself and its identifier for every copy
+- [ ] Coverage blind-spot: which working use cases have no test that
+      would catch their death — named in the report and handed to
+      `tester`, never implied covered
 - [ ] Survey map written: every ripple zone swept with an artifact or
       skipped with a reason — the coverage ledger is honest, not empty
 - [ ] Repo signals run or disarmed with reason (tests, typecheck, lint,
@@ -293,6 +296,9 @@ failure, not length.
 - **`executor-reconciler`** owns spec coverage — a clean verdict says the
   artifact has no defects; whether it covers what was asked is a
   different axis (`executor-reconciler`).
+- **`tester`** owns authored test artifacts — reviewer names the
+  coverage blind spots; tester writes the specs that fill them.
+  This skill never writes tests.
 
 ## Files
 

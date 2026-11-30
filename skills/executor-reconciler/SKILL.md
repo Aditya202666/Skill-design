@@ -171,3 +171,6 @@ file — thin is the failure, not length.
   intended behavior escalates there.
 - **`coder`** owns line correctness — code obligations defer to its
   evidence bar.
+- **`tester`** owns authored test artifacts — a "covered by test"
+  obligation's evidence is a tester run's kill ledger or a suite
+  entry that exists and kills; "code works" doesn't tick it.

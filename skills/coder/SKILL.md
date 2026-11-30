@@ -296,7 +296,10 @@ the `shortcut:` marker (folded from ponytail).
   issues you found; don't fix them silently.
 - **The commit contains only the change** — before committing,
   enumerate the staged set (`git status`): work already staged that
-  isn't yours is named, not swept into your commit.
+  isn't yours is named, not swept into your commit. Test artifacts
+  never ship in a service-repo MR — persistent coverage routes to
+  `tester` (the e2e-tests repo); scratch tests stay in gitignored
+  `tests/`.
 - **Destructive actions are reported, not buried** — every delete,
   overwrite, force-op, or write to shared/prod state the run
   performed is named in the report with what confirmed it and its
@@ -477,5 +480,8 @@ file — thin is the failure, not length.
 - **Spec coverage**: `executor`/`executor-reconciler` own the obligation
   ledger — this skill proves the lines are right; they prove the ask
   was covered and audited.
+- **Test authorship**: `tester` owns designed test artifacts — e2e
+  specs and authored suites. This skill's probes and scratch tests
+  are verification, not deliverables.
 - **MR text claims**: `mr-description` owns the description's
   evidence bar.

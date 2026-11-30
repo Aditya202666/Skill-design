@@ -79,6 +79,12 @@ visibly skipped obligation is a finding.
 - **Rulings** get their own section: every ambiguity, deviation, or
   spec defect → `Ruling: <what> — <why> — <cost if wrong>`. Deviating
   without a ledgered ruling is a decision made in secret.
+- **"Covered by a test" obligations tick on test evidence.** A spec
+  obligation phrased as coverage — "add a test", "covered by a
+  spec", "regression test for X" — gets its evidence from authored
+  test artifacts (a `tester` run or a suite entry that exists and
+  kills) — "the code exists and works" does not tick a test
+  obligation; the row stays `open` with an owner.
 - **Ask before you split or assume.** A material fact the repo can't
   settle — prod state, deployed config, intended behavior — the
   requester may know: ask in chat; an answer is evidence. `assumed`
@@ -339,5 +345,7 @@ failure, not length.
 - **`plan`** (when built) owns real decomposition — executor only
   extracts obligations; an un-ledgerable spec goes upstream, not
   into a self-made plan.
+- **`tester`** owns authored test artifacts — a "covered by test"
+  obligation's evidence comes from a tester run, not this skill.
 - **`mr-description`, `test-steps`** unchanged — this skill ends
   where claims and human instructions begin.

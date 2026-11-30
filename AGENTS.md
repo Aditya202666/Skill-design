@@ -20,6 +20,7 @@ This is where skills are designed, versioned, benchmarked, and iterated.
 | `plan-researcher` | `~/.config/devin/skills/plan-researcher/` | `skills/plan-researcher/` | Deep research → shared corpus at `~/.config/devin/research/` |
 | `mr-description` | `~/.config/devin/skills/mr-description/` | `skills/mr-description/` | MR/PR description evidence bar |
 | `test-steps` | `~/.config/devin/skills/test-steps/` | `skills/test-steps/` | How-to-test generation |
+| `tester` | `~/.config/devin/skills/tester/` | `skills/tester/` | The fearful tester — test authorship, named kills + seen-red; committed artifact = e2e-tests only |
 | `genral` | `~/.config/devin/skills/genral/` | `skills/genral/` | Baseline general-review arm |
 | `scout` | `~/.config/devin/skills/scout/` | `skills/scout/` | Evaluative screening — "which X" → criteria×candidates evidence matrix |
 | `council` | `~/.config/devin/skills/council/` | `skills/council/` | High-stakes decision structure — intake, briefs, seats, chaired verdict + journal |
@@ -185,6 +186,21 @@ design (see REPORT.md).
   downstream (slice 2); mirrors priced (coder commit-gate,
   reviewer blind-spot handoff, executor test-obligation row).
   unbenched — plan, not yet a skill.
+- tester built (this commit): `tester/SKILL.md` shipped per run-01
+  plan — fearful-tester stance (assume errors exist; Myers confirm-
+  bias trap as named failure mode), Iron Law "no test without a
+  named kill and a seen-red run", T0–T5 (at-risk list →
+  COVERAGE.md routing incl. ⚠️/⏸️/❌ states → corpus-driven case
+  matrix → house-style authoring → green+red proof → coverage-vs-
+  use-cases report), verified-kill/unverified-oracle labels, e2e
+  conventions read-at-run-time (helpers.ts, peers.js fault sinks,
+  seed/, coverage.mjs regen). Guards: tests never in service MR,
+  local-only harness, ask rung. Mirrors: coder done-gate (tests
+  never ship service MRs + tester boundary), reviewer operative
+  blind-spot handoff + boundary, executor covered-by-test
+  obligation row + boundary, test-steps + reconciler boundary
+  rows, AGENTS table. unbenched — routing + kill-check fixtures
+  still owed per the plan.
 
 ## Working conventions
 
