@@ -167,6 +167,24 @@ design (see REPORT.md).
   assumption-register + anti-rat + red-flag rows. reconciler:
   prohibition rows = break-attempts (clean read caps at `traced`),
   ask-before-assume in grading + register + anti-rat. unbenched.
+- tester-skill plan + canon (this commit): plan-skill run 01 —
+  verdict ship thin `tester` (test authorship is the unowned
+  surface; committed artifact = e2e-tests only, in-repo tests =
+  scratch). New corpus domain `testing/test-design.md` — Myers
+  inverted goal + confirm-bias trap, Whittaker fault model (4
+  capabilities + environment-as-user), mutation/kill discipline +
+  coverage-as-negative-indicator, Beck seen-red, partitions +
+  boundaries, property-oracle patterns, Bach charters, level
+  selection, smells, suite-vs-use-case audit. Design: T0–T5 flow
+  (orient at-risk list → COVERAGE.md routing → case matrix →
+  author → prove seen-red → coverage-vs-use-cases report), Iron
+  Law "no test without a named kill and a seen-red run", guards
+  (tests never in service MR, local-only harness, ask rung).
+  Bench: seeded-bug kill check + stub e2e tree + routing fixture;
+  flip condition = coder-as-is ties → skill dies. Build is
+  downstream (slice 2); mirrors priced (coder commit-gate,
+  reviewer blind-spot handoff, executor test-obligation row).
+  unbenched — plan, not yet a skill.
 
 ## Working conventions
 
