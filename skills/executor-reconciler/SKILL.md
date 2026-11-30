@@ -48,7 +48,13 @@ Every stated requirement ends as `met·<grade>` or
    are not `met` — they need an owner + named check or they're gaps.
    Letter vs intent: every row `met` while the spec's stated
    *outcome* still fails is a named gap, not coverage — the
-   artifact's edge is not the outcome's edge.
+   artifact's edge is not the outcome's edge. Prohibition rows get
+   break-attempts where constructible: a "must NOT" verified by
+   reading the artifact unchanged is `traced` at best — the
+   violating input is the check. And `assumed` is the last resort:
+   a material fact the requester can settle — prod state, intended
+   behavior — gets asked during the audit, not ledgered unasked; an
+   unasked `assumed` on a requester-knowable fact is a finding.
 5. **Report the gap list + verdict** — `complete` /
    `mostly complete (named gaps)` / `partially complete` /
    `not complete` / `unable to verify`. Gaps carry reason + owner;
@@ -57,8 +63,8 @@ Every stated requirement ends as `met·<grade>` or
    **Assumption register + cap:** the report carries one "Assumed /
    not probed" table — claim · why unprobed · owner · check; a
    `reasoned`/`assumed` on a material claim while a probe was
-   reachable is a finding, and no `complete` verdict ships while a
-   load-bearing claim sits unprobed.
+   reachable — or the requester askable — is a finding, and no
+   `complete` verdict ships while a load-bearing claim sits unprobed.
 
 ## What counts as evidence — by domain
 
@@ -82,6 +88,8 @@ source, ran the query — not "ran a command."
 | "It looks complete" | Looking complete is the thing being audited. Map it or gap it. |
 | "Close enough" | `mostly complete` is a legal verdict — say it, don't round up. |
 | "The gap is minor" | Minor gaps still get named with an owner — that's the deliverable. |
+| "The prohibition looks held" | A clean read isn't a check — construct the violating input, or the row isn't `met`. |
+| "Prod can't be checked" | The requester may know — ask. `assumed` is for what nobody reachable can answer. |
 
 ## Run artifacts
 

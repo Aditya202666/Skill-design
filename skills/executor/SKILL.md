@@ -67,10 +67,24 @@ visibly skipped obligation is a finding.
   this session) — or `gap·<reason>` with an owner. `reasoned` and
   `assumed` are not `met`: they need an owner + named check, else the
   row is a gap. Requirements discovered mid-work get `derived:` rows —
-  added explicitly, never silently absorbed.
+  added explicitly, never silently absorbed. `met` on a
+  behavior-preservation or prohibition row means a break-attempt
+  survived — the input that would break it was run or traced, not
+  just the artifact read clean.
+- **Plans carrying break-risk lists carry derived rows.** When the
+  spec is a plan whose slices name break-risk entries or at-risk use
+  cases (plan-code S6), each entry becomes a `derived:` row —
+  "break-attempt on <use case>: fired correctly / can't occur" — a
+  plan's named risks are its own obligations.
 - **Rulings** get their own section: every ambiguity, deviation, or
   spec defect → `Ruling: <what> — <why> — <cost if wrong>`. Deviating
   without a ledgered ruling is a decision made in secret.
+- **Ask before you split or assume.** A material fact the repo can't
+  settle — prod state, deployed config, intended behavior — the
+  requester may know: ask in chat; an answer is evidence. `assumed`
+  is for what nobody reachable can answer, not the default for what
+  wasn't asked. (Facts get asked — judgment calls the spec left open
+  are still ruled, not asked; the four-stop list below is unchanged.)
 - **Verification out of reach splits the obligation.** When a row's
   check lives outside the run's reach — a downstream reader's
   tolerance for the new value, a prod-only state — the row splits:
@@ -153,8 +167,10 @@ Both directions, in writing:
 - **Artifact → obligation.** Every produced unit/section/feature
   traces to a row — orphans are scope-creep findings, named not
   silently kept.
-- **Prohibitions checked** — each "must NOT" row verified against
-  the artifact, not assumed.
+- **Prohibitions checked by attempting to break them** — each "must
+  NOT" row gets the input or condition that would violate it, run or
+  traced — a prohibition verified by reading the artifact clean is
+  unchecked, not `met`.
 - **Verdict** on the honest scale: `complete` /
   `mostly complete (named gaps)` / `partially complete` /
   `not complete` / `unable to verify`. Material assumptions cap it:
@@ -162,8 +178,8 @@ Both directions, in writing:
 - **Assumption register.** The report carries one "Assumed / not
   probed" table — claim · why it wasn't probed · owner · the check
   that would settle it. `reasoned`/`assumed` on a material claim
-  while a probe was reachable is a finding against the run, not a
-  grade.
+  while a probe was reachable — or the requester askable — is a
+  finding against the run, not a grade.
 - **Final message** carries the exhaustive Rulings and Gaps lists —
   the only place decisions taken on the requester's behalf reach
   them.
@@ -203,7 +219,8 @@ source, ran the query, rendered the page — not "ran a command."
 | "I said it in the report" | Disclosure isn't a ruling — the decision, the why, and the cost-if-wrong must be ledgered. |
 | "It's implied" | Implied requirements are `derived:` rows — add them, don't absorb them. |
 | "The spec said allow it" | Allow *what, for whom*? Every admission gets a boundary row — the variants and subjects the spec didn't name keep their old rejection. |
-| "The unknown isn't checkable" | Then the safe variant ships and the widening check stays `open` with an owner — an unreachable check splits the row, it doesn't dissolve it. |
+| "The unknown isn't checkable" | Not by you — the requester may know: ask first. What nobody reachable can answer splits the row — safe variant ships, widening check stays `open` with an owner; it doesn't dissolve. |
+| "The prohibition looks held" | Reading the artifact clean isn't checking it — construct the violating input. A prohibition gets a break-attempt or it's `open`. |
 | "Almost done" | `open` rows are open. The verdict is a reconciliation, not a feeling. |
 | "The plan covered it" | The plan is the spec's argument, not the spec. Reconcile against the spec. |
 | "I'll mention the gap in the summary" | A gap named in prose but not ledgered is a hidden gap. |
@@ -221,6 +238,8 @@ source, ran the query, rendered the page — not "ran a command."
 - A choice the spec left open, made silently — no `Ruling:` line
 - Reconciling against your memory of the spec instead of the spec
 - A `complete` verdict on a spec that never passed the sanity gate
+- A prohibition row `met` on a clean read — no break-attempt run
+- An `assumed` row on a fact the requester could have been asked
 
 ## Evidence grades — shared vocabulary
 

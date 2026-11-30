@@ -159,6 +159,14 @@ design (see REPORT.md).
   sections + anti-rat + red-flag rows. Driver: live-run complaint —
   all three proved-safe instead of hunting where it breaks, and
   ledgered prod assumptions instead of asking. unbenched.
+- falsification-stance mirrors (this commit): executor + reconciler
+  get the twin clauses — executor: `met` on preservation/prohibition
+  rows = break-attempt survived; plans' S6 break-risk entries become
+  `derived:` ledger rows; ask-before-split bullet (facts asked,
+  rulings still ruled); prohibitions checked by violating input;
+  assumption-register + anti-rat + red-flag rows. reconciler:
+  prohibition rows = break-attempts (clean read caps at `traced`),
+  ask-before-assume in grading + register + anti-rat. unbenched.
 
 ## Working conventions
 
