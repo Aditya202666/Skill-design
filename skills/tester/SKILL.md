@@ -59,6 +59,16 @@ construction — throwaway Docker datastores, fake peers, egress
 blocked; never beta/prod, `.env` files refused. Those fences are
 inherited, not re-derived — read them from the repo, follow them.
 
+**Any datastore a test touches is a throwaway Docker container** —
+everywhere, not just in e2e. Suites ship their own
+`docker-compose.yml`; a scratch suite spins one up (or uses the
+repo's own test-infra pattern where one exists). A real instance —
+beta, prod, or even a shared dev DB — is never a test dependency:
+tests must be runnable repeatedly, in any order, by anyone, without
+asking permission or risking shared state. Fresh containers per run
+is what makes "seen-red" and re-runs trustworthy — state that
+survives between runs makes results untraceable.
+
 ## The flow — T0 through T5
 
 ### T0 · ORIENT — what could this break?
@@ -129,7 +139,10 @@ Conventions are read at run time, never embedded:
   on what really happened — DB rows, peer sinks, emitted messages —
   not just the response. Unhandled peer calls must 404: a new
   dependency should surface, never pass silently.
-- **Scratch suite**: the repo's own framework and helper style.
+- **Scratch suite**: the repo's own framework and helper style; its
+  datastore deps come from throwaway Docker — the repo's
+  compose/test-infra pattern where one exists, a minimal
+  `docker-compose.yml` under `tests/` where it doesn't.
 
 ### T4 · PROVE — seen green AND seen red
 
@@ -176,6 +189,8 @@ note it in the report so COVERAGE.md stays true.
 - Asserting on the response while the outcome lives downstream
   (the repo edge is not the outcome edge)
 - A test file staged for a service-repo commit
+- A test wired to a real or shared instance — beta, prod, a dev DB —
+  instead of throwaway Docker
 - A spec that mocks what it's supposed to test — the stub's
   guarantee asserted as the system's behavior
 - Duplicating a suite that exists — COVERAGE.md unread
