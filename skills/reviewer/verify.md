@@ -53,7 +53,11 @@ reachable (vendored source, `@types`, installed package, a live URL
 in-repo, a runnable probe). An open doubt that costs one probe is an
 unfinished check, not an assumption to note: run it, or flag it as a
 finding. `assumed` rows must carry an owner and a named check — an
-un-owned assumption is a finding.
+un-owned assumption is a finding. And `assumed` is the last resort,
+not the first: a material fact the requester can settle — prod values,
+deployed config, intended behavior, external callers — gets asked in
+chat during the run. Asking is a check; an unasked `assumed` on a
+requester-knowable fact is a finding.
 
 Any clearance below `traced` is listed, not claimed. A review whose
 clearances are mostly `reasoned`/`assumed` has a systematically

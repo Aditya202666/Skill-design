@@ -142,6 +142,23 @@ design (see REPORT.md).
   artifacts ship); `_shared/` files → index.md sections that
   split on demand (~50 lines). Item files 5→1, run files 2→1.
   unbenched.
+- falsification-stance iter (this commit): the verify→falsify flip +
+  the ask rung. coder: Iron Law gains "verification = attempted
+  falsification", new check 5b (at-risk use-case list — every workflow
+  that works today gets a constructed break-attempt, not a demo),
+  check 6 becomes probe→ask→assume (requester-knowable prod facts are
+  asked in chat; `assumed` is last resort, an answer grades executed),
+  done-gate + anti-rat + red-flag rows. reviewer: standing rules 8
+  (ask before assume) + 9 (verify by attempting to break — a zone with
+  no break-attempt is unfinished), Pass 2c at-risk use-case list as
+  the review's spine, operative items; hunts.md S-0 produces the
+  at-risk list, B-1 "verify" defined as break-attempt; verify.md
+  unasked-assumed = finding. plan-code: S4/S7 ask-before-assume
+  bullet, S6 per-slice break-risk list (executor/coder's downstream
+  break targets; none named = unexamined or say-why), artifact
+  sections + anti-rat + red-flag rows. Driver: live-run complaint —
+  all three proved-safe instead of hunting where it breaks, and
+  ledgered prod assumptions instead of asking. unbenched.
 
 ## Working conventions
 

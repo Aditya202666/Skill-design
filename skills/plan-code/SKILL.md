@@ -125,6 +125,14 @@ BEFORE planning.
   are findings and become the plan's real target: an
   under-delivering feature is the spec the new work must close,
   not context to accommodate.
+- **S4/S7 — ask before you assume.** A fact material to the plan that
+  the repo can't settle — prod state, deployed config, whether a
+  behavior is intended, a constraint the ticket doesn't state — is a
+  question for the requester, asked in the run. The requester is a
+  reachable source: an answer grades `executed`; an `assumed` row is
+  for what nobody reachable can answer, not the default for what
+  wasn't asked. The no-over-asking bar still stands — ask only what
+  is material AND unprobeable; rulings cover the rest, ledgered.
 - **S5 — diverge before you converge.** Enumerate the option space
   first: the meaningfully different shapes the solution could take
   (≥3, or "only N real options exist — here's why"). Compare them on
@@ -161,6 +169,12 @@ BEFORE planning.
   is a finding named in the plan, not a silent omission. One plan
   covers the whole ask unless explicitly sliced for size; a delta on
   an approved plan restates only what changed and says so.
+  **Every slice names what it risks breaking** — the existing use
+  cases and behaviors its changes could regress, drawn from the
+  callers census and the incumbent audit. This break-risk list is
+  executor/coder's verification target downstream: they attempt to
+  break each entry. A slice with no break-risk named either touches
+  nothing that works — say why — or wasn't examined.
   **Every slice names its revert path.** An irreversible step inside
   a slice — a destructive migration, a data rewrite, a write to a
   shared/prod system — is named + gated in the plan, never buried in
@@ -215,8 +229,8 @@ findings reshaping scope · options (space enumerated ·
 best-known-world anchor named · shared-criteria
 comparison · chosen + rejected-with-why · chosen's weaknesses · flip
 condition) · requirement→slice coverage map (unmapped = finding) ·
-slices (done-evidence each + integration points + revert path per
-slice, irreversible steps named + gated) · scope fence
+slices (done-evidence each + integration points + break-risk list +
+revert path per slice, irreversible steps named + gated) · scope fence
 (files/scope in AND out — incl. the data, systems, and environments
 the plan must not touch) · unknowns (owner + question each) ·
 assumption register (claim · why unprobed · owner · check) ·
@@ -243,6 +257,8 @@ clean-hands claim: no repo files modified outside `work/` + the
 | "Two options is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real option + one strawman fails S5. |
 | "The chosen option doesn't need a weakness list" | Hiding the pick's cost sells the plan instead of checking it. State it — with the flip condition. |
 | "I'll just ask the user everything" | Ask only what you can't verify or rule — rulings cover the rest, ledgered. |
+| "Prod probably behaves like the code says" | "Probably" about prod is an unasked question — the requester is a reachable source; ask before you ledger `assumed`. |
+| "The plan proves the design works" | The plan's job includes naming where it can break — a slice with no break-risk list wasn't examined. |
 | "The user's go-ahead means implement" | A go-ahead starts an executor/coder run. A plan run never edits the repo. |
 | "The clean rewrite is simpler" | A big-bang cutover can't be half-reverted — expand→migrate→contract exists; the smallest blast-radius option is the default pick. |
 | "Nothing calls this anyway" | You counted *local* callers — exported/published contracts have consumers grep can't see; the preserving shape is the default. |
@@ -263,6 +279,10 @@ clean-hands claim: no repo files modified outside `work/` + the
 - Needed knowledge absent from corpus with no gap logged and no ask made
 - Slices that can't be verified independently, or only horizontal (all-DB-then-all-API)
 - A slice containing an irreversible step with no named gate or revert path
+- A slice with no break-risk named — either it touches nothing working
+  (say why) or it wasn't examined
+- A load-bearing `assumed` on a fact one question to the requester
+  would settle — asking is the check
 - Options compared with blast radius / reversibility absent from the criteria
 
 ## Run artifacts

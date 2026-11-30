@@ -23,9 +23,14 @@ The substrate every other hunt reads. Before hunting, map:
   marked for actual reads in S-2.
 - **Load assumption**: one user running a script, or many processes at once?
   Find it in README/deploy config; state which you assumed.
+- **At-risk use cases**: the workflows that work today — read from entry
+  points, callers, README/routes — each a contract the change must
+  preserve. Pass 3 gives every one a break-attempt: an input or
+  condition built to make it fail, not a read that ends "looks fine".
 
-Produces: the map + the conditions list. On repos too big to read: a hotspot
-map (deep where a mistake costs most) + a written list of what wasn't read.
+Produces: the map + the conditions list + the at-risk use-case list. On
+repos too big to read: a hotspot map (deep where a mistake costs most) +
+a written list of what wasn't read.
 
 ## P-1 — Parity table (arms on any replaced/modified path)
 
@@ -236,7 +241,9 @@ Then verify at least one out-of-scope neighbor: the resource the routing
 condition excludes, the sibling caller, the other platform. The gate's
 `OR`/`AND` is where regressions sneak through. For shared helpers: the
 contract is the *callers census* — a fix for caller A is a change for every
-caller.
+caller. "Verify" means a break-attempt, not a read: construct the input
+that would break the preserved behavior and walk it through — a use
+case only read and called fine is unchecked, not confirmed.
 
 ## B-2 — Purpose check / second signal (always armed)
 

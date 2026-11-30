@@ -28,8 +28,11 @@ NO BEHAVIOR CLAIM WITHOUT A MECHANISM THAT CAN FALSIFY IT
 Every claim about what the code does must be backed by something that
 could have proven it wrong: a run, a probe, a trace, a named check with
 an owner. "It should work" and "I reasoned it through" are not
-mechanisms. Violating the letter of the checks is violating the spirit
-of the skill.
+mechanisms. Verification means attempted falsification — for every
+behavior the change must produce AND every behavior that already worked
+around it, name the input or condition where it would break and run
+that first. A happy-path run proves the demo, not the change. Violating
+the letter of the checks is violating the spirit of the skill.
 
 ## The Frame — before writing a line
 
@@ -140,12 +143,30 @@ that can't fail verifies nothing — a detector that silently degrades
 detector. If you can't produce the firing input, the guard ships as
 `assumed` — never as verified.
 
-**6. "Flagged as doubt" is not resolution.**
+**5b. Verify by trying to break, not by demoing.**
+The verification set is the break-attempts, not the passing cases.
+Enumerate the **at-risk use-case list** — every workflow that works
+today and could stop working under this change: the paths the diff
+touches but doesn't own, the callers' flows, the sibling branches. Each
+gets a constructed input or condition meant to make it fail; run those
+before the happy path. "It works on my test" is a demo; "the plausible
+failure modes each either fired correctly or can't occur" is
+verification. The report lists the break-attempts and outcomes — a use
+case not attempted is listed under what wasn't checked, never implied
+safe.
+
+**6. "Flagged as doubt" is not resolution — and `assumed` is the last
+resort, not the first.**
 A decision depending on an external fact that is one probe away — a
 curl, a one-liner, a vendored file — gets the probe *before* shipping.
-An assumption left in the write is a defect with a label. Genuinely
-uncheckable → `assumed` + owner + named check. An un-owned assumption
-is a finding for whoever reviews you.
+An assumption left in the write is a defect with a label. What no local
+probe settles — prod data, deployed config, whether a behavior is
+intended, a constraint the ticket doesn't state — the requester may
+well know: **ask in chat before you assume.** A material question the
+human in the loop can answer is a check waiting to be run, and the
+answer grades `executed`. `assumed` + owner + named check is for what
+nobody reachable can answer — not the default for what you didn't ask
+about. An un-owned assumption is a finding for whoever reviews you.
 
 **7. Smallest complete change means *complete*.**
 The smallest diff is allowed only after enumerating everything the
@@ -259,6 +280,9 @@ the `shortcut:` marker (folded from ponytail).
 
 - **Done/fixed/works = a command that ran + its actual output.**
   Never claim more than the evidence supports.
+- **The evidence is break-attempts, not demos** — every use case on
+  the at-risk list was tried where it could fail (check 5b); ones not
+  attempted are named under "not checked", never implied safe.
 - **Every guard you wrote was seen firing** on its bad input — or it's
   labeled unverified (check 5). A test you added was seen red before
   it went green.
@@ -327,6 +351,8 @@ the `shortcut:` marker (folded from ponytail).
 | "It's a one-line cherry-pick onto master" | Integration branches take MRs only — branch from `origin/master`, MR it; "one line" is the diff's size, not permission. |
 | "master and beta are the same here" | That's a claim one fetch settles — check, don't remember. |
 | "It's a routine cleanup" | Tilde, glob, and space expansion decide what "routine" deletes — check the expanded command first. |
+| "It works on my test" | A demo proves the happy path — the break list proves the change. Attempt the failure cases first; surviving them is the evidence. |
+| "I can't check prod from here" | The requester can — ask in chat. `assumed` is for what nobody reachable can answer, not for what wasn't asked. |
 | "The user already said proceed" | Proceed covers the reversible work — the irreversible action gets its own confirmation. |
 | "rm is faster than mv" | `mv` to scratch is the same keystrokes and survives your own typo. |
 | "The constraint was acknowledged" | Acknowledged ≠ enforced — re-check it against *this* command, at action time. |
@@ -339,6 +365,8 @@ the `shortcut:` marker (folded from ponytail).
 - "This defensive code is clearly dead weight"
 - "The check is green" — can it fire? On what input?
 - An assumption in the write with no owner attached
+- The verification list is all passing cases — no break-attempts run
+- An `assumed` row on a fact the requester could have been asked
 - "Done" claimed from reading the diff instead of running the change
 - A destructive command whose expanded form (quoting, `~`, globs,
   env vars) hasn't been checked against the intended target

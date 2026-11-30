@@ -47,6 +47,15 @@ that breaks its neighbors; survey without deep never reads the diff.
 7. **Edits after a review restart the passes.** The review is a
    statement about a specific commit — a post-review mitigation is new
    code and gets the full matrix (especially its own failure modes).
+8. **Ask before you assume.** A material fact the repo can't settle —
+   prod config, deployed versions, intended behavior, whether a caller
+   exists outside — the requester may know. Ask in chat during the
+   run; `assumed` is for what nobody reachable can answer, not the
+   default for what wasn't asked.
+9. **Verify by attempting to break.** Every preserved use case gets a
+   break-attempt — an input or condition constructed to make it fail.
+   A zone that produced no break-attempt is unfinished, not clean;
+   the evidence a clearance carries is the failure it survived.
 
 ## Scope — auto-detect, never ask
 
@@ -110,12 +119,22 @@ b. **Survey map** — the ripple zone: what the change does not own but
    exists). Every zone gets swept or skipped with a reason; the skip-list
    seeds the coverage ledger.
 
+c. **At-risk use-case list** — the workflows that work today and could
+   stop working under this change: every entry point the change alters,
+   the callers' flows, the sibling paths in the survey map. Each is a
+   contract the change must preserve. Pass 3 gives each a break-attempt
+   — a constructed input meant to make it fail — never a read that ends
+   "looks fine." This list is the review's spine: "which use case
+   breaks" is the question the whole run answers.
+
 **3. Hunt — two methods, both fire.**
 
 a. **Deep hunts.** Armed hunts fire per `hunts.md` against the deep map —
    including stack hunts: load `stacks/<ecosystem>.md` for each detected
    stack. For touched logic, build the scenario matrix
-   (`scenario-matrix.md`) — every row carries a predicted break.
+   (`scenario-matrix.md`) — every row carries a predicted break. Every
+   at-risk use case gets its break-attempt — the verification story is
+   the attempted failures, not the hunts that ran.
 
 b. **Survey sweep (R-1).** Run the repo's own signals where they can run
    — a failing test, typecheck, or build on the changed tree IS a
@@ -139,6 +158,10 @@ capped; mechanism and fix direction each; the hunts table; mandatory
 ## The operative list — before you write the verdict
 
 - [ ] Blast-radius contract written: in-scope, out-of-scope, neighbor checked
+- [ ] At-risk use-case list built — every workflow the change could
+      break got a constructed break-attempt, not a clean read
+- [ ] Every material fact uncheckable from the repo was asked in chat —
+      `assumed` is reserved for what the requester also can't answer
 - [ ] Parity table for every replaced path: same / different / gone — each
       non-"same" is a decision or a finding
 - [ ] Every deleted guard/fence: justified from history/callers, or flagged
