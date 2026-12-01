@@ -216,3 +216,10 @@ null-vs-absent-key (`==` admitted `undefined`) → which columns
   family: the same lesson landed in `executor`, and its mirrors
   belong in `coder`, `reviewer`, `plan-code` — one failure class,
   per-skill phrasing at each skill's own checkpoint.
+
+**The harvest ledger:** `postmortems/INDEX.md` is the queue — every
+postmortem's candidates land there with a state (pending / shipped /
+benched / cut), and a stale pending row is itself a finding.
+Shape-detectable classes ship into `skill-design/miss-shapes.md`
+(canon: `skill-design/rule-adherence.md` has the external evidence
+for the form).

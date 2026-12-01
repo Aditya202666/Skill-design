@@ -75,7 +75,11 @@ visibly skipped obligation is a finding.
   spec is a plan whose slices name break-risk entries or at-risk use
   cases (plan-code S6), each entry becomes a `derived:` row —
   "break-attempt on <use case>: fired correctly / can't occur" — a
-  plan's named risks are its own obligations.
+  plan's named risks are its own obligations. When the spec touches
+  code and its risk list wasn't built from the miss-shapes table,
+  run the table over the diff at P0 (canon:
+  `~/.config/devin/research/skill-design/miss-shapes.md`) — each
+  shape hit becomes a `derived:` break-attempt row.
 - **Rulings** get their own section: every ambiguity, deviation, or
   spec defect → `Ruling: <what> — <why> — <cost if wrong>`. Deviating
   without a ledgered ruling is a decision made in secret.

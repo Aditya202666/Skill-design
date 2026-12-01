@@ -149,6 +149,14 @@ correct diff on the wrong base is the wrong change.
    time.** The row is written when the MR is created — not at run
    end, not "when I remember". An undocumented MR is an unfinished
    run.
+7. **The final diff gets a `reviewer`-skill pass before the MR
+   relies on human review alone.** An ad-hoc read is not the gate —
+   the skill's passes are what the postmortem corpus says catches
+   the adjacency misses (combined-mrs !901: hand-written review
+   cleared three issues an external review then found; kafka
+   engg-3207 !108: tester-only runs, no reviewer run). Combined or
+   multi-ticket MRs get the pass on the *combined* diff against the
+   real base, not per-ticket reads.
 
 ## manifest.md — the card, item level
 

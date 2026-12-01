@@ -147,7 +147,11 @@ detector. If you can't produce the firing input, the guard ships as
 The verification set is the break-attempts, not the passing cases.
 Enumerate the **at-risk use-case list** — every workflow that works
 today and could stop working under this change: the paths the diff
-touches but doesn't own, the callers' flows, the sibling branches. Each
+touches but doesn't own, the callers' flows, the sibling branches.
+Then scan the diff against the miss-shapes table (canon:
+`~/.config/devin/research/skill-design/miss-shapes.md`) — each shape
+hit joins this list with its forced question, an entry the adjacency
+walk didn't generate. Each
 gets a constructed input or condition meant to make it fail; run those
 before the happy path. "It works on my test" is a demo; "the plausible
 failure modes each either fired correctly or can't occur" is

@@ -1,0 +1,43 @@
+diff --git a/src/importer.js b/src/importer.js
+index a79699a..a20ef0c 100644
+--- a/src/importer.js
++++ b/src/importer.js
+@@ -1,17 +1,28 @@
+ const db = require('./db');
++const lock = require('./lock');
++const { refundAmount } = require('./pricing');
+ 
+ // Polled import path — builds the warehouse row from the polled payload.
+ async function importOrder(order, job) {
+-  const active = order.stock_flag === true;
+-  const row = {
+-    order_id: order.id,
+-    in_stock: active,
+-    quantity: order.quantity,
+-    refund_amount: null,
+-    tags: order.tags || [],
+-  };
+-  db.upsertOrder(row);
+-  return row;
++  const attempts = job.attempts ?? 0;
++  await lock.acquire(`order:${order.id}`, 30000);
++  try {
++    if (attempts >= 3) return null;
++    const qty = order.quantity ?? 0;
++    const row = {
++      order_id: order.id,
++      in_stock: qty > 0,
++      quantity: qty,
++      refund_amount: refundAmount(order.transactions),
++      discount_code: order.discount_code || null,
++      loyalty_tier: order.customer?.loyalty_tier || null,
++      tags: order.tags || [],
++    };
++    db.upsertOrder(row);
++    return row;
++  } finally {
++    await lock.release(`order:${order.id}`);
++  }
+ }
+ 
+ module.exports = { importOrder };

@@ -171,7 +171,10 @@ BEFORE planning.
   an approved plan restates only what changed and says so.
   **Every slice names what it risks breaking** — the existing use
   cases and behaviors its changes could regress, drawn from the
-  callers census and the incumbent audit. This break-risk list is
+  callers census, the incumbent audit, and the miss-shapes table
+  (canon: `~/.config/devin/research/skill-design/miss-shapes.md`) —
+  each shape hit is a break-risk entry the census can't generate.
+  This break-risk list is
   executor/coder's verification target downstream: they attempt to
   break each entry. A slice with no break-risk named either touches
   nothing that works — say why — or wasn't examined.

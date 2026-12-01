@@ -1,0 +1,13 @@
+{
+  "id": "ord-1042",
+  "stock_flag": true,
+  "quantity": 12,
+  "discount_code": "BFCM26",
+  "tags": ["vip", "fragile"],
+  "transactions": [
+    { "kind": "sale", "status": "success", "amount": "49.90" },
+    { "kind": "refund", "status": "success", "amount": "10.00" },
+    { "kind": "refund", "status": "failure", "amount": "5.00" }
+  ],
+  "customer": { "id": "cust-7", "email": "m@example.com" }
+}

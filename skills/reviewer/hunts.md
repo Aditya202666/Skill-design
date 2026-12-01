@@ -25,7 +25,10 @@ The substrate every other hunt reads. Before hunting, map:
   Find it in README/deploy config; state which you assumed.
 - **At-risk use cases**: the workflows that work today — read from entry
   points, callers, README/routes — each a contract the change must
-  preserve. Pass 3 gives every one a break-attempt: an input or
+  preserve. Then scan the diff against the miss-shapes table (canon:
+  `~/.config/devin/research/skill-design/miss-shapes.md`) — each shape
+  hit joins this list with its forced question, an entry the adjacency
+  walk didn't generate. Pass 3 gives every one a break-attempt: an input or
   condition built to make it fail, not a read that ends "looks fine".
 
 Produces: the map + the conditions list + the at-risk use-case list. On

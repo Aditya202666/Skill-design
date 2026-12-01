@@ -78,7 +78,10 @@ use-case list**: the workflows that work today and could stop
 working — every entry point the change alters, the callers' flows,
 sibling paths sharing its helpers/data. When the input is a diff,
 borrow reviewer's machinery by reference (`skills/reviewer/hunts.md`
-S-0 + `scenario-matrix.md`). Each list entry is a contract the
+S-0 + `scenario-matrix.md`), and scan it against the miss-shapes
+table (canon: `~/.config/devin/research/skill-design/miss-shapes.md`)
+— each hit is a pre-seeded case charter whose forced question is the
+named kill. Each list entry is a contract the
 change must preserve — and a case the suite must own or explicitly
 skip. The list IS the coverage unit: suite quality is measured
 against use cases, never lines.

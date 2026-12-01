@@ -56,6 +56,11 @@ that breaks its neighbors; survey without deep never reads the diff.
    break-attempt — an input or condition constructed to make it fail.
    A zone that produced no break-attempt is unfinished, not clean;
    the evidence a clearance carries is the failure it survived.
+10. **A named risk ends traced→decision, never filed.** Any risk named
+    in the ticket, notes, review, or plan gets its consequence chain
+    traced to a decision — ship, fix, or defer-with-owner. "Named" is
+    not "handled": an accepted-but-untraced risk is a finding, not an
+    assumption.
 
 ## Scope — auto-detect, never ask
 
