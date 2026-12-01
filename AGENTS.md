@@ -201,6 +201,25 @@ design (see REPORT.md).
   obligation row + boundary, test-steps + reconciler boundary
   rows, AGENTS table. unbenched — routing + kill-check fixtures
   still owed per the plan.
+- miss-shapes canon + harvest loop (`4570dc6`): shared miss-shape
+  table `skill-design/miss-shapes.md` (10 rows — removed-read,
+  speculative-read, absent-as-fact, payload-arithmetic,
+  new-external-call, unconditional-release, same-sink-writers,
+  named-risk-bait, entity-sibling-fields, empty-input-write; each
+  mapped to a postmortem) cited at every at-risk enumeration —
+  coder 5b, reviewer hunts.md S-0 + standing rule 10 (named risk
+  ends traced→decision), tester T0, plan-code S6, executor P0.
+  Harvest loop: `postmortems/INDEX.md` clause-candidate ledger
+  (miss-class → candidate → owner → state; 2 ENGG-3489 pendings
+  remain tracked), global postmortem rule gains the harvest duty,
+  authoring §7 documents the ledger. U1 resolved: reviewer skill
+  never ran on !901/!108 combined diffs → convention Git&MR row 7
+  (reviewer pass on the final combined diff). Canon
+  `skill-design/rule-adherence.md` (find-vs-fix asymmetry,
+  conditional<prescriptive, enforcement>post-hoc>prose, terminal
+  constraints −50%, 5–9 checklist bound). Bench fixture
+  `items/miss-shapes/` — 8 landmines + decoy, probe-verified.
+  unbenched — the wave is next.
 
 ## Working conventions
 
