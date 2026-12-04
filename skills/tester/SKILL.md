@@ -28,7 +28,8 @@ imagine a failure gets named, not shipped quietly.
 Domain canon: `~/.config/devin/research/testing/test-design.md` —
 the distilled canon this skill runs on (Myers, Whittaker's fault
 model, mutation/kill discipline, property oracles, charters, level
-selection, smells). Load it at T2.
+selection, smells). Load it at T2 — skip the read if already in
+context this session.
 
 ## The Iron Law
 
@@ -76,10 +77,16 @@ survives between runs makes results untraceable.
 Read the change (diff, branch, or ticket). Build the **at-risk
 use-case list**: the workflows that work today and could stop
 working — every entry point the change alters, the callers' flows,
-sibling paths sharing its helpers/data. When the input is a diff,
+sibling paths sharing its helpers/data. The list is shared item
+state: `work/<item>/at-risk.md` — a list an upstream skill already
+built (its header names the diff/commit it covers) gets read and
+extended, not rebuilt; stale parts rebuild, fresh parts stand. First
+builder writes it; the case per entry is still owed by this skill —
+the list is shared, the coverage isn't. When the input is a diff,
 borrow reviewer's machinery by reference (`skills/reviewer/hunts.md`
 S-0 + `scenario-matrix.md`), and scan it against the miss-shapes
-table (canon: `~/.config/devin/research/skill-design/miss-shapes.md`)
+table (canon: `~/.config/devin/research/skill-design/miss-shapes.md`;
+skip if already in context)
 — each hit is a pre-seeded case charter whose forced question is the
 named kill. Each list entry is a contract the
 change must preserve — and a case the suite must own or explicitly
@@ -210,33 +217,27 @@ note it in the report so COVERAGE.md stays true.
 
 ## Run artifacts
 
-Runs live in the item dir — `work/<item>/` where `<item>` is the
-ticket id or a kebab slug (`.devin/work/` if `work/` is taken),
-inside the repo where the artifact lands (e2e-tests for spec work,
-the service repo for scratch suites).
+Runs live in the item dir — `work/<item>/` (`<item>` = ticket id or
+kebab slug; `.devin/work/` if `work/` is taken), inside the repo where
+the artifact lands (e2e-tests for spec work, the service repo for
+scratch suites).
 
-Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
-check `.gitignore`, append the entry if absent (create the file if
-needed); it's the one repo file a run modifies *outside the test
-artifacts themselves*, and the report names it. (2) The ticket goes
-on record: name/number + details (file path, or the ask verbatim) in
-the item manifest — `none — ad-hoc` when there is none. (3) Layout
-follows the work convention exactly — no flat dumps, date-prefixed
-dirs, or invented filenames. (4) Scratch probes and throwaway test
-files live in `tests/` at repo root — gitignored like `work/`
-(append the entry during setup). If the repo already has a real
-committed `tests/` (e2e-tests does — that IS the artifact), use
-`work/tests/` for scratch instead.
+Setup, every run: (1) `work/` gitignored — check `.gitignore`, append
+if absent (create if needed); the one repo file a run modifies outside
+the test artifacts, and the report names it. (2) Ticket on record in
+the item manifest — name/number + details, or `none — ad-hoc`. (3)
+Layout per the work convention — no flat dumps, date dirs, or
+invented filenames. (4) Scratch probes/tests in `tests/` at repo root,
+gitignored like `work/` — e2e-tests has a real committed `tests/` (that
+IS the artifact), so scratch goes to `work/tests/` there.
 
-First run on an item writes the item's `manifest.md` — the card.
-Each run adds `runs/NN-tester/` — the dir form since spec files land
-as artifacts: `report.md` (coverage table + kill ledger + not-tested
-tail) plus copies or paths of authored specs. Each run ends by
-updating the card's sections (where it stands · bugs · MRs ·
-test+connect · runs row) and the item's `work/index.md` row — they
-are the next session's memory. Resume: check `work/` for a matching
-item before starting; read its `manifest.md` first; trust its files
-over recollection. `work/` is gitignored, never committed.
+First run writes the item's `manifest.md` — the card. Each run adds
+`runs/NN-tester/` — dir form (`report.md` coverage table + kill
+ledger + not-tested tail, plus authored spec paths). Each run ends by
+updating the card's living sections + `work/index.md` — the next
+session's memory. Resume: check `work/` for a matching item first;
+read its `manifest.md`; trust files over recollection. `work/` is
+gitignored, never committed.
 
 ## The close — the message is the deliverable
 

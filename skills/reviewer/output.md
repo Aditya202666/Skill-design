@@ -150,15 +150,13 @@ never the content (numbers, file names, grades stay exact).
   add layers the problem doesn't need.
 - Where severity is arguable: the concrete case decides, not the adjective.
 
-Before → after:
+Before → after, same content:
 
 - Heavy: "The check only fires when lost rows exceed replaced rows —
   the blind region is precisely the high-replace incremental regime."
 - Easy: "The check only fires when more rows are lost than replaced.
   On incremental syncs — where most rows get replaced — it can miss
   up to `r` lost rows per batch."
-
-Both say the same thing; only the second is readable at 2am.
 
 ## Audit mode additions
 

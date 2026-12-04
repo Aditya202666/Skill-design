@@ -93,34 +93,26 @@ source, ran the query — not "ran a command."
 
 ## Run artifacts
 
-Runs live in the item dir — `work/<item>/` where `<item>` is the
-ticket/spec id or a kebab slug (`.devin/work/` if `work/` is taken).
+Runs live in the item dir — `work/<item>/` (`<item>` = ticket/spec id
+or kebab slug; `.devin/work/` if `work/` is taken).
 
-Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
-check `.gitignore`, append the entry if absent (create the file if
-needed); for this read-only skill it is the *sole* exception to the
-fence, and the report names it. (2) The ticket goes on record:
-name/number + details (file path, or the ask verbatim) in the item
-manifest. (3) Layout follows the work convention exactly — no flat
-dumps, date-prefixed dirs, or invented filenames. (4) Scratch
-probes and throwaway test files live in `tests/` at repo root —
-gitignored like `work/` (append the entry during setup). If the
-repo already has a real committed `tests/`, use `work/tests/`
-instead — never hide real tests.
+Setup, every run: (1) `work/` gitignored — check `.gitignore`, append
+if absent (create if needed); sole repo edit for this read-only skill,
+and the report names it. (2) Ticket on record in the item manifest —
+name/number + details, or the ask verbatim. (3) Layout per the work
+convention — no flat dumps, date dirs, or invented filenames. (4)
+Scratch probes/tests in `tests/` at repo root, gitignored like
+`work/` (`work/tests/` if the repo has a real committed `tests/`).
 
-First run on an item writes the item's `manifest.md` — the card
-(ask, ticket, spec + artifact pointers, links, scope — document
-before changes). Each run adds `runs/NN-executor-reconciler/` —
-the dir form because the run ships `ledger.md` (obligation rows +
-evidence found) + `report.md` (gap list + verdict + orphans), run
-header inside report.md. Each run ends by updating the card's
-sections (where it stands · bugs · MRs · test+connect · runs row)
-and the item's `work/index.md` row — they are the next session's
-memory. Read-only on the artifact under audit — like
-`reviewer`, you report; you don't fix — and the report states clean
-hands as a checkable claim: no repo files modified outside `work/` +
-the `.gitignore` entry, verified (`git status`), not asserted. `work/`
-is gitignored, never committed — setup step 1, not a team choice.
+First run writes the item's `manifest.md` — the card (ask, ticket,
+spec + artifact pointers, links, scope). Each run adds
+`runs/NN-executor-reconciler/` — dir form (ships `ledger.md` +
+`report.md`: gap list + verdict + orphans). Read-only on the audited
+artifact — report, don't fix; the report states clean hands as a
+checkable claim (`git status` clean outside `work/` + the gitignore
+entry). Each run ends by updating the card's living sections +
+`work/index.md` — the next session's memory. `work/` is gitignored,
+never committed.
 
 ## The close — the message is the deliverable
 
@@ -139,21 +131,12 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
 5. **Still open** — every unmapped obligation and who owns it.
 6. **Next action** — what happens now, or what the reader decides.
 
-Explain the run's subject as a flow, not a file list. Cover every
-part the subject touches, in the order it runs — including whatever
-it touches outside the artifact: each external system, consumer,
-or dependency gets a bounded explanation (what it is, why it
-matters at this touch-point, and what the new behavior implies
-at that boundary — duplicates, ordering, partial state) or a
-named assumption with its check — never a bare name the reader
-must resolve themselves.
-Every term used is defined at first use or pointed. If explaining
-a touch-point needs a fact that isn't checkable, the unknown is
-stated — not papered over or invented.
-
-Format the close as bullet points — the reader scans, not reads.
-Every file or code reference is a link to the file (and line where
-it matters), not a path the reader must hunt for.
+Explain the run's subject as a flow, not a file list — every part it
+touches in run order; each external system/consumer/dependency gets a
+bounded explanation (what it is, why it matters here, what the new
+behavior implies at that boundary) or a named assumption with its check
+— never a bare name. Terms defined at first use; uncheckable facts
+stated, never invented. Bullets; file/code refs are links.
 
 Everyday words, short sentences; a technical term that can't be
 avoided is explained in a few words on first use. Obligation rows,

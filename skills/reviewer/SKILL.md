@@ -130,7 +130,8 @@ c. **At-risk use-case list** — the workflows that work today and could
    contract the change must preserve. Pass 3 gives each a break-attempt
    — a constructed input meant to make it fail — never a read that ends
    "looks fine." This list is the review's spine: "which use case
-   breaks" is the question the whole run answers.
+   breaks" is the question the whole run answers. (Built per hunts.md
+   S-0, including the miss-shapes scan.)
 
 **3. Hunt — two methods, both fire.**
 
@@ -162,84 +163,62 @@ capped; mechanism and fix direction each; the hunts table; mandatory
 
 ## The operative list — before you write the verdict
 
-- [ ] Blast-radius contract written: in-scope, out-of-scope, neighbor checked
-- [ ] At-risk use-case list built — every workflow the change could
-      break got a constructed break-attempt, not a clean read
-- [ ] Every material fact uncheckable from the repo was asked in chat —
-      `assumed` is reserved for what the requester also can't answer
-- [ ] Parity table for every replaced path: same / different / gone — each
-      non-"same" is a decision or a finding
-- [ ] Every deleted guard/fence: justified from history/callers, or flagged
-- [ ] One malformed + one boundary input traced through the new path
-- [ ] Scenario matrix built from the map, every row with a predicted break —
-      skipped rows named with reasons
-- [ ] Conditions actually read: real config/env/flags/defaults cited, not assumed
-- [ ] Every soft branch (catch-continue, fallback, default, `??`): named
-      failure + resulting state + who notices
-- [ ] Every new loud failure: alert owner, retry fit, exit condition,
-      accumulation, granularity — answered, not implied
-- [ ] Every removed swallow: each throw site in the formerly protected
-      region given a normal-operation input that reaches it
-- [ ] Crash-consistency: persisted state named for a death between each
-      pair of writes (data/state/status/publish)
-- [ ] Every newly-activated failure handler: evidence it has run, or its
-      body reviewed as new code
-- [ ] Every new exit path: cleanup parity per branch (streams/files/locks/
-      timers opened before it)
-- [ ] Every check added or relied on: predicate written in domain variables,
-      false-negative region found or stated none
-- [ ] Steady-state row: the thing that *stays* in its end state stays quiet
-      on re-run — not just the thing that transitions
-- [ ] Purpose check: the real downstream effect still arrives — not merely
-      "no errors"; arrival is measured at the end of the
-      locally-checkable chain (a sibling repo on this machine is
-      checkable) — where it exits reach, the stopping point gets an
-      owner inside the loop
-- [ ] Callers census for every changed signature/behavior
-- [ ] Contract break against unbounded consumers (exported/published/
-      external): a finding unless it carries expand→contract or a
-      deprecation path
-- [ ] Every candidate finding passed `verify.md`'s evidence bar
-- [ ] "What would make me revert this at 2am?" — asked and answered
-- [ ] Every clearance in the verdict carries an evidence grade ≥ traced —
-      reasoned/assumed statements are listed, not claimed
-- [ ] Contract-changing diff → whole enclosing function/callees read,
-      not just the hunk
-- [ ] Any post-review edits re-hunted with the same passes
-- [ ] Sibling-site sweep: a fix for N sites of the same bug names all N —
-      handled or explicitly deferred in writing; a bug *class* gets one
-      complete census the round it's first named (every member + a
-      disposition), not per-round rediscovery
-- [ ] Literal signatures: a finding named by a literal value (hardcoded
-      secret, magic constant/string) — the sibling sweep greps the
-      literal itself and its identifier for every copy
-- [ ] Coverage blind-spot: which working use cases have no test that
-      would catch their death — named in the report and handed to
-      `tester`, never implied covered
-- [ ] Survey map written: every ripple zone swept with an artifact or
-      skipped with a reason — the coverage ledger is honest, not empty
-- [ ] Repo signals run or disarmed with reason (tests, typecheck, lint,
-      build — whatever exists and is proportionate to the change)
-- [ ] The verdict's blast-radius line covers swept zones only — a skipped
-      zone is named under `Not checked / assumed`, never implied clean
-- [ ] `Not checked / assumed:` section will be honest, not empty
+The pause-point re-check (canon: 5–9 items; each names the checks it
+groups — the passes own the detail):
+
+- [ ] **Orientation** — blast-radius contract written; at-risk list built,
+      every use case break-attempted; material facts uncheckable locally
+      were asked, `assumed` reserved for the unanswerable; named risks
+      traced to decisions
+- [ ] **Parity & deletions** — parity table complete, every "different"/
+      "gone" a decision or finding; every deleted guard justified; every
+      check relied on has a passing AND a firing case named
+- [ ] **Failures & exits** — one malformed + one boundary input traced;
+      every soft branch's failure + who notices; every new loud failure's
+      alert/retry/exit/accumulation/granularity answered; every removed
+      swallow's throw sites given a reaching input; crash-consistency named
+      per write pair; new failure handlers evidenced or reviewed as new;
+      every new exit path's cleanup parity
+- [ ] **Detectors & purpose** — every predicate in domain variables with
+      its false-negative region found or stated; steady-state re-run stays
+      quiet; the real effect arrives at the outcome edge (locally
+      checkable chain walked); `reasoned`/`assumed` load-bearing claims
+      capped the verdict
+- [ ] **Coverage honest** — callers census complete for every changed
+      signature/behavior; unbounded consumers carry expand→contract or are
+      findings; sibling-site sweep names all N sites (or the bug-class
+      census ran once, complete); literal-signature sweep grepped the
+      literal + identifier; contract-changing diffs read the whole
+      enclosing function; post-review edits re-hunted; working use cases
+      with no killing test named for `tester`; coverage blind spots in
+      the report
+- [ ] **Survey & signals** — survey map written, every zone swept with
+      artifact or skipped with reason; repo signals run or disarmed with
+      reason; verdict's blast-radius line covers swept zones only
+- [ ] **Matrix & conditions** — scenario matrix built from the map, every
+      row a predicted break, skipped rows named; conditions actually read
+      (real config/env/flags cited, not assumed)
+- [ ] **Evidence bar** — every candidate finding passed `verify.md`;
+      every clearance graded ≥ `traced` or listed under Not checked;
+      equivalence verdicts re-derived; hostile sample taken
+- [ ] **Process** — `git branch --show-current` sane if work was committed
+      (this skill is read-only: verify the *claim*, not the act); the
+      `Not checked / assumed:` section will be honest, not empty; the
+      "2am revert" question asked and answered where B-3 armed
 
 ## Run artifacts
 
 Runs live in the item dir — `work/<item>/` where `<item>` is the
 MR/issue id or a kebab slug (`.devin/work/` if `work/` is taken).
 
-Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
-check `.gitignore`, append the entry if absent (create the file if
-needed); for this read-only skill it is the *sole* exception to rule 5,
-and the report names it. (2) The ticket goes on record: name/number +
-details (file path, or the ask verbatim) in the item manifest. (3)
-Layout follows the work convention exactly — no flat dumps,
+Setup, every run: (1) `work/` gitignored — check `.gitignore`, append if
+absent (create if needed); for this read-only skill it's the *sole*
+exception to rule 5, and the report names it. (2) Ticket on record in the
+item manifest: name/number + details (file path, or the ask verbatim).
+(3) Layout follows the work convention exactly — no flat dumps,
 date-prefixed dirs, or invented filenames. (4) Scratch probes and
-throwaway test files live in `tests/` at repo root — gitignored
-like `work/` (append the entry during setup). If the repo already
-has a real committed `tests/`, use `work/tests/` instead — never
-hide real tests.
+throwaway test files live in `tests/` at repo root — gitignored like
+`work/`; if the repo has a real committed `tests/`, use `work/tests/`.
 
 First run on an item writes the item's `manifest.md` — the card
 (ask, ticket, source, links, scope — document before changes).
@@ -253,8 +232,7 @@ are the next session's memory.
 Human comments and cross-run decisions append to the card's
 Comments section. Resume: check `work/` for a matching item before
 starting; read its `manifest.md` first; trust its files over
-recollection. Repos may gitignore or
-commit `work/`.
+recollection. Repos may gitignore or commit `work/`.
 
 ## The close — the message is the deliverable
 
@@ -273,26 +251,14 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
 6. **Next action** — what happens now, or what the reader decides
    (e.g. "fix 2 and 5, the rest can follow").
 
-Explain the run's subject as a flow, not a file list. Cover every
-part the subject touches, in the order it runs — including whatever
-it touches outside the artifact: each external system, consumer,
-or dependency gets a bounded explanation (what it is, why it
-matters at this touch-point, and what the new behavior implies
-at that boundary — duplicates, ordering, partial state) or a
-named assumption with its check — never a bare name the reader
-must resolve themselves.
-Every term used is defined at first use or pointed. If explaining
-a touch-point needs a fact that isn't checkable, the unknown is
-stated — not papered over or invented.
-
-Format the close as bullet points — the reader scans, not reads.
-Every file or code reference is a link to the file (and line where
-it matters), not a path the reader must hunt for.
-
-Everyday words, short sentences; a technical term that can't be
-avoided is explained in a few words on first use — the bar
-`output.md`'s style rules serve. Paths, lines, log strings, and
-severities stay exact — the language around them simplifies. The
+Explain the run's subject as a flow, not a file list — every part it
+touches in the order it runs, every external system/consumer/dependency
+bounded-explained (what it is, why it matters here, what the new
+behavior implies at that boundary) or a named assumption with its
+check; terms defined at first use; uncheckable facts stated, never
+invented. Bullets, not prose — the reader scans. File/code references
+are links. Everyday words, short sentences; technical terms explained
+in a few words on first use; paths, lines, severities stay exact. The
 reader must be able to decide without opening a file — thin is the
 failure, not length.
 

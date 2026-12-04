@@ -41,7 +41,8 @@ naming is not understanding.
 
 ## Canon
 
-Load `~/.config/devin/research/explanation/` at R0 — always:
+Load `~/.config/devin/research/explanation/` at R0 — always
+(skip files already in context this session):
 `report-craft.md` (the applied rules this spine implements) and
 `reader-cognition.md` (the mechanisms they serve — cite, don't
 restate). Missing canon for the subject's domain → degrade to
@@ -195,21 +196,17 @@ against the run.
 ## Run artifacts
 
 `work/<item>/` per the work convention — gitignore first (sole
-repo-file exception), the item's `manifest.md` (the card) on first
-run, each run adds `runs/NN-explain/` (ledger → draft → report.md)
-— the dir form because explain ships a coverage ledger; a
-`report.md` copy in the run dir is the archive — never a
-substitute for the chat report; the card's `Plan:`-style pointer
-isn't used — the report dir IS the artifact. Each run ends by
-updating the card's sections (where it stands · bugs · MRs ·
-test+connect · runs row) + the item's `work/index.md` row — they
-are the next session's memory. Resume: check `work/` for a
-matching item first — read its `manifest.md` before anything else.
-Scratch
-probes and throwaway test files live in `tests/` at repo root —
-gitignored like `work/` (append the entry during setup). If the
-repo already has a real committed `tests/`, use `work/tests/`
-instead — never hide real tests.
+repo-file exception, report names it), ticket on record in the
+item's `manifest.md` (the card) on first run, each run adds
+`runs/NN-explain/` — dir form (ledger → draft → report.md archive;
+the chat message IS the report, the dir is the artifact — no
+`Plan:` pointer). Each run ends by updating the card's living
+sections + `work/index.md` — the next session's memory. Resume:
+check `work/` for a matching item first; read its `manifest.md`
+before anything else; trust files over recollection. Scratch
+probes/tests in `tests/` at repo root, gitignored like `work/`
+(`work/tests/` if the repo has a real committed `tests/`).
+`work/` is gitignored, never committed.
 
 ## The close — the message is the deliverable
 
@@ -229,21 +226,12 @@ says so, it isn't skipped):
 6. **Next action** — what the reader does next, or what they
    decide.
 
-Explain the run's subject as a flow, not a file list. Cover every
-part the subject touches, in the order it runs — including
-whatever it touches outside the artifact: each external system,
-consumer, or dependency gets a bounded explanation (what it is,
-why it matters at this touch-point, and what the new behavior
-implies at that boundary — duplicates, ordering, partial state) or a
-named assumption with its check — never a bare name the reader
-must resolve themselves.
-Every term used is defined at first use or pointed. If explaining
-a touch-point needs a fact that isn't checkable, the unknown is
-stated — not papered over or invented.
-
-Format the close as bullet points — the reader scans, not reads.
-Every file or code reference is a link to the file (and line where
-it matters), not a path the reader must hunt for.
+Explain the run's subject as a flow, not a file list — every part it
+touches in run order; each external system/consumer/dependency gets a
+bounded explanation (what it is, why it matters here, what the new
+behavior implies at that boundary) or a named assumption with its check
+— never a bare name. Terms defined at first use; uncheckable facts
+stated, never invented. Bullets; file/code refs are links.
 
 Everyday words, short sentences; a technical term that can't be
 avoided is explained in a few words on first use. Paths, names,

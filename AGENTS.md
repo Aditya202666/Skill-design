@@ -220,6 +220,22 @@ design (see REPORT.md).
   constraints −50%, 5–9 checklist bound). Bench fixture
   `items/miss-shapes/` — 8 landmines + decoy, probe-verified.
   unbenched — the wave is next.
+- speed iter (this commit): overhead-only pass on the engineering
+  family (user constraint: keep every mandated check, cut duplicated
+  reads/prose). Three mechanisms, no check removed: (1) shared
+  at-risk use-case list — `work/<item>/at-risk.md` built once by the
+  first of coder-5b/reviewer-S-0/tester-T0 that needs it, extended
+  not rebuilt downstream (convention layout gains the file); the
+  break-attempt/case per entry stays owed per skill. (2) session-
+  cache clauses on mandated canon reads (miss-shapes, test-design,
+  implementation-planning, visual-principles, fundamentals,
+  authoring-and-evals, explanation/*) — skip the read if already in
+  context. (3) prose compression ~4% skill-file mass: Run-artifacts
+  + close boilerplate tightened across 13 skills, reviewer operative
+  list 30→9 grouped items (canon 5–9 bound). ~190 lines net. Bodies
+  left dense — every clause traces to a postmortem. unbenched —
+  wall-clock claim unverified; est. 15–25% on multi-skill pipelines,
+  NOT 2x (the 2x lever is size-proportional rigor, declined).
 
 ## Working conventions
 

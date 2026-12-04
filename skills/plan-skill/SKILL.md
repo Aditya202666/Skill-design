@@ -68,7 +68,7 @@ S9 CEILING  honest limit — declared only after the reference check:
 ## Skill mode — the audit is the gate
 
 Load `~/.config/devin/research/skill-design/authoring-and-evals.md`
-BEFORE planning. `reasoned`/`assumed` on a load-bearing claim while a
+BEFORE planning (skip the read if already in context this session). `reasoned`/`assumed` on a load-bearing claim while a
 probe is reachable is a finding against the run, not a grade — probe
 or explain; every one lands in the plan's assumption register
 (claim · why unprobed · owner · check), and the extraction surface
@@ -240,28 +240,22 @@ not asserted.
 
 ## Run artifacts
 
-Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
-check `.gitignore`, append the entry if absent (create the file if
-needed); for this read-only skill it is the *sole* exception to the
-fence, and the report names it. (2) The ticket goes on record:
-name/number + details (file path, or the ask verbatim from chat) in
-the item manifest — `none — ad-hoc` when there is none. (3) Layout
-follows the work convention exactly — no flat dumps, date-prefixed
-dirs, or invented filenames. (4) Scratch probes and throwaway test
-files live in `tests/` at repo root — gitignored like `work/`
-(append the entry during setup). If the repo already has a real
-committed `tests/`, use `work/tests/` instead — never hide real
-tests.
+Setup, every run: (1) `work/` gitignored — check `.gitignore`, append
+if absent (create if needed); sole repo edit for this read-only
+skill, and the report names it. (2) Ticket on record in the item
+manifest — name/number + details, or `none — ad-hoc`. (3) Layout per
+the work convention — no flat dumps, date dirs, or invented
+filenames. (4) Scratch probes/tests in `tests/` at repo root,
+gitignored like `work/` (`work/tests/` if the repo has a real
+committed `tests/`).
 
-Runs live in `work/<item>/` per the work convention — first run
-writes the item's `manifest.md` — the card; each run adds
-`runs/NN-plan-skill/` — plan runs always take the dir form since
-`plan.md` ships (never overwritten) + `report.md` — and the card's
-`Plan:` line points to the newest plan. Each run ends by updating
-the card's sections (where it stands · bugs · MRs · test+connect ·
-runs row) + the item's `work/index.md` row — they are the next
-session's memory. Resume: check `work/` for a matching item — read
-its `manifest.md` first; trust its files over recollection.
+Runs live in `work/<item>/` — first run writes `manifest.md` (the
+card); each run adds `runs/NN-plan-skill/` — dir
+form always (`plan.md` never overwritten + `report.md`); the
+card's `Plan:` line points to the newest. Each run ends by
+updating the card's living sections + `work/index.md` — the next
+session's memory. Resume: check `work/` for a matching item
+first; read its `manifest.md`; trust files over recollection.
 
 ## The close — the message is the deliverable
 
@@ -281,21 +275,12 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
 6. **Next action** — what the reader decides, or which skill picks
    the plan up (`executor`/`coder`).
 
-Explain the run's subject as a flow, not a file list. Cover every
-part the subject touches, in the order it runs — including whatever
-it touches outside the artifact: each external system, consumer,
-or dependency gets a bounded explanation (what it is, why it
-matters at this touch-point, and what the new behavior implies
-at that boundary — duplicates, ordering, partial state) or a
-named assumption with its check — never a bare name the reader
-must resolve themselves.
-Every term used is defined at first use or pointed. If explaining
-a touch-point needs a fact that isn't checkable, the unknown is
-stated — not papered over or invented.
-
-Format the close as bullet points — the reader scans, not reads.
-Every file or code reference is a link to the file (and line where
-it matters), not a path the reader must hunt for.
+Explain the run's subject as a flow, not a file list — every part it
+touches in run order; each external system/consumer/dependency gets a
+bounded explanation (what it is, why it matters here, what the new
+behavior implies at that boundary) or a named assumption with its check
+— never a bare name. Terms defined at first use; uncheckable facts
+stated, never invented. Bullets; file/code refs are links.
 
 Everyday words, short sentences; a technical term that can't be
 avoided is explained in a few words on first use. Overlap verdicts

@@ -148,8 +148,14 @@ The verification set is the break-attempts, not the passing cases.
 Enumerate the **at-risk use-case list** — every workflow that works
 today and could stop working under this change: the paths the diff
 touches but doesn't own, the callers' flows, the sibling branches.
-Then scan the diff against the miss-shapes table (canon:
-`~/.config/devin/research/skill-design/miss-shapes.md`) — each shape
+The list is shared item state: `work/<item>/at-risk.md` — a list an
+upstream skill already built (its header names the diff/commit it
+covers) gets read and extended, not rebuilt; stale parts rebuild,
+fresh parts stand. First builder writes it; the break-attempt per
+entry is still owed by this skill — the list is shared, the
+verification isn't. Then scan the diff against the miss-shapes table (canon:
+`~/.config/devin/research/skill-design/miss-shapes.md`; skip the read
+if already in context this session) — each shape
 hit joins this list with its forced question, an entry the adjacency
 walk didn't generate. Each
 gets a constructed input or condition meant to make it fail; run those
@@ -395,48 +401,38 @@ the `shortcut:` marker (folded from ponytail).
 
 ## Run artifacts
 
-Runs live in the item dir — `work/<item>/` where `<item>` is the
-MR/issue id or a kebab slug (`.devin/work/` if `work/` is taken).
+Runs live in the item dir — `work/<item>/` (`<item>` = MR/issue id or
+kebab slug; `.devin/work/` if `work/` is taken).
 
-Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
-check `.gitignore`, append the entry if absent (create the file if
-needed); it's the one repo file a run modifies *outside the change
-itself*, and the report names it. (2) The ticket goes on record: name/number +
-details (file path, or the ask verbatim from chat) in the item
-manifest — `none — ad-hoc` when there is none. (3) Any branch created
-is named exactly for the ticket code (`ENGG-3464`) — no slug suffix,
-never `fix`/`patch`/opaque — and is cut from `origin/beta`
-(domain-scoped fix or an ask naming master → `origin/master`);
-never from local HEAD. Canon: work convention → "Git & MR
-workflow". Layout follows the work
-convention exactly — no flat dumps, date-prefixed dirs, or invented
-filenames. (4) Scratch probes and throwaway test files live in
-`tests/` at repo root — gitignored like `work/` (append the entry
-during setup). If the repo already has a real committed `tests/`,
-use `work/tests/` instead — never hide real tests.
+Setup, every run: (1) `work/` gitignored — check `.gitignore`, append
+if absent (create if needed); it's the one repo file a run modifies
+outside the change itself, and the report names it. (2) Ticket on
+record in the item manifest — name/number + details, or `none —
+ad-hoc`. (3) Branches named exactly for the ticket code, cut from
+`origin/beta` (domain-scoped or named-master → `origin/master`),
+never local HEAD; `master`/`beta` take MRs only — canon: work
+convention → "Git & MR workflow". (4) Layout per the work convention —
+no flat dumps, date dirs, or invented filenames. (5) Scratch probes
+and throwaway tests in `tests/` at repo root, gitignored like `work/`
+(`work/tests/` if the repo has a real committed `tests/`).
 
-First run on an item writes the item's `manifest.md` — the card
-(ask, ticket, source, links, scope — document before changes; the
-living sections below the header are updated by every run). Each
-run adds `runs/NN-coder.md` — run header first (scope delta +
-assumptions), report appended at close (evidence tiers + what
-wasn't checked + risks); a run shipping extra artifacts gets
-`runs/NN-coder/` instead. Each run ends by updating the card's
-sections (where it stands · bugs · MRs · test+connect · runs row)
-and the item's `work/index.md` row — they are the next session's
-memory. Human comments and cross-run decisions append to the card's
-Comments section. Resume: check `work/` for a matching item before
-starting; read its `manifest.md` first; trust its files over
-recollection. `work/` is gitignored, never committed — setup step
-1, not a team choice.
+First run writes the item's `manifest.md` — the card (ask, ticket,
+source, links, scope; living sections updated by every run). Each run
+adds `runs/NN-coder.md` — header first (scope delta + assumptions),
+report appended at close (evidence tiers + what wasn't checked +
+risks); extra artifacts → `runs/NN-coder/`. Each run ends by updating
+the card's living sections (where-it-stands · bugs · MRs ·
+test+connect · runs row) and `work/index.md` — the next session's
+memory. Comments append to the card's Comments. Resume: check `work/`
+for a matching item first; read its `manifest.md`; trust files over
+recollection. `work/` is gitignored, never committed.
 
 ## The close — the message is the deliverable
 
 The closing message is what the requester reads — `report.md` is the
 annex. Six blocks, in order (an empty one says so, it isn't skipped):
 
-1. **The problem** — what was asked / what was broken, in plain
-   terms.
+1. **The problem** — what was asked / what was broken, in plain terms.
 2. **The verdict** — what's now true, one line.
 3. **The substance** — what changed at behavior level (before →
    after), plus the sibling census if a pattern was fixed: every
@@ -448,27 +444,14 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
    who owns it.
 6. **Next action** — what happens now, or what the reader decides.
 
-Explain the change as a flow, not a file list. Cover every part
-the change touched, in the order behavior runs — including
-whatever it touches *outside* the diff: each external system, API,
-config key, or consumer gets a bounded explanation (what it is,
-why it matters at this touch-point, and what the change's new
-behavior implies at that boundary — duplicates, ordering, partial
-state) or a named assumption with its check — never a bare name
-the reader must resolve themselves.
-Every term used is defined at first use or pointed. If explaining
-a touch-point needs a fact about the outside thing that isn't
-checkable, the unknown is stated — not papered over or invented.
-
-Format the close as bullet points — the reader scans, not reads.
-Every file or code reference is a link to the file (and line where
-it matters), not a path the reader must hunt for.
-
-Everyday words, short sentences; a technical term that can't be
-avoided is explained in a few words on first use. Paths, lines,
-commands, and evidence grades stay exact — the language around them
-simplifies. The reader must be able to decide without opening a
-file — thin is the failure, not length.
+Explain the change as a flow, not a file list — every part it touched
+in run order, each external system/API/config/consumer bounded-
+explained (what it is, why it matters here, what the new behavior
+implies at that boundary) or a named assumption with its check;
+terms defined at first use; uncheckable facts stated, never invented.
+Bullets; file/code refs are links; everyday words, short sentences;
+paths, commands, and grades stay exact. The reader decides without
+opening a file — thin is the failure, not length.
 
 ## Boundary — who owns what
 

@@ -1,6 +1,6 @@
 # hunts.md — the hunt bank
 
-Not a checklist for "does it work" — a set of hunts for "where does it die".
+Not a checklist for "does it work" — hunts for "where does it die".
 Each hunt names when it arms, the method, and the artifact it produces.
 A hunt that can't run is `DISARMED: <reason>` in the hunt table — never
 silently skipped.
@@ -19,17 +19,24 @@ The substrate every other hunt reads. Before hunting, map:
 - **Trust crossings**: user input → internal, service → service, code →
   data, privileged ↔ unprivileged.
 - **Conditions list**: every config, env var, flag, serialization format,
-  default, driver, and runtime mode the changed code runs under — these are
-  marked for actual reads in S-2.
+  default, driver, and runtime mode the changed code runs under — marked
+  for actual reads in S-2.
 - **Load assumption**: one user running a script, or many processes at once?
   Find it in README/deploy config; state which you assumed.
 - **At-risk use cases**: the workflows that work today — read from entry
   points, callers, README/routes — each a contract the change must
-  preserve. Then scan the diff against the miss-shapes table (canon:
-  `~/.config/devin/research/skill-design/miss-shapes.md`) — each shape
-  hit joins this list with its forced question, an entry the adjacency
-  walk didn't generate. Pass 3 gives every one a break-attempt: an input or
-  condition built to make it fail, not a read that ends "looks fine".
+  preserve. The list is shared item state: `work/<item>/at-risk.md` —
+  a list an upstream skill already built (its header names the
+  diff/commit it covers) gets read and extended, not rebuilt; stale
+  parts rebuild, fresh parts stand. First builder writes it; the
+  break-attempt per entry is still owed by this review — the list is
+  shared, the verification isn't. Then scan the diff against the
+  miss-shapes table (canon:
+  `~/.config/devin/research/skill-design/miss-shapes.md`; skip the read if
+  already in context this session) — each shape hit joins this list with
+  its forced question, an entry the adjacency walk didn't generate. Pass 3
+  gives every one a break-attempt: an input or condition built to make it
+  fail, not a read that ends "looks fine".
 
 Produces: the map + the conditions list + the at-risk use-case list. On
 repos too big to read: a hotspot map (deep where a mistake costs most) +
@@ -39,7 +46,7 @@ a written list of what wasn't read.
 
 In **audit mode** (no diff), P-1 re-arms as *declared-vs-actual* parity:
 the contract is the repo's own README/docstring/spec, and the table diffs
-promised behavior against implemented behavior — the same table, same rule
+promised behavior against implemented behavior — same table, same rule
 (every "different" is a decision or a finding).
 
 The most-missed hunt. List every behavior of the old path — including the

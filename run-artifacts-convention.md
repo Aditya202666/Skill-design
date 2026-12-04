@@ -31,6 +31,13 @@ drops and exempt skills don't carry it.
     manifest.md      ← THE CARD — the whole item in one file:
                        written-once header + living sections
                        (template below)
+    at-risk.md       ← SHARED at-risk use-case list — built once by
+                       the first skill that needs it (coder 5b,
+                       reviewer S-0, tester T0), extended not
+                       rebuilt by later skills; header names the
+                       diff/commit it covers. The list is shared;
+                       each skill's break-attempt/case per entry is
+                       still owed by that skill
     runs/
       NN-<skill>.md  ← ONE file per run — run header first,
                        report appended at close

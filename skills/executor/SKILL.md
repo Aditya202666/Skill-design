@@ -78,7 +78,8 @@ visibly skipped obligation is a finding.
   plan's named risks are its own obligations. When the spec touches
   code and its risk list wasn't built from the miss-shapes table,
   run the table over the diff at P0 (canon:
-  `~/.config/devin/research/skill-design/miss-shapes.md`) — each
+  `~/.config/devin/research/skill-design/miss-shapes.md`; skip the
+  read if already in context) — each
   shape hit becomes a `derived:` break-attempt row.
 - **Rulings** get their own section: every ambiguity, deviation, or
   spec defect → `Ruling: <what> — <why> — <cost if wrong>`. Deviating
@@ -265,37 +266,27 @@ source, ran the query, rendered the page — not "ran a command."
 Runs live in the item dir — `work/<item>/` where `<item>` is the
 ticket/spec id or a kebab slug (`.devin/work/` if `work/` is taken).
 
-Setup order, every run: (1) `work/` (or `.devin/work/`) is gitignored —
-check `.gitignore`, append the entry if absent (create the file if
-needed); it's the one repo file a run modifies *outside the spec's own
-changes*, and the report names it. (2) The ticket goes on record: name/number +
-details (file path, or the ask verbatim from chat) in the item
-manifest — `none — ad-hoc` when there is none. (3) Any branch created
-is named for the ticket/spec (`engg-3306`) or a clear kebab slug
-carrying the code — never `fix`/`patch`/opaque — and is cut from
-`origin/beta` (domain-scoped fix or an ask naming master →
-`origin/master`); never from local HEAD. Integration branches take
-MRs only — no direct commits on `master`/`beta`; returning to a
-branch that already has an MR means checking merged/head first
-(canon: work convention → "Git & MR workflow"). Layout follows the
-work convention exactly — no flat dumps, date-prefixed dirs, or
-invented filenames. (4) Scratch probes and throwaway test files
-live in `tests/` at repo root — gitignored like `work/` (append
-the entry during setup). If the repo already has a real committed
-`tests/`, use `work/tests/` instead — never hide real tests.
+Setup, every run: (1) `work/` gitignored — check `.gitignore`, append
+if absent (create if needed); the one repo file a run modifies outside
+the spec's changes, and the report names it. (2) Ticket on record in
+the item manifest — name/number + details, or `none — ad-hoc`. (3)
+Branches named for the ticket/spec, cut from `origin/beta`
+(domain-scoped or named-master → `origin/master`), never local HEAD;
+no direct commits on `master`/`beta`; returning to a branch that has
+an MR means checking merged/head first — canon: work convention →
+"Git & MR workflow". (4) Layout per the work convention — no flat
+dumps, date dirs, or invented filenames. (5) Scratch probes/tests in
+`tests/` at repo root, gitignored like `work/` (`work/tests/` if the
+repo has a real committed `tests/`).
 
-First run on an item writes the item's `manifest.md` — the card
-(ask, ticket, source, links, scope — document before changes).
-Each run adds `runs/NN-executor/` — the dir form because the run
-ships `ledger.md` (working file) + `report.md` LAST (the reconcile
-verdict + rulings + gaps + evidence), with the run header inside
-report.md. Each run ends by updating the card's sections (where it
-stands · bugs · MRs · test+connect · runs row) and the item's
-`work/index.md` row — they are the next session's memory. Cross-run
-decisions append to the card's Comments section. Resume: check
-`work/` for a matching item before starting — read its
-`manifest.md` first; trust its files over recollection. `work/` is
-gitignored, never committed — setup step 1, not a team choice.
+First run writes the item's `manifest.md` — the card (ask, ticket,
+source, links, scope). Each run adds `runs/NN-executor/` — dir form
+(ships `ledger.md` working file + `report.md` LAST: reconcile verdict
++ rulings + gaps + evidence). Each run ends by updating the card's
+living sections + `work/index.md` — the next session's memory.
+Cross-run decisions append to the card's Comments. Resume: check
+`work/` for a matching item first; read its `manifest.md`; trust
+files over recollection. `work/` is gitignored, never committed.
 
 ## The close — the message is the deliverable
 
@@ -314,26 +305,14 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
 5. **Still open** — every gap and open ruling, each with its owner.
 6. **Next action** — what happens now, or what the reader decides.
 
-Explain the run's subject as a flow, not a file list. Cover every
-part the subject touches, in the order it runs — including whatever
-it touches outside the artifact: each external system, consumer,
-or dependency gets a bounded explanation (what it is, why it
-matters at this touch-point, and what the new behavior implies
-at that boundary — duplicates, ordering, partial state) or a
-named assumption with its check — never a bare name the reader
-must resolve themselves.
-Every term used is defined at first use or pointed. If explaining
-a touch-point needs a fact that isn't checkable, the unknown is
-stated — not papered over or invented.
-
-Format the close as bullet points — the reader scans, not reads.
-Every file or code reference is a link to the file (and line where
-it matters), not a path the reader must hunt for.
-
-Everyday words, short sentences; a technical term that can't be
-avoided is explained in a few words on first use. Obligation rows
-and grades stay exact — the language around them simplifies. The
-reader must be able to decide without opening a file — thin is the
+Explain the subject as a flow, not a file list — every part it
+touches in run order; each external system/consumer/dependency gets
+a bounded explanation (what it is, why it matters here, what the new
+behavior implies at that boundary) or a named assumption with its
+check — never a bare name. Terms defined at first use; uncheckable
+facts stated, never invented. Bullets; file/code refs are links;
+everyday words, short sentences; obligation rows and grades stay
+exact. The reader decides without opening a file — thin is the
 failure, not length.
 
 ## Boundary — who owns what

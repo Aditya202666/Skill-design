@@ -50,7 +50,8 @@ claim, and gets an evidence grade the same way findings do:
 driver result fields, API response shapes, config keys, enum values,
 queue payloads — cannot be graded `reasoned` when the artifact itself is
 reachable (vendored source, `@types`, installed package, a live URL
-in-repo, a runnable probe). An open doubt that costs one probe is an
+in-repo, a runnable probe; skip the probe if already run this session).
+An open doubt that costs one probe is an
 unfinished check, not an assumption to note: run it, or flag it as a
 finding. `assumed` rows must carry an owner and a named check — an
 un-owned assumption is a finding. And `assumed` is the last resort,
@@ -98,7 +99,7 @@ suspicious-but-equivalent-looking:
    actual evaluation/parse/match order — which branch is tried first, which
    matcher commits on what token, which guard is consulted in which order.
    If you cannot name the order, you have not checked equivalence.
-2. **Provenance + no mechanism = LOOK, never "looks equivalent, ship."** If
+2. **Provenance + no mechanism = LOOK, never "looks equivalent, ship".** If
    upstream shipped and reverted this exact formulation, or a deleted
    comment/test names its purpose, the suspicion outranks your inability
    to construct the counterexample — report it at LOOK with the failed
@@ -112,8 +113,8 @@ suspicious-but-equivalent-looking:
 Read-only bans edits to the repo, not execution. For every API whose
 async/error semantics a claim depends on — `await` on a non-thenable,
 `_final` vs `_flush` ordering, driver return shapes, real values of a
-runtime comparison — run a one-line probe in scratch space or cite docs.
-A probe that can't run downgrades the clearance to `reasoned` and is
+runtime comparison — run a one-line probe in scratch space or cite docs
+(a probe already run this session counts — don't re-run it). A probe that can't run downgrades the clearance to `reasoned` and is
 listed; that is cheaper than a wrong "fine". Never claim `executed`
 without the output.
 
