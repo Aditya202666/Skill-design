@@ -237,7 +237,14 @@ recollection. Repos may gitignore or commit `work/`.
 ## The close — the message is the deliverable
 
 The closing message is what the requester reads — `report.md` is the
-annex. Six blocks, in order (an empty one says so, it isn't skipped):
+annex.
+
+Plain English only — a non-technical reader must be able to
+follow it: everyday words, no jargon (a term that can't be avoided
+gets a one-line plain explanation on first use), short sentences,
+bullet points, file/code references as links.
+
+Six blocks, in order (an empty one says so, it isn't skipped):
 
 1. **The problem** — what the change is for and what it risks, in
    plain terms (output.md's "What this change does" is the model).
@@ -251,16 +258,12 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
 6. **Next action** — what happens now, or what the reader decides
    (e.g. "fix 2 and 5, the rest can follow").
 
-Explain the run's subject as a flow, not a file list — every part it
-touches in the order it runs, every external system/consumer/dependency
-bounded-explained (what it is, why it matters here, what the new
-behavior implies at that boundary) or a named assumption with its
-check; terms defined at first use; uncheckable facts stated, never
-invented. Bullets, not prose — the reader scans. File/code references
-are links. Everyday words, short sentences; technical terms explained
-in a few words on first use; paths, lines, severities stay exact. The
-reader must be able to decide without opening a file — thin is the
-failure, not length.
+Cover the subject end to end as a flow, in run order — every outside
+thing it touches gets a bounded explanation or a named assumption with
+its check; uncheckable facts stated, never invented. Paths, lines,
+severities, and grades stay exact — the language around them simplifies.
+The reader decides without opening a file — thin is the failure, not
+length.
 
 ## Boundary
 

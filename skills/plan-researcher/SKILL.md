@@ -142,7 +142,14 @@ and probe fixtures go green.
 ## The close — the message is the deliverable
 
 The closing message is what the requester reads — the corpus file is
-the annex. Six blocks, in order (an empty one says so, it isn't
+the annex.
+
+Plain English only — a non-technical reader must be able to
+follow it: everyday words, no jargon (a term that can't be avoided
+gets a one-line plain explanation on first use), short sentences,
+bullet points, file/code references as links.
+
+Six blocks, in order (an empty one says so, it isn't
 skipped):
 
 1. **The problem** — what knowledge was needed and for what, in
@@ -158,22 +165,12 @@ skipped):
    answer and who to consult.
 6. **Next action** — what the requester can now do that it couldn't.
 
-Explain the run's subject as a flow, not a file list — every part it
-touches in run order; each external system/consumer/dependency gets a
-bounded explanation (what it is, why it matters here, what the new
-behavior implies at that boundary) or a named assumption with its check
-— never a bare name. Terms defined at first use; uncheckable facts
-stated, never invented. Bullets; file/code refs are links.
-
-Everyday words, short sentences; a technical term that can't be
-avoided is explained in a few words on first use. File paths,
-sources, and the coverage manifest stay exact — the language around
-them simplifies. The reader must be able to decide whether the
-corpus now serves the need without opening the file — thin is the
-failure, not length.
-
-A research run writes to the corpus (and `gaps.md`) only — it
-changes nothing else on disk.
+Cover the subject end to end as a flow, in run order — every outside
+thing it touches gets a bounded explanation or a named assumption with
+its check; uncheckable facts stated, never invented. File paths,
+sources, and the coverage manifest stay exact — the language around them
+simplifies. The reader can decide whether the corpus serves the need
+without opening the file — thin is the failure, not length.
 
 ## Boundary — who owns what
 

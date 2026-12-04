@@ -291,7 +291,14 @@ files over recollection. `work/` is gitignored, never committed.
 ## The close — the message is the deliverable
 
 The closing message is what the requester reads — `report.md` is the
-annex. Six blocks, in order (an empty one says so, it isn't skipped):
+annex.
+
+Plain English only — a non-technical reader must be able to
+follow it: everyday words, no jargon (a term that can't be avoided
+gets a one-line plain explanation on first use), short sentences,
+bullet points, file/code references as links.
+
+Six blocks, in order (an empty one says so, it isn't skipped):
 
 1. **The problem** — what the spec asked for, in plain terms.
 2. **The verdict** — complete / mostly complete / partial, one line.
@@ -305,15 +312,11 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
 5. **Still open** — every gap and open ruling, each with its owner.
 6. **Next action** — what happens now, or what the reader decides.
 
-Explain the subject as a flow, not a file list — every part it
-touches in run order; each external system/consumer/dependency gets
-a bounded explanation (what it is, why it matters here, what the new
-behavior implies at that boundary) or a named assumption with its
-check — never a bare name. Terms defined at first use; uncheckable
-facts stated, never invented. Bullets; file/code refs are links;
-everyday words, short sentences; obligation rows and grades stay
-exact. The reader decides without opening a file — thin is the
-failure, not length.
+Cover the subject end to end as a flow, in run order — every outside
+thing it touches gets a bounded explanation or a named assumption with
+its check; uncheckable facts stated, never invented. Obligation rows and
+grades stay exact — the language around them simplifies. The reader
+decides without opening a file — thin is the failure, not length.
 
 ## Boundary — who owns what
 

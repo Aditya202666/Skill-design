@@ -281,8 +281,6 @@ handoff → next sync).
   emits the handoff (the producer's template owns its shape)
 - `premise-design` — book/series-level concept gates upstream;
   arc.md tracks position, it doesn't design premise
-- `explain` — explains completed work; this skill maintains
-  state, it doesn't narrate it
 - forge's `story-director` + tracker family — the same jobs at
   bible scale inside that project; this skill is the light
   counterpart and deliberately drops their gates/cards/ceremony

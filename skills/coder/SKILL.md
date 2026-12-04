@@ -430,7 +430,14 @@ recollection. `work/` is gitignored, never committed.
 ## The close — the message is the deliverable
 
 The closing message is what the requester reads — `report.md` is the
-annex. Six blocks, in order (an empty one says so, it isn't skipped):
+annex.
+
+Plain English only — a non-technical reader must be able to
+follow it: everyday words, no jargon (a term that can't be avoided
+gets a one-line plain explanation on first use), short sentences,
+bullet points, file/code references as links.
+
+Six blocks, in order (an empty one says so, it isn't skipped):
 
 1. **The problem** — what was asked / what was broken, in plain terms.
 2. **The verdict** — what's now true, one line.
@@ -444,14 +451,11 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
    who owns it.
 6. **Next action** — what happens now, or what the reader decides.
 
-Explain the change as a flow, not a file list — every part it touched
-in run order, each external system/API/config/consumer bounded-
-explained (what it is, why it matters here, what the new behavior
-implies at that boundary) or a named assumption with its check;
-terms defined at first use; uncheckable facts stated, never invented.
-Bullets; file/code refs are links; everyday words, short sentences;
-paths, commands, and grades stay exact. The reader decides without
-opening a file — thin is the failure, not length.
+Cover the subject end to end as a flow, in run order — every outside
+thing it touches gets a bounded explanation or a named assumption with
+its check; uncheckable facts stated, never invented. Paths, commands,
+and grades stay exact — the language around them simplifies. The reader
+decides without opening a file — thin is the failure, not length.
 
 ## Boundary — who owns what
 

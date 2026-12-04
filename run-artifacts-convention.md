@@ -10,7 +10,7 @@ forgotten.**
 
 Scope: `reviewer`, `coder`, `debugger-survey`, `debugger-deep`,
 `executor`, `executor-reconciler`, `plan-code`, `plan-ui`,
-`plan-system`, `plan-skill`, `explain` create runs.
+`plan-system`, `plan-skill` create runs.
 `plan-researcher` writes to the corpus, not `work/` — exempt.
 `mr-description` and `test-steps` stay response-only but drop their
 output under `mrs/<slug>/` when an item dir exists (per-MR
@@ -319,7 +319,6 @@ same number.
 | plan-* | dir form `runs/NN-plan-*/plan.md` — never overwritten; the card's `Plan:` line points to the latest |
 | any skill that raises an MR | card MRs-table row at raise time + `mrs/<slug>/` for its artifacts |
 | every run | card sections (Where it stands · Bugs · MRs · Test & connect · Runs row) + `index.md` row — before close |
-| explain | dir form `runs/NN-explain/` (ledger + report.md archive — the chat message IS the report; the run dir IS the artifact) |
 
 The card's `Plan:` line is one line — the canonical name stays
 discoverable while every plan version survives in its run dir:
@@ -332,15 +331,11 @@ Latest: runs/NN-plan-<x>/plan.md — run NN, <date>
 ## The close — the message is the deliverable
 
 The closing chat message is what the requester actually reads —
-`report.md` is the annex, not the other way around. For `explain`
-runs the two collapse into one: the chat message IS the report —
-the six blocks below are its shape, not an epilogue over a file —
-and the run-dir `report.md` is an archive copy, never the
-deliverable's primary surface (a file exists only on explicit
-request; length gets layering, not an attachment). Write it for the
-person who asked and was not watching, in everyday words and short
-sentences; a technical term that can't be avoided is explained in a
-few words on first use. Paths, commands, grades, counts stay exact —
+`report.md` is the annex, not the other way around. Plain English
+only — a non-technical reader must be able to follow it: everyday
+words, no jargon (a term that can't be avoided gets a one-line plain
+explanation on first use), short sentences, bullet points, file/code
+references as links. Paths, commands, grades, counts stay exact —
 the language around them simplifies.
 
 Six blocks, in order — a block that is genuinely empty says so, it
@@ -357,23 +352,9 @@ isn't skipped:
 5. **Still open** — what's undecided or unfinished, and who owns it.
 6. **Next action** — what happens now, or what the reader decides.
 
-Explain the run's subject as a flow, not a file list. Cover every
-part the subject touches, in the order it runs — including whatever
-it touches outside the artifact: each external system, consumer,
-or dependency gets a bounded explanation (what it is, why it
-matters at this touch-point, and what the new behavior implies
-at that boundary — duplicates, ordering, partial state) or a
-named assumption with its check — never a bare name the reader
-must resolve themselves.
-Every term used is defined at first use or pointed. If explaining
-a touch-point needs a fact that isn't checkable, the unknown is
-stated — not papered over or invented. Explanation/report canon:
-`~/.config/devin/research/explanation/` — check before relying on
-memory.
-
-Format the close as bullet points — the reader scans, not reads.
-Every file or code reference is a link to the file (and line where
-it matters), not a path the reader must hunt for.
+Cover the subject end to end as a flow, in run order — every outside
+thing it touches gets a bounded explanation or a named assumption
+with its check; uncheckable facts stated, never invented.
 
 The reader must be able to decide without opening a file. Thin is the
 failure this contract exists for — not length.

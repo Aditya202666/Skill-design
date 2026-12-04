@@ -242,7 +242,14 @@ gitignored, never committed.
 ## The close — the message is the deliverable
 
 The closing message is what the requester reads — `report.md` is the
-annex. Six blocks, in order (an empty one says so, it isn't skipped):
+annex.
+
+Plain English only — a non-technical reader must be able to
+follow it: everyday words, no jargon (a term that can't be avoided
+gets a one-line plain explanation on first use), short sentences,
+bullet points, file/code references as links.
+
+Six blocks, in order (an empty one says so, it isn't skipped):
 
 1. **The problem** — what was asked to be tested, in plain terms.
 2. **The verdict** — covered / specs added / gaps remain, one line.
@@ -254,20 +261,12 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
 5. **Still open** — the not-tested tail, every skip with its owner.
 6. **Next action** — what happens now, or what the reader decides.
 
-Explain the tested surface as a flow, not a file list — the
-workflows the change touches and where each could die, in the order
-they run. Every term used is defined at first use or pointed; a fact
-that isn't checkable is stated as unknown, never papered over.
-
-Format the close as bullet points — the reader scans, not reads.
-Every file or code reference is a link to the file (and line where
-it matters), not a path the reader must hunt for.
-
-Everyday words, short sentences; a technical term that can't be
-avoided is explained in a few words on first use. Paths, spec names,
+Cover the subject end to end as a flow, in run order — every outside
+thing it touches gets a bounded explanation or a named assumption with
+its check; uncheckable facts stated, never invented. Paths, spec names,
 commands, and evidence grades stay exact — the language around them
-simplifies. The reader must be able to decide without opening a
-file — thin is the failure, not length.
+simplifies. The reader decides without opening a file — thin is the
+failure, not length.
 
 ## Boundary — who owns what
 

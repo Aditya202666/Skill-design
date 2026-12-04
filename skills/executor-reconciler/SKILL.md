@@ -117,7 +117,14 @@ never committed.
 ## The close — the message is the deliverable
 
 The closing message is what the requester reads — `report.md` is the
-annex. Six blocks, in order (an empty one says so, it isn't skipped):
+annex.
+
+Plain English only — a non-technical reader must be able to
+follow it: everyday words, no jargon (a term that can't be avoided
+gets a one-line plain explanation on first use), short sentences,
+bullet points, file/code references as links.
+
+Six blocks, in order (an empty one says so, it isn't skipped):
 
 1. **The problem** — what was audited against what spec, in plain
    terms.
@@ -131,18 +138,12 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
 5. **Still open** — every unmapped obligation and who owns it.
 6. **Next action** — what happens now, or what the reader decides.
 
-Explain the run's subject as a flow, not a file list — every part it
-touches in run order; each external system/consumer/dependency gets a
-bounded explanation (what it is, why it matters here, what the new
-behavior implies at that boundary) or a named assumption with its check
-— never a bare name. Terms defined at first use; uncheckable facts
-stated, never invented. Bullets; file/code refs are links.
-
-Everyday words, short sentences; a technical term that can't be
-avoided is explained in a few words on first use. Obligation rows,
+Cover the subject end to end as a flow, in run order — every outside
+thing it touches gets a bounded explanation or a named assumption with
+its check; uncheckable facts stated, never invented. Obligation rows,
 grades, and the verdict stay exact — the language around them
-simplifies. The reader must be able to decide without opening a
-file — thin is the failure, not length.
+simplifies. The reader decides without opening a file — thin is the
+failure, not length.
 
 ## Boundary
 

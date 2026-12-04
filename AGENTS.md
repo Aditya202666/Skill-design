@@ -24,7 +24,6 @@ This is where skills are designed, versioned, benchmarked, and iterated.
 | `genral` | `~/.config/devin/skills/genral/` | `skills/genral/` | Baseline general-review arm |
 | `scout` | `~/.config/devin/skills/scout/` | `skills/scout/` | Evaluative screening — "which X" → criteria×candidates evidence matrix |
 | `council` | `~/.config/devin/skills/council/` | `skills/council/` | High-stakes decision structure — intake, briefs, seats, chaired verdict + journal |
-| `explain` | `~/.config/devin/skills/explain/` | `skills/explain/` | Explanation-as-deliverable — detailed-but-simple, always in chat |
 | `novel-premise` | `~/.config/devin/skills/novel-premise/` | `skills/novel-premise/` | Book-level design: premise contract + MC/opposition/world specs |
 | `novel-architect` | `~/.config/devin/skills/novel-architect/` | `skills/novel-architect/` | Book/arc/phase maps — the spans above the chapter |
 | `novel-planner` | `~/.config/devin/skills/novel-planner/` | `skills/novel-planner/` | Continuity state, open loops, direction briefs; owns `tools/` |
@@ -236,6 +235,21 @@ design (see REPORT.md).
   left dense — every clause traces to a postmortem. unbenched —
   wall-clock claim unverified; est. 15–25% on multi-skill pipelines,
   NOT 2x (the 2x lever is size-proportional rigor, declined).
+- explain deleted + plain-English close mandate (this commit):
+  user call — `explain` skill removed (versioned + live); boundary
+  refs cleaned in novel-sketcher/writer/planner (all three copies),
+  convention scope/table/close, AGENTS table. Corpus
+  `explanation/report-craft.md` survives — council + scout still
+  cite it for close rules; `reader-cognition.md` now orphaned
+  (no consumer — plan-researcher may prune). Close mandate
+  unified family-wide: "Plain English only — a non-technical
+  reader must be able to follow it: everyday words, no jargon
+  (unavoidable term → one-line plain explanation on first use),
+  short sentences, bullets, file/code refs as links" — upfront in
+  the 12 engineering closes + council/scout strengthened; tails
+  compressed to one paragraph (flow coverage + named assumptions +
+  per-skill stay-exact items + reader-decides line). Six blocks
+  and all payload specs unchanged. unbenched.
 
 ## Working conventions
 
@@ -245,7 +259,8 @@ design (see REPORT.md).
   including the ones that beat the skill.
 - Every claim about a skill's behavior gets a bench number or an
   "unverified" tag — same evidence bar the skills impose.
-- Every skill ends with a plain-language close — the "The close —
-  plain language" section (or a numbered rule in genral /
-  mr-description / test-steps) requires the run's final report to
-  read for a non-team-member; keep it when editing.
+- Every skill ends with a plain-language close — the "The close"
+  section (or a numbered rule in genral / mr-description /
+  test-steps) requires the run's final report to read for a
+  non-technical reader: plain English, no jargon; keep it when
+  editing.

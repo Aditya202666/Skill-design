@@ -88,8 +88,10 @@ Problem · verdict · substance (the matrix's story — shortlist,
 deciding criteria, near-dominated casualties) · verified vs
 assumed (cell counts: graded N/N, unverifiable named) · still
 open · next action (pick, dig deeper on a cell, or hand to
-council). Plain language — the reader may never have seen this
-domain. Explain the subject as a flow, not a file list: every
+council). Plain English only — a non-technical reader must
+follow it: everyday words, no jargon, short sentences; the
+reader may never have seen this domain. Explain the subject as
+a flow, not a file list: every
 part it touches outside the matrix (external system, consumer,
 dependency) gets a bounded explanation or a named unverifiable —
 never a bare name the reader must resolve. Bullet points; every

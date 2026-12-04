@@ -98,7 +98,9 @@ probes/tests live in `tests/` at repo root — gitignored like
 Problem · verdict · substance (the distribution — positions,
 deciding facts, what the overturn hunt found) · verified vs
 assumed (the assumption register) · still open · next action.
-Plain language; the record stays exact. Explain the decision's
+Plain English only — a non-technical reader must follow it:
+everyday words, no jargon, short sentences; the record stays
+exact. Explain the decision's
 subject as a flow, not a file list: every part it touches outside
 the record (external system, consumer, dependency) gets a bounded
 explanation or a named assumption + check — never a bare name.

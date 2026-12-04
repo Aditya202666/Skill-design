@@ -260,7 +260,14 @@ first; read its `manifest.md`; trust files over recollection.
 ## The close — the message is the deliverable
 
 The closing message is what the requester reads — `report.md` is the
-annex. Six blocks, in order (an empty one says so, it isn't skipped):
+annex.
+
+Plain English only — a non-technical reader must be able to
+follow it: everyday words, no jargon (a term that can't be avoided
+gets a one-line plain explanation on first use), short sentences,
+bullet points, file/code references as links.
+
+Six blocks, in order (an empty one says so, it isn't skipped):
 
 1. **The problem** — what was asked, in plain terms.
 2. **The verdict** — what the proposal became: ship, re-scope, or
@@ -275,18 +282,12 @@ annex. Six blocks, in order (an empty one says so, it isn't skipped):
 6. **Next action** — what the reader decides, or which skill picks
    the plan up (`executor`/`coder`).
 
-Explain the run's subject as a flow, not a file list — every part it
-touches in run order; each external system/consumer/dependency gets a
-bounded explanation (what it is, why it matters here, what the new
-behavior implies at that boundary) or a named assumption with its check
-— never a bare name. Terms defined at first use; uncheckable facts
-stated, never invented. Bullets; file/code refs are links.
-
-Everyday words, short sentences; a technical term that can't be
-avoided is explained in a few words on first use. Overlap verdicts
+Cover the subject end to end as a flow, in run order — every outside
+thing it touches gets a bounded explanation or a named assumption with
+its check; uncheckable facts stated, never invented. Overlap verdicts
 and evidence stay exact — the language around them simplifies. The
-reader must be able to approve or redirect without opening a file —
-thin is the failure, not length.
+reader can approve or redirect without opening a file — thin is the
+failure, not length.
 
 ## Boundary — who owns what
 
