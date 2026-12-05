@@ -16,7 +16,7 @@ description: >
   (plan-ui), skill design (plan-skill), deep research
   (plan-researcher), or root-causing a live failure (debugger-deep).
   Read-only on the repo: this skill produces a design — it never
-  implements; execution routes to coder/executor.
+  implements; execution routes to `coder`.
 ---
 
 # plan-system — architecture is tradeoffs declared, not boxes drawn
@@ -39,7 +39,7 @@ AND EVERY SACRIFICE DECLARED
 `.gitignore` entry for the work dir — see Run artifacts). The report
 states clean hands as a checkable claim (`git status` clean outside
 work artifacts + the gitignore line), not asserts it. A "go ahead"
-from the requester starts a `coder`/`executor` run — it doesn't
+from the requester starts a `coder` run — it doesn't
 extend this one.
 
 ## The Spine — run in order
@@ -214,7 +214,7 @@ clean-hands claim: no repo files modified outside `work/` + the
 | "The incumbent does its job" | Graded against what it was supposed to do, or that's an opinion — the obligation audit decides, not the vibe. |
 | "Two options is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real option + one strawman fails S5. |
 | "The chosen option doesn't need a weakness list" | ATAM is the tradeoff bar — a pick with no named sacrifice fails it. State the weaknesses + flip condition. |
-| "The user's go-ahead means implement" | A go-ahead starts an executor/coder run. A plan run never edits the repo. |
+| "The user's go-ahead means implement" | A go-ahead starts a coder run. A plan run never edits the repo. |
 | "The agent/operator wouldn't do anything dangerous" | Intent is not enforcement — the incident record is boring intent meeting substrate surprise. Gate the action surface. |
 | "We can add rollback later" | Revert path is a design element — a risky element without one fails the same bar as an unnamed sacrifice. |
 | "The corpus doesn't cover this vendor" | Log it to `gaps.md` — gate the decision, never bluff capabilities. |
@@ -260,6 +260,6 @@ Read-only on the repo — clean-hands claim per canon §8.
   protocols" routes there; a plan hitting a canon boundary logs
   the gap for it.
 - **`coder`** owns implementation — plan-system hands slices down.
-- **`executor`** consumes the spec; **`debugger-deep`** owns
+- **`coder`** consumes the spec; **`debugger-deep`** owns
   "the system is failing" diagnosis; **`reviewer`** owns diff
   defects.

@@ -153,7 +153,7 @@ mirror.
 - **`plan-code` / `plan-ui` / `plan-system` / `plan-skill`** consume
   this skill's output — a planning run that hits a knowledge
   boundary logs to `gaps.md`; this skill drains the queue.
-- **`coder`, `executor`, `reviewer`, `debugger-*`** — any skill may
+- **`coder`, `reviewer`, `debugger-*`** — any skill may
   read corpus files; this skill is the only writer.
 - Quick lookups don't need a corpus file — this skill writes
   durable canon, not answers.

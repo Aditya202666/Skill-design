@@ -15,7 +15,7 @@ description: >
   career/business/move/one-way-door calls — even without the word
   "council". NOT for build/implementation planning (plan-*), deep
   research (plan-researcher), evaluative "which X" screening
-  (scout), executing a decided spec (executor), debugging
+  (scout), executing a decided spec (coder), debugging
   (debugger-deep), code review (reviewer), or reversible
   low-stakes asks — those get decide-fast.
 ---
@@ -101,8 +101,9 @@ gitignored) and nowhere else.**
   matrix from scout arrives as this council's record.
 - **`plan-researcher`** owns durable canon; briefers consume it and
   log gaps, never write it.
-- **`plan-*`** owns build plans; **`executor`** owns what happens
-  after "build" wins; **`reviewer`/`debugger-*`** own code truth.
+- **`plan-*`** owns build plans; **`coder`** owns what happens
+  after "build" wins; **`executor-reconciler`** audits coverage;
+  **`reviewer`/`debugger-*`** own code truth.
 - Council is not therapy — clinical dimensions get named, scoped
   out, and referred, never diagnosed (elicit.md carries the line).
 

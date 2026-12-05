@@ -134,7 +134,7 @@ to latest). Descriptions/test steps are per-MR current text
 (`mrs/<slug>/`, latest overwrites).
 
 Per-skill working artifacts (inside the run dir or item level):
-executor + executor-reconciler → `ledger.md` · debugger-deep →
+executor-reconciler → `ledger.md` · debugger-deep →
 trigger artifact + `coverage.md` · debugger-survey → `coverage.md`
 · reviewer → `hunt-table.md` when hunts exceed response size ·
 plan-* → `plan.md` (never overwritten) · mr-description/test-steps

@@ -11,7 +11,7 @@ description: >
   me/Y", "what kind of X should I pick" — even without the word
   "scout". NOT for canon-building/deep domain research
   (plan-researcher), deliberating a framed high-stakes decision
-  (council), executing a decided spec (executor), or trivially-
+  (council), executing a decided spec (coder), or trivially-
   known picks.
 ---
 
@@ -91,7 +91,7 @@ personal criteria stay in `work/` — local and gitignored.
 - **`council`** owns deliberation on framed decisions — scout
   ends at ranked shortlist; finalists needing values/tradeoff
   judgment hand off with the matrix as the record.
-- **`executor`** owns pick-then-implement chains.
+- **`coder`** owns pick-then-implement chains.
 - **`elicit`-shaped intake** for personal criteria borrows
   council's intake subset (objectives-first) — one skill's
   machinery, not a duplicated battery.

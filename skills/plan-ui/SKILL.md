@@ -15,7 +15,7 @@ description: >
   backend architecture (plan-system), writing components (coder), or
   deep design research (plan-researcher). Read-only on the repo:
   this skill produces a spec — it never writes JSX/CSS; execution
-  routes to coder/executor.
+  routes to `coder`.
 ---
 
 # plan-ui — form follows psychological function, never the reverse
@@ -39,7 +39,7 @@ NO PLAN WITHOUT CHECKED CLAIMS, OWNED UNKNOWNS, NAMED CUTS
 `.gitignore` entry for the work dir — see Run artifacts). The report
 states clean hands as a checkable claim (`git status` clean outside
 work artifacts + the gitignore line), not asserts it. A "go ahead"
-from the requester starts a `coder`/`executor` run — it doesn't
+from the requester starts a `coder` run — it doesn't
 extend this one.
 
 ## The Spine — run in order
@@ -205,7 +205,7 @@ entry — verified, not asserted.
 | "Two directions is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real direction + one strawman fails S5. |
 | "The implementer picks reasonable values" | Invented spacing is how every surface drifts. Name the scale and the px — or the plan specs nothing. |
 | "The chosen option doesn't need a weakness list" | Hiding the pick's cost sells the design instead of checking it. State it — with the flip condition. |
-| "The user's go-ahead means implement" | A go-ahead starts an executor/coder run. A plan run never edits the repo. |
+| "The user's go-ahead means implement" | A go-ahead starts a coder run. A plan run never edits the repo. |
 | "The corpus doesn't cover this" | Log it to `gaps.md` — degrade to convention + GATED, never bluff. |
 
 ## Red flags — STOP and go back a phase
@@ -254,5 +254,5 @@ Read-only on the repo — clean-hands claim per canon §8.
   logs the gap for it.
 - **`coder`** owns component implementation — plan-ui hands specs
   down; it doesn't write JSX/CSS.
-- **`executor`** consumes the spec; **`reviewer`** owns diff
+- **`coder`** consumes the spec; **`reviewer`** owns diff
   defects; **`debugger-*`** owns "the screen is broken" diagnosis.

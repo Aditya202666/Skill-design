@@ -148,7 +148,7 @@ candidates. Cells: `value · source · grade · as-of`.
 Shortlist + tradeoff narrative + rank-distribution + honest tail
 (unverifiable cells, what flips the ranking, domain ceiling).
 Handoff: finalists needing judgment under values → council gets
-the matrix as its record; pick-and-build → executor.
+the matrix as its record; pick-and-build → coder.
 
 ## Degrade clause
 

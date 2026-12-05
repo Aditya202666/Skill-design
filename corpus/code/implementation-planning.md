@@ -3,7 +3,7 @@ topic: code/implementation-planning
 sources: [spec-kit docs, deep-plan/Boris Tane workflow, premise-verifier agent (claudecode.directory), Agent Smith methodology, dazlab SDD scouting, vernonmcintosh recon-before-build, Pre-IMPL Forensic Discipline, vertical-slicing canon (INVEST/dojo), RFC canon (Google/Uber/Sourcegraph/Graph Protocol/luketurner)]
 last-verified: 2026-11-16
 coverage: [premise-verification verdicts CONFIRMED/PARTLY-STALE/REFUTED + 5 verification rules (file:line EXACT/MOVED/GONE, re-derive numbers w/ command, capability-not-identifier, exists-vs-reachable, derive-sets-from-consumers), conditional-scout cost rule, existing-work detection (capability search, git archaeology, prior decisions, unfalsifiable-checked ban), 5-part plan approval rule + interrogation questions, vertical slicing + INVEST + dependency math + honest counter-case, 8 required plan sections, RFC/design-doc structures (Google/Uber/Sourcegraph/GraphProtocol), anti-patterns]
-boundary: does not cover UI/UX design, system architecture, or skill authoring — see ui/, system-design/, skill-design/ domains; does not cover executing the plan (executor skill) or writing code (coder); premise-check depth is conditional on claim uncertainty
+boundary: does not cover UI/UX design, system architecture, or skill authoring — see ui/, system-design/, skill-design/ domains; does not cover executing the plan (the doing skills — coder et al.) or writing code (coder); premise-check depth is conditional on claim uncertainty
 ---
 
 # Code planning — reference for `plan` mode `code`
@@ -128,7 +128,8 @@ rejected and why.*
 | Risks + rollback | blast radius per slice; how each reverts | named |
 | What we cut | scope removed + why | required — see stance |
 
-Output feeds `executor`: slice done-evidence = obligation phrasing;
+Output feeds the doing skill: slice done-evidence = checkable
+outcome phrasing;
 verified-premises section = spec sanity gate input.
 
 ## 7. RFC/design-doc canon (when the plan needs depth)

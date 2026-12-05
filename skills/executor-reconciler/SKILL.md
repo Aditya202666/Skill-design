@@ -105,8 +105,9 @@ clean-hands claim per canon §8.
 
 ## Boundary
 
-- **`executor`** owns executing a spec forward — this skill audits
-  backward; it never produces the artifact.
+- **the doing skills** (`coder`, `debugger-*`, `tester`) own
+  executing forward — this skill audits backward; it never produces
+  the artifact.
 - **`reviewer`** owns defect hunting — executor-reconciler checks coverage;
   defects found get handed over.
 - **`debugger-deep`** owns root cause — a "bug" that was never

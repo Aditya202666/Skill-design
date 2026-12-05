@@ -11,7 +11,7 @@ This is where skills are designed, versioned, benchmarked, and iterated.
 | `coder` | `~/.config/devin/skills/coder/` | `skills/coder/` | Write-time verification discipline |
 | `debugger-survey` | `~/.config/devin/skills/debugger-survey/` | `skills/debugger-survey/` | Repo bug catalog, read-only |
 | `debugger-deep` | `~/.config/devin/skills/debugger-deep/` | `skills/debugger-deep/` | Symptom → reproduced cause → verified fix |
-| `executor` | `~/.config/devin/skills/executor/` | `skills/executor/` | Spec→obligation coverage, execute forward |
+| `noter` | `~/.config/devin/skills/noter/` | `skills/noter/` | Persistent notes + todos — global cross-repo memory store |
 | `executor-reconciler` | `~/.config/devin/skills/executor-reconciler/` | `skills/executor-reconciler/` | Coverage audit — was everything asked produced |
 | `plan-code` | `~/.config/devin/skills/plan-code/` | `skills/plan-code/` | Code ticket/bug/feature → verified implementation plan |
 | `plan-ui` | `~/.config/devin/skills/plan-ui/` | `skills/plan-ui/` | Interface/UX design grounded in psychology — gate on missing brand/audience inputs |
@@ -269,6 +269,23 @@ design (see REPORT.md).
   `explanation/output-styles.md` (i-have-adhd + caveman fetched).
   genral/mr-description/test-steps keep own contracts; novel-*
   untouched. unbenched — wall-clock still unverified.
+- noter iter (this commit): `executor` DELETED → `noter` — slim
+  standalone companion (~160 lines): global memory store
+  `~/.config/devin/memory/` (index.md active-scan layer +
+  month-sharded notes/ + open-loops.md), 4-edge relational model
+  (relates_to/part_of/supersedes/provenance), two update verbs
+  (refresh-in-place vs supersede), selectivity gate, session
+  flush, done-needs-evidence-line todos. Market anchors fetched:
+  engram, session-memory, mnemo, claude-mem, basic-memory,
+  context-handoff. Reference sweep: ~30 executor mentions across
+  13 skill files + scout aux rewritten to coder/reconciler;
+  run-and-report artifact row + miss-shapes owner cells +
+  implementation-planning output line updated; gaps.md
+  2026-11-28 agent-memory entry RESOLVED. Accepted tradeoff:
+  spec-scale forward tracking drops to todo granularity +
+  reconciler audits (flip condition in work/executor-slim plan).
+  Live executor moved to /tmp/executor-skill-backup-20261205/.
+  unbenched — fixtures owed.
 
 ## Working conventions
 

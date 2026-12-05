@@ -14,9 +14,9 @@ description: >
   architecture or observability (plan-system), designing skills
   (plan-skill), deep research (plan-researcher), single-obligation
   code tasks (coder's Frame owns those), executing a spec
-  (executor), or root-causing a failure (debugger-deep).
+  (coder), or root-causing a failure (debugger-deep).
   Read-only on the repo: this skill produces a plan — it never
-  writes code; execution routes to coder/executor.
+  writes code; execution routes to `coder`.
 ---
 
 # plan-code — a plan is checkable claims, not a vision
@@ -44,7 +44,7 @@ cuts nothing didn't look — or is approving everything it saw.
 `.gitignore` entry for the work dir — see Run artifacts). The report
 states clean hands as a checkable claim (`git status` clean outside
 work artifacts + the gitignore line), not asserts it. A "go ahead"
-from the requester starts a `coder`/`executor` run — it doesn't
+from the requester starts a `coder` run — it doesn't
 extend this one; implementation inside a plan run is the skill
 failing at its one job.
 
@@ -163,7 +163,7 @@ BEFORE planning (skip the read if already in context this session).
 - **S6 — vertical slices + the coverage map.** Each slice lands
   independently verifiable; the honest counter-case is
   foundation-first when the end state is unarguable. Output feeds
-  executor: slices carry obligation-phrased done-evidence.
+  the doing skill: slices carry checkable done-evidence.
   **Every requirement in the ask lands inside a slice** — the plan
   carries the map (requirement → slice); a requirement with no slice
   is a finding named in the plan, not a silent omission. One plan
@@ -176,7 +176,7 @@ BEFORE planning (skip the read if already in context this session).
   skip if already in context) —
   each shape hit is a break-risk entry the census can't generate.
   This break-risk list is
-  executor/coder's verification target downstream: they attempt to
+  coder's verification target downstream: it attempts to
   break each entry. A slice with no break-risk named either touches
   nothing that works — say why — or wasn't examined.
   **Every slice names its revert path.** An irreversible step inside
@@ -263,7 +263,7 @@ clean-hands claim: no repo files modified outside `work/` + the
 | "I'll just ask the user everything" | Ask only what you can't verify or rule — rulings cover the rest, ledgered. |
 | "Prod probably behaves like the code says" | "Probably" about prod is an unasked question — the requester is a reachable source; ask before you ledger `assumed`. |
 | "The plan proves the design works" | The plan's job includes naming where it can break — a slice with no break-risk list wasn't examined. |
-| "The user's go-ahead means implement" | A go-ahead starts an executor/coder run. A plan run never edits the repo. |
+| "The user's go-ahead means implement" | A go-ahead starts a coder run. A plan run never edits the repo. |
 | "The clean rewrite is simpler" | A big-bang cutover can't be half-reverted — expand→migrate→contract exists; the smallest blast-radius option is the default pick. |
 | "Nothing calls this anyway" | You counted *local* callers — exported/published contracts have consumers grep can't see; the preserving shape is the default. |
 | "Rollback is an ops concern" | Revert path is per-slice plan content — an irreversible step with no gate fails the plan. |
@@ -314,8 +314,9 @@ Read-only on the repo — clean-hands claim per canon §8.
   topic over.
 - **`coder`** owns line correctness + write-time checks — plan-code
   hands slices down; it doesn't write the code.
-- **`executor`** owns spec→coverage forward — plan-code produces the
-  spec/slices executor consumes.
+- **`coder`** consumes the spec/slices for implementation —
+  plan-code produces them; **`executor-reconciler`** owns
+  coverage audits.
 - **`debugger-deep`/`debugger-survey`** own root cause and repo
   hunts — "X is broken" routes to debug when diagnosis IS the
   question; plan-code picks up once the fix-shape is known.

@@ -459,9 +459,9 @@ Commits land on ticket-named branches per canon §3 — never
 - **Post-hoc hunting**: `review` owns the assembled diff. Review
   findings that were write-time misses come back here as worked
   examples — that's how this file sharpens.
-- **Spec coverage**: `executor`/`executor-reconciler` own the obligation
-  ledger — this skill proves the lines are right; they prove the ask
-  was covered and audited.
+- **Spec coverage**: `executor-reconciler` owns coverage audits —
+  this skill proves the lines are right; the audit proves the ask
+  was covered.
 - **Test authorship**: `tester` owns designed test artifacts — e2e
   specs and authored suites. This skill's probes and scratch tests
   are verification, not deliverables.

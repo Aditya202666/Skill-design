@@ -88,4 +88,4 @@ Clean-hands claim per canon §8.
 - **`coder`** owns how fixes get written once one is picked.
 - **`reviewer`** owns defect-hunting a diff — a survey hunts the
   whole repo's health, reviewer hunts a change.
-- **`executor`/`executor-reconciler`** own spec coverage — orthogonal axis.
+- **`executor-reconciler`** owns spec coverage — orthogonal axis.

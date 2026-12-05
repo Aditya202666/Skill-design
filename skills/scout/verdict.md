@@ -53,5 +53,5 @@ Ceiling: <the domain's honest limit>
 - → **council**: the matrix + criteria.md ship as the decision's
   record — the council inherits the screened evidence, not a
   fresh start.
-- → **executor**: pick-and-build chains hand the chosen option +
+- → **coder**: pick-and-build chains hand the chosen option +
   the verified cells as implementation context.

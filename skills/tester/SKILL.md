@@ -238,9 +238,9 @@ suites per the scope table) — never the service-repo MR.
   blind-spot finding ("no spec would catch this death") hands off
   here.
 - **`test-steps`** owns human-facing How to Test instructions.
-- **`executor`** owns the obligation ledger — a "covered by test"
-  obligation gets its evidence from a tester run, or stays `open`.
-- **`executor-reconciler`** owns spec→coverage audits.
+- **`executor-reconciler`** owns spec→coverage audits — a "covered
+  by test" claim's evidence is a tester run's kill ledger or a
+  suite entry that exists and kills; "code works" doesn't tick it.
 - **`debugger-deep`/`debugger-survey`** own root cause and repo bug
   hunts — a failing test that needs diagnosis hands off there; a
   fixed bug routes BACK here for the regression spec (the e2e rule:

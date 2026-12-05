@@ -39,7 +39,7 @@ adjacency walk didn't generate.
 |---|---|---|---|
 | S-1 | **removed read** — a field read, guard, or lookup deleted or demoted to a fallback | What did each direction of this signal guard — the grant AND the veto? A signal noisy in one direction can be load-bearing in the other; decompose it before deleting | coder ck8 · reviewer P-2 |
 | S-2 | **speculative read** — `x?.field` / `x.field` newly added | Was this field seen emitted on THIS entity type — not inferred from a sibling type, not remembered? Check what the producer actually writes | coder ck1 · reviewer S-3 |
-| S-3 | **absent-as-fact** — `x ?? lit`, `x \|\| lit`, defaults applied to externally-shaped data | Is absent being rewritten as zero/empty/`""` — a wipe (stored value lost) or a falsification (unknown read as a fact)? Missing ≠ zero; absent → keep-old/COALESCE or the prior behavior | coder ck9 family · reviewer A-1 silent-wipe · executor gate-boundary rows |
+| S-3 | **absent-as-fact** — `x ?? lit`, `x \|\| lit`, defaults applied to externally-shaped data | Is absent being rewritten as zero/empty/`""` — a wipe (stored value lost) or a falsification (unknown read as a fact)? Missing ≠ zero; absent → keep-old/COALESCE or the prior behavior | coder ck9 family · reviewer A-1 silent-wipe · coder ck4/5 per-variant pass+fire cases |
 | S-4 | **payload arithmetic** — `+f`, `Number()`, `parseInt`, `toFixed`, arithmetic on externally-shaped fields | Trace one malformed element (missing, null, non-numeric, localized) end-to-end to where it persists — does `"NaN"`/`"0.00"` land in stored output? | coder ck4 · reviewer A-1 |
 | S-5 | **new external call** — first redis/http/db/fs call in a function, or a call placed outside the enclosing error boundary | If it throws, which boundary catches — and does the throw change this function's contract for callers that existed before the change? | coder ck2/9 · reviewer P-3/D-3 |
 | S-6 | **unconditional release** — `del`, `unlock`, `release`, `DELETE FROM`, bare cleanup on a shared resource | Conditional on ownership? What re-acquires the resource in the window between my check and my delete? Release must be conditional (token + compare-and-delete) | coder ck9 · reviewer C-2 — named shape, new clause |
@@ -60,9 +60,8 @@ adjacency walk didn't generate.
 - **plan-code** — at S6: the break-risk list draws from census +
   incumbent audit + this table; S-8 applies to risks the plan
   itself names.
-- **executor** — derived rows: an executor consuming a plan whose
-  S6 used the table inherits the rows; a spec without them gets
-  the scan run at P0.
+- **coder** — the diff scan at check 5b already runs this table;
+  a plan whose S6 used it hands coder pre-seeded break-targets.
 
 ## Worked examples (the evidence behind each row)
 

@@ -16,7 +16,7 @@ description: >
   (plan-researcher), or writing the SKILL.md itself — v1 scope ends
   at plan + bench design; building is downstream execution.
   Read-only on the repo: this skill produces a plan — it never
-  writes the SKILL.md; execution routes to coder/executor.
+  writes the SKILL.md; execution routes to `coder`.
 ---
 
 # plan-skill — a skill proposal that survives its own audit
@@ -40,7 +40,7 @@ AND A BENCH THAT CAN KILL THE SKILL IT PROPOSES
 `.gitignore` entry for the work dir — see Run artifacts). The report
 states clean hands as a checkable claim (`git status` clean outside
 work artifacts + the gitignore line), not asserts it. A "go ahead"
-from the requester starts a `coder`/`executor` run — it doesn't
+from the requester starts a `coder` run — it doesn't
 extend this one.
 
 ## The Spine — run in order
@@ -160,7 +160,7 @@ is reported ("claims found: N").
   skill the plan proposes.
 - **v1 scope:** plan + bench design. Building the SKILL.md is
   downstream execution; the plan's slices carry done-evidence so
-  executor can consume them.
+  the doing skill can consume them.
 
 ## Corpus + gap logging
 
@@ -213,7 +213,7 @@ not asserted.
 | "X is just how it is" | In software the limit is usually craft, not physics — name who solved it better, or the ceiling is unearned. |
 | "The incumbent does its job" | Graded against what it promised, or that's an opinion — the obligation audit decides, not the vibe. |
 | "Two options is enough" | Two is the count *after* the space is enumerated — the enumeration IS the work. One real option + one strawman fails S5. |
-| "The user's go-ahead means implement" | A go-ahead starts an executor/coder run — building the SKILL.md is downstream execution, not this run. |
+| "The user's go-ahead means implement" | A go-ahead starts a coder run — building the SKILL.md is downstream execution, not this run. |
 | "The corpus doesn't cover this domain" | Log it to `gaps.md` — convention + unknowns, never bluffed canon. |
 
 ## Red flags — STOP and go back a phase
@@ -261,5 +261,5 @@ Read-only on the repo — clean-hands claim per canon §8.
   authoring methods" routes there; a plan-skill run needing domain
   canon logs the gap for it.
 - **`coder`** owns the SKILL.md write itself (downstream);
-  **`executor`** consumes the plan; **`reviewer`** owns diff
+  **`coder`** consumes the plan; **`reviewer`** owns diff
   defects on the result.
