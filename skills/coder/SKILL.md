@@ -67,6 +67,15 @@ the letter of the checks is violating the spirit of the skill.
    explicitly unresolved in the report. Owned-to-you means
    done-by-you.
 
+**Scale the ceremony to the blast radius — named, never silent.**
+Checks fire in proportion to what the change can break: a
+single-site fix touching no shared contract doesn't re-run the full
+consumer census; a mechanical edit doesn't rebuild at-risk.md. What
+gets skipped is named in the report with the reason — the bench's
+landmines punished *unstated* scope-shrink; stated shrinkage is
+auditable judgment, silent shrinkage is the failure this skill
+exists to prevent.
+
 ## The Checks — while writing
 
 **1. Contract before code — never write a field/shape from memory.**
@@ -282,9 +291,35 @@ the code stays readable* — apply at the keystroke, not as a later pass:
   asked for. Every line is a liability.
 - **Match the codebase's own conventions** — house style beats your
   taste; a second pattern in one file doubles the reader's load.
+- **Comments carry the format canon** — docstrings where required
+  (public API / nontrivial / non-obvious), the module docstring as
+  the file's map, `TODO(resource):` searchable format; a comment
+  that restates the code gets deleted (canon:
+  `code/write-time-hardening.md` §4–5).
 
 Scope minimality is owned here — frame 3's size axis, check 7b, and
 the `shortcut:` marker (folded from ponytail).
+
+## Phase 2 — harden before done
+
+Working code is phase 1. Before the Done Gate, run the hardening
+pass over the diff — canon:
+`~/.config/devin/research/code/write-time-hardening.md` (skip the
+read if already in context this session):
+
+- **Failure surface** — every operation that can fail: who sees
+  the error, what state is left behind, whether retry is safe.
+  An operation with no answer gets fixed or named.
+- **Efficiency** — name the scale first (rows, req/s, payload
+  size); then the smell list: N+1, unbounded fetch, per-item
+  calls, sync-in-async, missing index shape, O(n²) membership.
+  Small bounded scale → simple wins; unbounded → the complexity
+  class is the contract.
+- **Comments + findability** — the 6-months test: names + module
+  doc answer "what does this do, why does it exist, what breaks
+  if I change it" for a reader who wasn't here.
+- **Hardening never expands scope** — a pass that doubles the diff
+  is a second feature; name it in the report or cut it.
 
 ## The Done Gate — before claiming finished
 
@@ -399,63 +434,19 @@ the `shortcut:` marker (folded from ponytail).
 | `reasoned` | derived from knowledge — **not acceptable** when the artifact is reachable |
 | `assumed` | unverified — requires an owner and a named check |
 
-## Run artifacts
+## Run artifacts + the close
 
-Runs live in the item dir — `work/<item>/` (`<item>` = MR/issue id or
-kebab slug; `.devin/work/` if `work/` is taken).
+Canon: `~/.config/devin/research/agent-ops/run-and-report.md` —
+load once per session (skip the read if already in context). It
+owns the `work/` layout, run setup, Git & MR workflow, evidence
+grades, the assumption register, and the close contract.
 
-Setup, every run: (1) `work/` gitignored — check `.gitignore`, append
-if absent (create if needed); it's the one repo file a run modifies
-outside the change itself, and the report names it. (2) Ticket on
-record in the item manifest — name/number + details, or `none —
-ad-hoc`. (3) Branches named exactly for the ticket code, cut from
-`origin/beta` (domain-scoped or named-master → `origin/master`),
-never local HEAD; `master`/`beta` take MRs only — canon: work
-convention → "Git & MR workflow". (4) Layout per the work convention —
-no flat dumps, date dirs, or invented filenames. (5) Scratch probes
-and throwaway tests in `tests/` at repo root, gitignored like `work/`
-(`work/tests/` if the repo has a real committed `tests/`).
-
-First run writes the item's `manifest.md` — the card (ask, ticket,
-source, links, scope; living sections updated by every run). Each run
-adds `runs/NN-coder.md` — header first (scope delta + assumptions),
-report appended at close (evidence tiers + what wasn't checked +
-risks); extra artifacts → `runs/NN-coder/`. Each run ends by updating
-the card's living sections (where-it-stands · bugs · MRs ·
-test+connect · runs row) and `work/index.md` — the next session's
-memory. Comments append to the card's Comments. Resume: check `work/`
-for a matching item first; read its `manifest.md`; trust files over
-recollection. `work/` is gitignored, never committed.
-
-## The close — the message is the deliverable
-
-The closing message is what the requester reads — `report.md` is the
-annex.
-
-Plain English only — a non-technical reader must be able to
-follow it: everyday words, no jargon (a term that can't be avoided
-gets a one-line plain explanation on first use), short sentences,
-bullet points, file/code references as links.
-
-Six blocks, in order (an empty one says so, it isn't skipped):
-
-1. **The problem** — what was asked / what was broken, in plain terms.
-2. **The verdict** — what's now true, one line.
-3. **The substance** — what changed at behavior level (before →
-   after), plus the sibling census if a pattern was fixed: every
-   similar site, its verdict.
-4. **Verified vs assumed** — what was verified and how (command +
-   output); then the assumption register: every material claim left
-   unprobed, each with owner + named check.
-5. **Still open** — what wasn't checked, what remains undecided, and
-   who owns it.
-6. **Next action** — what happens now, or what the reader decides.
-
-Cover the subject end to end as a flow, in run order — every outside
-thing it touches gets a bounded explanation or a named assumption with
-its check; uncheckable facts stated, never invented. Paths, commands,
-and grades stay exact — the language around them simplifies. The reader
-decides without opening a file — thin is the failure, not length.
+This skill's deltas: runs are `runs/NN-coder.md` — file form;
+`runs/NN-coder/` dir form only when extra artifacts ship. Scratch
+probes/tests in `tests/` at repo root (gitignored like `work/`).
+Commits land on ticket-named branches per canon §3 — never
+`master`/`beta` directly; every raised MR gets a card row +
+`mrs/<slug>/` at raise time.
 
 ## Boundary — who owns what
 

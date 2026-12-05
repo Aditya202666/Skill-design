@@ -215,58 +215,18 @@ note it in the report so COVERAGE.md stays true.
 | `reasoned` | derived, not run — below the bar for a kill claim |
 | `assumed` | unverified — owner + named check required; never rounds up |
 
-## Run artifacts
+## Run artifacts + the close
 
-Runs live in the item dir — `work/<item>/` (`<item>` = ticket id or
-kebab slug; `.devin/work/` if `work/` is taken), inside the repo where
-the artifact lands (e2e-tests for spec work, the service repo for
-scratch suites).
+Canon: `~/.config/devin/research/agent-ops/run-and-report.md` —
+load once per session (skip the read if already in context). It
+owns the `work/` layout, run setup, Git & MR workflow, evidence
+grades, the assumption register, and the close contract.
 
-Setup, every run: (1) `work/` gitignored — check `.gitignore`, append
-if absent (create if needed); the one repo file a run modifies outside
-the test artifacts, and the report names it. (2) Ticket on record in
-the item manifest — name/number + details, or `none — ad-hoc`. (3)
-Layout per the work convention — no flat dumps, date dirs, or
-invented filenames. (4) Scratch probes/tests in `tests/` at repo root,
-gitignored like `work/` — e2e-tests has a real committed `tests/` (that
-IS the artifact), so scratch goes to `work/tests/` there.
-
-First run writes the item's `manifest.md` — the card. Each run adds
-`runs/NN-tester/` — dir form (`report.md` coverage table + kill
-ledger + not-tested tail, plus authored spec paths). Each run ends by
-updating the card's living sections + `work/index.md` — the next
-session's memory. Resume: check `work/` for a matching item first;
-read its `manifest.md`; trust files over recollection. `work/` is
-gitignored, never committed.
-
-## The close — the message is the deliverable
-
-The closing message is what the requester reads — `report.md` is the
-annex.
-
-Plain English only — a non-technical reader must be able to
-follow it: everyday words, no jargon (a term that can't be avoided
-gets a one-line plain explanation on first use), short sentences,
-bullet points, file/code references as links.
-
-Six blocks, in order (an empty one says so, it isn't skipped):
-
-1. **The problem** — what was asked to be tested, in plain terms.
-2. **The verdict** — covered / specs added / gaps remain, one line.
-3. **The substance** — what the suite now proves: each spec, the
-   failure it kills, and the seen-red evidence.
-4. **Verified vs assumed** — what ran (green + red evidence); then
-   the assumption register: every material claim left unprobed,
-   each with owner + named check.
-5. **Still open** — the not-tested tail, every skip with its owner.
-6. **Next action** — what happens now, or what the reader decides.
-
-Cover the subject end to end as a flow, in run order — every outside
-thing it touches gets a bounded explanation or a named assumption with
-its check; uncheckable facts stated, never invented. Paths, spec names,
-commands, and evidence grades stay exact — the language around them
-simplifies. The reader decides without opening a file — thin is the
-failure, not length.
+This skill's deltas: runs are `runs/NN-tester/` dir form —
+`report.md` carries the coverage-vs-use-cases table + kill ledger
++ not-tested tail + authored spec paths. The committed test
+artifact lands in e2e-tests (or gitignored `tests/` for scratch
+suites per the scope table) — never the service-repo MR.
 
 ## Boundary — who owns what
 

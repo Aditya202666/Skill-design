@@ -82,30 +82,18 @@ P6   JOURNAL    the durable record (journal.md)
 - **"Insufficient information" is a verdict.** A confident answer
   on an empty record is the failure.
 
-## Run artifacts
+## Run artifacts + the close
 
-`work/<item>/runs/NN-council/` per house convention:
+Canon: `~/.config/devin/research/agent-ops/run-and-report.md` —
+load once per session (skip the read if already in context). It
+owns the `work/` layout, run setup, Git & MR workflow, evidence
+grades, the assumption register, and the close contract.
+
+This skill's deltas: runs are `runs/NN-council/` dir form —
 `case-file.md`, `briefs/`, `positions/`, `cross-exam.md`,
-`verdict.md` + `decision.md` journal pointer. Setup: gitignore →
-ticket → layout. **The case file is sensitive personal material —
-it lives in `work/` (local, gitignored) and nowhere else.** Scratch
-probes/tests live in `tests/` at repo root — gitignored like
-`work/`; if the repo already has a real `tests/`, use
-`work/tests/` — never hide real tests.
-
-## The close — six blocks
-
-Problem · verdict · substance (the distribution — positions,
-deciding facts, what the overturn hunt found) · verified vs
-assumed (the assumption register) · still open · next action.
-Plain English only — a non-technical reader must follow it:
-everyday words, no jargon, short sentences; the record stays
-exact. Explain the decision's
-subject as a flow, not a file list: every part it touches outside
-the record (external system, consumer, dependency) gets a bounded
-explanation or a named assumption + check — never a bare name.
-Bullet points; every file/code reference is a link, not a path
-to hunt for.
+`verdict.md` + `decision.md` journal pointer. **The case file is
+sensitive personal material — it lives in `work/` (local,
+gitignored) and nowhere else.**
 
 ## Boundary — who owns what
 

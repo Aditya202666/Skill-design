@@ -69,58 +69,17 @@ wasn't probed · owner · the check that would settle it. A `reasoned`/
 `assumed` on a material claim while a probe was reachable is a finding
 against the run, not a grade — probe or explain.
 
-## Run artifacts
+## Run artifacts + the close
 
-Runs live in the item dir — `work/<item>/` (`<item>` = issue/audit id
-or kebab slug; `.devin/work/` if `work/` is taken).
+Canon: `~/.config/devin/research/agent-ops/run-and-report.md` —
+load once per session (skip the read if already in context). It
+owns the `work/` layout, run setup, Git & MR workflow, evidence
+grades, the assumption register, and the close contract.
 
-Setup, every run: (1) `work/` gitignored — check `.gitignore`, append
-if absent (create if needed); sole repo edit for this read-only
-skill, and the report names it. (2) Ticket on record in the item
-manifest — name/number + details, or the ask verbatim. (3) Layout
-per the work convention — no flat dumps, date dirs, or invented
-filenames. (4) Scratch probes/tests in `tests/` at repo root,
-gitignored like `work/` (`work/tests/` if the repo has a real
-committed `tests/`).
-
-First run writes the item's `manifest.md` — the card (scope, ticket,
-links, assumptions). Each run adds `runs/NN-debugger-survey/` — dir
-form (`coverage.md` ledger + `report.md` catalog + verdict). Each run
-ends by updating the card's living sections + `work/index.md` — the
-next session's memory. Resume: check `work/` for a matching item
-first; read its `manifest.md`; trust files over recollection.
-`work/` is gitignored, never committed.
-
-## The close — the message is the deliverable
-
-The closing message is what the requester reads — `report.md` is the
-annex.
-
-Plain English only — a non-technical reader must be able to
-follow it: everyday words, no jargon (a term that can't be avoided
-gets a one-line plain explanation on first use), short sentences,
-bullet points, file/code references as links.
-
-Six blocks, in order (an empty one says so, it isn't skipped):
-
-1. **The problem** — what was surveyed and why, in plain terms.
-2. **The verdict** — N real findings / repo is clean, one line.
-3. **The substance** — the top findings: each what breaks, who it
-   affects, and the fix direction.
-4. **Verified vs assumed** — the coverage ledger in one line
-   (files/dirs read vs skipped); then the assumption register:
-   every material claim left unprobed, each with owner + named
-   check.
-5. **Still open** — what wasn't scanned and why.
-6. **Next action** — which findings to take to `debugger-deep`, or
-   what the reader decides.
-
-Cover the subject end to end as a flow, in run order — every outside
-thing it touches gets a bounded explanation or a named assumption with
-its check; uncheckable facts stated, never invented. Locations, probe
-output, and confidence grades stay exact — the language around them
-simplifies. The reader decides without opening a file — thin is the
-failure, not length.
+This skill's deltas: read-only — the `work/` gitignore entry is
+the sole no-edit exception. Runs are `runs/NN-debugger-survey/`
+dir form — `coverage.md` ledger + `report.md` catalog + verdict.
+Clean-hands claim per canon §8.
 
 ## Boundary
 

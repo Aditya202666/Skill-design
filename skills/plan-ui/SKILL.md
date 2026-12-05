@@ -230,56 +230,17 @@ entry — verified, not asserted.
 - A "modern dashboard" trope shipped without asking who reads it
 - Needed canon absent from corpus with no gap logged
 
-## Run artifacts
+## Run artifacts + the close
 
-Setup, every run: (1) `work/` gitignored — check `.gitignore`, append
-if absent (create if needed); sole repo edit for this read-only
-skill, and the report names it. (2) Ticket on record in the item
-manifest — name/number + details, or `none — ad-hoc`. (3) Layout per
-the work convention — no flat dumps, date dirs, or invented
-filenames. (4) Scratch probes/tests in `tests/` at repo root,
-gitignored like `work/` (`work/tests/` if the repo has a real
-committed `tests/`).
+Canon: `~/.config/devin/research/agent-ops/run-and-report.md` —
+load once per session (skip the read if already in context). It
+owns the `work/` layout, run setup, Git & MR workflow, evidence
+grades, the assumption register, and the close contract.
 
-Runs live in `work/<item>/` — first run writes `manifest.md` (the
-card); each run adds `runs/NN-plan-ui/` — dir
-form always (`plan.md` never overwritten + `report.md`); the
-card's `Plan:` line points to the newest. Each run ends by
-updating the card's living sections + `work/index.md` — the next
-session's memory. Resume: check `work/` for a matching item
-first; read its `manifest.md`; trust files over recollection.
-
-## The close — the message is the deliverable
-
-The closing message is what the requester reads — `report.md` is the
-annex.
-
-Plain English only — a non-technical reader must be able to
-follow it: everyday words, no jargon (a term that can't be avoided
-gets a one-line plain explanation on first use), short sentences,
-bullet points, file/code references as links.
-
-Six blocks, in order (an empty one says so, it isn't skipped):
-
-1. **The problem** — what was asked, in plain terms.
-2. **The verdict** — what the design proposes, one line.
-3. **The substance** — the directions compared on the shared
-   criteria, which is recommended and why, its honest weakness, and
-   the flip condition.
-4. **Verified vs assumed** — what was checked; then every material
-   claim left unprobed + each gated decision, each with owner +
-   named check.
-5. **Still open** — the undecided unknowns/gated decisions and who
-   owns each; what was cut.
-6. **Next action** — what the reader decides, or which skill picks
-   the spec up (`executor`/`coder`).
-
-Cover the subject end to end as a flow, in run order — every outside
-thing it touches gets a bounded explanation or a named assumption with
-its check; uncheckable facts stated, never invented. Ratios, states, and
-cited principles stay exact — the language around them simplifies. The
-reader can approve or redirect without opening a file — thin is the
-failure, not length.
+This skill's deltas: runs are `runs/NN-plan-ui/` dir form always —
+`plan.md` never overwritten (a re-plan is the next run's file) +
+`report.md`; the card's `Plan:` line points to the newest.
+Read-only on the repo — clean-hands claim per canon §8.
 
 ## Boundary — who owns what
 

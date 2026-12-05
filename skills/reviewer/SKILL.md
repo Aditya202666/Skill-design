@@ -206,64 +206,18 @@ groups — the passes own the detail):
       `Not checked / assumed:` section will be honest, not empty; the
       "2am revert" question asked and answered where B-3 armed
 
-## Run artifacts
+## Run artifacts + the close
 
-Runs live in the item dir — `work/<item>/` where `<item>` is the
-MR/issue id or a kebab slug (`.devin/work/` if `work/` is taken).
+Canon: `~/.config/devin/research/agent-ops/run-and-report.md` —
+load once per session (skip the read if already in context). It
+owns the `work/` layout, run setup, Git & MR workflow, evidence
+grades, the assumption register, and the close contract.
 
-Setup, every run: (1) `work/` gitignored — check `.gitignore`, append if
-absent (create if needed); for this read-only skill it's the *sole*
-exception to rule 5, and the report names it. (2) Ticket on record in the
-item manifest: name/number + details (file path, or the ask verbatim).
-(3) Layout follows the work convention exactly — no flat dumps,
-date-prefixed dirs, or invented filenames. (4) Scratch probes and
-throwaway test files live in `tests/` at repo root — gitignored like
-`work/`; if the repo has a real committed `tests/`, use `work/tests/`.
-
-First run on an item writes the item's `manifest.md` — the card
-(ask, ticket, source, links, scope — document before changes).
-Each run adds `runs/NN-reviewer.md` — run header first, report
-appended at close (findings per `output.md` + verdict +
-not-checked); `hunt-table.md` when hunts exceed response size
-pushes it to the dir form `runs/NN-reviewer/`. Each run ends by
-updating the card's sections (where it stands · bugs · MRs ·
-test+connect · runs row) and the item's `work/index.md` row — they
-are the next session's memory.
-Human comments and cross-run decisions append to the card's
-Comments section. Resume: check `work/` for a matching item before
-starting; read its `manifest.md` first; trust its files over
-recollection. Repos may gitignore or commit `work/`.
-
-## The close — the message is the deliverable
-
-The closing message is what the requester reads — `report.md` is the
-annex.
-
-Plain English only — a non-technical reader must be able to
-follow it: everyday words, no jargon (a term that can't be avoided
-gets a one-line plain explanation on first use), short sentences,
-bullet points, file/code references as links.
-
-Six blocks, in order (an empty one says so, it isn't skipped):
-
-1. **The problem** — what the change is for and what it risks, in
-   plain terms (output.md's "What this change does" is the model).
-2. **The verdict** — ship / fix N first / rework, one line.
-3. **The substance** — the findings that matter: each what it breaks,
-   the concrete case, and who notices.
-4. **Verified vs assumed** — what was checked (zones swept, signals
-   run); then the assumption register: every material claim left
-   unprobed, each with owner + named check.
-5. **Still open** — the `Not checked` list and who owns each entry.
-6. **Next action** — what happens now, or what the reader decides
-   (e.g. "fix 2 and 5, the rest can follow").
-
-Cover the subject end to end as a flow, in run order — every outside
-thing it touches gets a bounded explanation or a named assumption with
-its check; uncheckable facts stated, never invented. Paths, lines,
-severities, and grades stay exact — the language around them simplifies.
-The reader decides without opening a file — thin is the failure, not
-length.
+This skill's deltas: read-only — the `work/` gitignore entry is
+the sole no-edit exception. Runs are `runs/NN-reviewer.md` file
+form; `hunt-table.md` inside pushes to `runs/NN-reviewer/` dir
+form. The report keeps its own payload contract (`output.md`:
+ranked findings + hunts fired/disarmed + `Not checked / assumed:`).
 
 ## Boundary
 

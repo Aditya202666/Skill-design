@@ -115,6 +115,11 @@ visibly skipped obligation is a finding.
   outcome-not-recipe, quantified where possible. A row that needs a
   paragraph is too large or not understood: split it or send it back
   as an ambiguity.
+- **Ceremony scales with the spec — named, never silent.** A
+  one-obligation ask gets a short ledger and a short close; seam
+  sweeps and cold-reconcile fire where the risk lives, not on every
+  row. What was skipped is named in the report — silent
+  scaling-down is the gap this skill exists to catch.
 
 ## The Phases — each produces an artifact
 
@@ -261,62 +266,17 @@ source, ran the query, rendered the page — not "ran a command."
 | `reasoned` | derived, not checked — needs owner + named check or it's a gap |
 | `assumed` | unverified — owner + named check required; never rounds up |
 
-## Run artifacts
+## Run artifacts + the close
 
-Runs live in the item dir — `work/<item>/` where `<item>` is the
-ticket/spec id or a kebab slug (`.devin/work/` if `work/` is taken).
+Canon: `~/.config/devin/research/agent-ops/run-and-report.md` —
+load once per session (skip the read if already in context). It
+owns the `work/` layout, run setup, Git & MR workflow, evidence
+grades, the assumption register, and the close contract.
 
-Setup, every run: (1) `work/` gitignored — check `.gitignore`, append
-if absent (create if needed); the one repo file a run modifies outside
-the spec's changes, and the report names it. (2) Ticket on record in
-the item manifest — name/number + details, or `none — ad-hoc`. (3)
-Branches named for the ticket/spec, cut from `origin/beta`
-(domain-scoped or named-master → `origin/master`), never local HEAD;
-no direct commits on `master`/`beta`; returning to a branch that has
-an MR means checking merged/head first — canon: work convention →
-"Git & MR workflow". (4) Layout per the work convention — no flat
-dumps, date dirs, or invented filenames. (5) Scratch probes/tests in
-`tests/` at repo root, gitignored like `work/` (`work/tests/` if the
-repo has a real committed `tests/`).
-
-First run writes the item's `manifest.md` — the card (ask, ticket,
-source, links, scope). Each run adds `runs/NN-executor/` — dir form
-(ships `ledger.md` working file + `report.md` LAST: reconcile verdict
-+ rulings + gaps + evidence). Each run ends by updating the card's
-living sections + `work/index.md` — the next session's memory.
-Cross-run decisions append to the card's Comments. Resume: check
-`work/` for a matching item first; read its `manifest.md`; trust
-files over recollection. `work/` is gitignored, never committed.
-
-## The close — the message is the deliverable
-
-The closing message is what the requester reads — `report.md` is the
-annex.
-
-Plain English only — a non-technical reader must be able to
-follow it: everyday words, no jargon (a term that can't be avoided
-gets a one-line plain explanation on first use), short sentences,
-bullet points, file/code references as links.
-
-Six blocks, in order (an empty one says so, it isn't skipped):
-
-1. **The problem** — what the spec asked for, in plain terms.
-2. **The verdict** — complete / mostly complete / partial, one line.
-3. **The substance** — what was delivered against the spec; the
-   exhaustive Rulings and Gaps lists with their owners — the only
-   place decisions taken on the requester's behalf reach them.
-4. **Verified vs assumed** — how many obligations landed
-   `met·executed` vs `met·traced`; then the assumption register:
-   every material claim left unprobed, each with owner + named
-   check.
-5. **Still open** — every gap and open ruling, each with its owner.
-6. **Next action** — what happens now, or what the reader decides.
-
-Cover the subject end to end as a flow, in run order — every outside
-thing it touches gets a bounded explanation or a named assumption with
-its check; uncheckable facts stated, never invented. Obligation rows and
-grades stay exact — the language around them simplifies. The reader
-decides without opening a file — thin is the failure, not length.
+This skill's deltas: runs are `runs/NN-executor/` dir form always —
+`ledger.md` is the working file (built at P0, before work starts)
+and `report.md` lands LAST (reconcile verdict + rulings + gaps +
+evidence). Harness todos mirror the ledger as the live view.
 
 ## Boundary — who owns what
 

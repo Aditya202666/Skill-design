@@ -71,31 +71,17 @@ P8  VERDICT   shortlist + tradeoff narrative + honest tail
   `criteria-conflict`, `insufficient-information` are all valid
   verdicts; a forced rank is not.
 
-## Run artifacts
+## Run artifacts + the close
 
-Runs live in `work/<item>/runs/NN-scout/` per the house
-convention: `criteria.md` (gates + prefs + provenance +
-provisional weights), `matrix.md`, `dives/` (per-candidate),
-`verdict.md`. Setup: `work/` gitignored → ticket on record →
-layout. Sensitive personal criteria stay in `work/` — local and
-gitignored. Scratch probes/tests live in `tests/` at repo root —
-gitignored like `work/`; if the repo already has a real `tests/`,
-use `work/tests/` — never hide real tests.
+Canon: `~/.config/devin/research/agent-ops/run-and-report.md` —
+load once per session (skip the read if already in context). It
+owns the `work/` layout, run setup, Git & MR workflow, evidence
+grades, the assumption register, and the close contract.
 
-## The close — six blocks
-
-Problem · verdict · substance (the matrix's story — shortlist,
-deciding criteria, near-dominated casualties) · verified vs
-assumed (cell counts: graded N/N, unverifiable named) · still
-open · next action (pick, dig deeper on a cell, or hand to
-council). Plain English only — a non-technical reader must
-follow it: everyday words, no jargon, short sentences; the
-reader may never have seen this domain. Explain the subject as
-a flow, not a file list: every
-part it touches outside the matrix (external system, consumer,
-dependency) gets a bounded explanation or a named unverifiable —
-never a bare name the reader must resolve. Bullet points; every
-file/code reference is a link, not a path to hunt for.
+This skill's deltas: runs are `runs/NN-scout/` dir form —
+`criteria.md` (gates + prefs + provenance + provisional weights),
+`matrix.md`, `dives/` (per-candidate), `verdict.md`. Sensitive
+personal criteria stay in `work/` — local and gitignored.
 
 ## Boundary — who owns what
 

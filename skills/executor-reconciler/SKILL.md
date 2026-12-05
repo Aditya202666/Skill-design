@@ -91,59 +91,17 @@ source, ran the query — not "ran a command."
 | "The prohibition looks held" | A clean read isn't a check — construct the violating input, or the row isn't `met`. |
 | "Prod can't be checked" | The requester may know — ask. `assumed` is for what nobody reachable can answer. |
 
-## Run artifacts
+## Run artifacts + the close
 
-Runs live in the item dir — `work/<item>/` (`<item>` = ticket/spec id
-or kebab slug; `.devin/work/` if `work/` is taken).
+Canon: `~/.config/devin/research/agent-ops/run-and-report.md` —
+load once per session (skip the read if already in context). It
+owns the `work/` layout, run setup, Git & MR workflow, evidence
+grades, the assumption register, and the close contract.
 
-Setup, every run: (1) `work/` gitignored — check `.gitignore`, append
-if absent (create if needed); sole repo edit for this read-only skill,
-and the report names it. (2) Ticket on record in the item manifest —
-name/number + details, or the ask verbatim. (3) Layout per the work
-convention — no flat dumps, date dirs, or invented filenames. (4)
-Scratch probes/tests in `tests/` at repo root, gitignored like
-`work/` (`work/tests/` if the repo has a real committed `tests/`).
-
-First run writes the item's `manifest.md` — the card (ask, ticket,
-spec + artifact pointers, links, scope). Each run adds
-`runs/NN-executor-reconciler/` — dir form (ships `ledger.md` +
-`report.md`: gap list + verdict + orphans). Read-only on the audited
-artifact — report, don't fix; the report states clean hands as a
-checkable claim (`git status` clean outside `work/` + the gitignore
-entry). Each run ends by updating the card's living sections +
-`work/index.md` — the next session's memory. `work/` is gitignored,
-never committed.
-
-## The close — the message is the deliverable
-
-The closing message is what the requester reads — `report.md` is the
-annex.
-
-Plain English only — a non-technical reader must be able to
-follow it: everyday words, no jargon (a term that can't be avoided
-gets a one-line plain explanation on first use), short sentences,
-bullet points, file/code references as links.
-
-Six blocks, in order (an empty one says so, it isn't skipped):
-
-1. **The problem** — what was audited against what spec, in plain
-   terms.
-2. **The verdict** — complete / mostly complete / partial, one line.
-3. **The substance** — what's missing (the gap list, each with owner)
-   and what doesn't belong (the orphans).
-4. **Verified vs assumed** — obligations checked: N — how many
-   `met·executed` vs weaker grades; then the assumption register:
-   every material claim left unprobed, each with owner + named
-   check.
-5. **Still open** — every unmapped obligation and who owns it.
-6. **Next action** — what happens now, or what the reader decides.
-
-Cover the subject end to end as a flow, in run order — every outside
-thing it touches gets a bounded explanation or a named assumption with
-its check; uncheckable facts stated, never invented. Obligation rows,
-grades, and the verdict stay exact — the language around them
-simplifies. The reader decides without opening a file — thin is the
-failure, not length.
+This skill's deltas: runs are `runs/NN-executor-reconciler/` dir
+form — `ledger.md` (obligation rows + evidence found) + `report.md`
+(gap list + verdict + orphans). Read-only on the audited artifact —
+clean-hands claim per canon §8.
 
 ## Boundary
 

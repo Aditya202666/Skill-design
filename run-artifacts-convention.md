@@ -1,5 +1,10 @@
 # Work artifacts convention — `work/<item>/`
 
+> **Superseded for live skills (2026-12-05):** the consumable canon
+> skills now cite is `~/.config/devin/research/agent-ops/run-and-report.md`
+> (mirror: `corpus/agent-ops/`). This doc remains the design rationale
+> + full template history; where they differ, the corpus file wins.
+
 Every skill run leaves a durable, predictable artifact trail inside the
 workspace — grouped by **unit of work**, not by run. One ticket's issue,
 runs, human comments, and shipped text all live in ONE dir, so

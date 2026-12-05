@@ -59,7 +59,9 @@ design (see REPORT.md).
   - `bench/replay-results.md` — review replays against the real MRs
 - Design/analysis docs at root: `design.md`, `coder-skill-plan.md`,
   `executor-skill-plan.md`, `planner-skill-plan.md`, `run-artifacts-convention.md` (`work/<item>/`
-  manifest/comments/runs convention for verification skills), `gap-assessment*.md`,
+  manifest/comments/runs convention — design doc; the LIVE canon skills
+  cite is `~/.config/devin/research/agent-ops/run-and-report.md`,
+  mirrored at `corpus/agent-ops/`), `gap-assessment*.md`,
   `REPORT.md`, `benchmark-report.md`, `competitive-matrix.md`,
   `review-gaps-analysis*.md`
 
@@ -250,6 +252,23 @@ design (see REPORT.md).
   compressed to one paragraph (flow coverage + named assumptions +
   per-skill stay-exact items + reader-decides line). Six blocks
   and all payload specs unchanged. unbenched.
+- skill-health iter (this commit): audit-driven slimming + hardening.
+  Shared canon `agent-ops/run-and-report.md` (work convention +
+  Git&MR workflow + evidence grades + assumption register + REVISED
+  5-block action-first close — bottom line → your move → what got
+  done → what's not certain → details — per user report that the
+  six-block close was unclear/too big; shape per corpus
+  explanation/output-styles.md i-have-adhd mechanism→rule map)
+  extracted from 14 SKILL.md files: ~645 lines boilerplate → ~180
+  pointer+deltas lines, net −466. coder gains Phase-2 hardening pass
+  (canon `code/write-time-hardening.md`: failure surface, efficiency
+  smells, comment format, 6-months findability test) + blast-radius
+  proportionality clause ("named, never silent"); executor gains the
+  ceremony-scales twin. Corpus gains `code/write-time-hardening.md`
+  (Ousterhout/Nygard/Google small-CLs+pyguide fetched) and
+  `explanation/output-styles.md` (i-have-adhd + caveman fetched).
+  genral/mr-description/test-steps keep own contracts; novel-*
+  untouched. unbenched — wall-clock still unverified.
 
 ## Working conventions
 
@@ -259,8 +278,8 @@ design (see REPORT.md).
   including the ones that beat the skill.
 - Every claim about a skill's behavior gets a bench number or an
   "unverified" tag — same evidence bar the skills impose.
-- Every skill ends with a plain-language close — the "The close"
-  section (or a numbered rule in genral / mr-description /
-  test-steps) requires the run's final report to read for a
-  non-technical reader: plain English, no jargon; keep it when
-  editing.
+- Every skill ends with a plain-language close — the contract lives
+  ONCE at `~/.config/devin/research/agent-ops/run-and-report.md` §9
+  (five blocks, action-first; skills cite it, they don't copy it);
+  numbered-rule variants remain in genral / mr-description /
+  test-steps. Keep it when editing.
