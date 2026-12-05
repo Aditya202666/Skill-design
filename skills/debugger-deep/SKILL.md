@@ -83,6 +83,14 @@ Bisect to one line, layer, or boundary:
 - "Used to work" → `git bisect`/blame — the introducing change is
   often the answer.
 - Comment-out or minimal-input narrowing when the path is long.
+- **Find the working sibling.** When the broken code follows a
+  pattern the codebase already runs correctly elsewhere — same
+  library call, same config shape, same handler — diff them:
+  read the working example completely, list EVERY difference
+  however small (a missing await, a different default, a reordered
+  step), don't assume "that can't matter". Bugs hide in the diff
+  between working and broken, and the working example is the
+  cheapest oracle there is.
 
 **The repo edge is not the search-space edge.** The value was last
 right somewhere and first wrong somewhere — that pair brackets the

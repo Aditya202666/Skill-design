@@ -64,30 +64,40 @@ S9 CEILING  honest limit — declared only after the reference check:
             a failure → "I don't know how — need X research/data"
 ```
 
-## UI mode — the gate and the mechanism bar
+## UI mode — canon is data; load per decision
 
-Load `~/.config/devin/research/ui/visual-principles.md` AND
+Canon lives in two layers. **Corpus** holds the WHY — the
+mechanisms and principles with sources:
 `~/.config/devin/research/psychology/perception-cognition-emotion.md`
-BEFORE planning (skip either read if already in context this
-session). `reasoned`/`assumed` on a load-bearing claim while a
-probe is reachable is a finding against the run, not a grade — probe
-or explain; every one lands in the plan's assumption register
-(claim · why unprobed · owner · check), and the extraction surface
-is reported ("claims found: N").
+(`psych §`) + `~/.config/devin/research/ui/visual-principles.md`
+(`ui §`) — load both once per session (skip if already in
+context), cite the SECTION you use. **`data/`** (this dir) holds
+the WHAT — operational lookup tables loaded per decision:
+
+| Decision in the plan | Load |
+|---|---|
+| every element's mechanism citation | `data/mechanisms.md` — always |
+| component states coverage | `data/states.md` |
+| color, tokens, hues, dark mode | `data/color.md` |
+| spacing / type / radius / elevation | `data/scales.md` |
+| the closing critique pass | `data/critique.md` |
+| destructive / irreversible actions | `data/friction.md` |
+
+A data file answers "what do I fill/choose"; the corpus section
+answers "why is this the rule". A plan citing a rule cites
+`ui §N`/`psych §N` — the citation IS the mechanism bar's evidence.
 
 - **S4 is mandatory.** When brand, audience, product domain, data
   scale, role model, or platform context are absent: name them as
   owned unknowns, produce everything derivable from principle
   (structure, hierarchy, interaction patterns, states, measured
-  floors), and mark every undecidable decision **GATED** rather than
-  guessing. Structure proceeds; skin waits. That is honest
+  floors), and mark every undecidable decision **GATED** rather
+  than guessing. Structure proceeds; skin waits. That is honest
   degradation, not a stall — and never a bluff.
 - **The mechanism bar.** Every element cites the psychological
-  mechanism it serves (`psych §N`) and the applied principle
-  (`ui §N`): working memory ≈4 chunks, recognition over recall,
-  preattentive perception, dual-process postures, learned
-  helplessness, peak-end. Options are rejected *on mechanism, not
-  taste*.
+  mechanism it serves and the applied principle — the row exists
+  in `data/mechanisms.md` or the element gets cut. Options are
+  rejected *on mechanism, not taste*.
 - **S5 — diverge before you converge.** Enumerate the option space
   first: the meaningfully different design directions the surface
   could take (≥3, or "only N real options exist — here's why").
@@ -107,16 +117,10 @@ is reported ("claims found: N").
   world already found. A short live check is in-scope for this run;
   a hunt needing depth routes to `plan-researcher`/a logged gap —
   but "we didn't look" is not a legal anchor.
-- **Foundations before surfaces — the design system is named.**
-  Every plan defines the scales it draws from: spacing (one base
-  unit — every margin/padding a multiple of it, named tokens
-  `space-1…n`), type scale, radius/elevation. A surface that picks
-  values outside the named scale is a defect — the scale exists so
-  no implementer invents spacing per run.
 - **Concrete values or it isn't a spec.** Slices carry px/rem/token
-  names, not adjectives — "8px vertical padding, 16px between rows"
-  ships; "comfortable spacing" doesn't. Principles guide the values;
-  they don't replace them.
+  names from `data/scales.md`, not adjectives — "8px vertical
+  padding, 16px between rows" ships; "comfortable spacing" doesn't.
+  Principles guide the values; they don't replace them.
 - **Existing-pattern inventory.** S3's sweep names what the app
   already does for the same element types — cards, list rows, form
   fields, section gaps. The plan reuses the existing pattern or
@@ -128,28 +132,6 @@ is reported ("claims found: N").
   graded met/unmet with evidence. Unmet obligations are findings:
   a screen under-delivering is the brief's real target, not context
   to accommodate.
-- **States matrix is mandatory per component** — interaction / data
-  / extremes / context. An undesigned error, empty, loading, or
-  permission state is a finding, not a minimalism choice. Zero-state
-  ≠ no-results ≠ permission-denied — taxonomies, not "no data".
-- **Destructive actions get designed friction.** Irreversible user
-  actions (delete, send, publish, pay, overwrite) carry error-
-  prevention mechanics — Nielsen #5: undo where it fits, confirm
-  where undo can't, friction proportional to the cost of reversal.
-  An irreversible action one tap from a common gesture is a finding;
-  "undo" outranks "are you sure?" when both fit.
-- **Color is measured, never eyeballed.** WCAG floors (4.5:1 text,
-  3:1 non-text), USWDS grade-diff ≥50 for pairs, never color-alone
-  (icon + label + token). Semantic token roles get defined before
-  hues — `danger` means error/destructive from day one.
-- **Critique pass = Nielsen's 10** run over the assembled design:
-  each violation as a finding (heuristic + element + state +
-  severity), then states audit, color audit, hierarchy audit
-  (one Von-Restorff accent per view, Hick-budget choice counts),
-  and **consistency audit** — every element repeating a pattern
-  (cards, list rows, form fields, section gaps, buttons) shares the
-  same token values across all surfaces; divergence needs a named
-  mechanism or it converges.
 
 ## Corpus + gap logging
 
@@ -160,6 +142,9 @@ domain canon the brief needs but no file covers), degrade honestly —
 mark the affected decisions GATED — and append one line to
 `~/.config/devin/research/gaps.md`: what was needed, what you did
 instead, task context. That file is `plan-researcher`'s work queue.
+`data/` files are this skill's own layer — extend them when a run
+produces a reusable lookup (new component-class states template,
+new palette pattern); a one-off stays in the plan.
 
 ## The artifact — `runs/NN-plan-ui/plan.md`
 
@@ -173,16 +158,17 @@ verified premises (claims found: N → verdict + evidence each) ·
 incumbent obligation audit (promised vs delivered, met/unmet each) ·
 findings reshaping scope · the gate (missing inputs, what stays
 decidable) · options (space enumerated · best-known-world anchor
-named · shared-criteria comparison
-on mechanism · chosen + rejected-with-why · chosen's weaknesses ·
-flip condition) · requirement→slice coverage map (unmapped =
-finding) · slices — foundations (spacing/type/radius/elevation
-scales + tokens), surfaces with per-component states matrix +
+named · shared-criteria comparison on mechanism · chosen +
+rejected-with-why · chosen's weaknesses · flip condition) ·
+requirement→slice coverage map (unmapped = finding) · slices —
+foundations (spacing/type/radius/elevation scales + tokens),
+surfaces with per-component states matrix (`data/states.md`) +
 concrete values (px/rem/token names — adjectives don't ship),
-critique pass incl. consistency audit — each with done-evidence +
-integration points · scope fence · unknowns (owner + question each) ·
-assumption register (claim · why unprobed · owner · check) ·
-risks + rollback · what-we-cut · honest ceiling (checked against: <reference>).
+critique pass (`data/critique.md`) incl. consistency audit — each
+with done-evidence + integration points · scope fence · unknowns
+(owner + question each) · assumption register (claim · why unprobed
+· owner · check) · risks + rollback · what-we-cut · honest ceiling
+(checked against: <reference>).
 
 A spec an engineer or designer could execute without this
 conversation is the bar. The run report closes with the clean-hands
@@ -207,6 +193,7 @@ entry — verified, not asserted.
 | "The chosen option doesn't need a weakness list" | Hiding the pick's cost sells the design instead of checking it. State it — with the flip condition. |
 | "The user's go-ahead means implement" | A go-ahead starts a coder run. A plan run never edits the repo. |
 | "The corpus doesn't cover this" | Log it to `gaps.md` — degrade to convention + GATED, never bluff. |
+| "The data file doesn't have my case" | Extend `data/` with the reusable lookup — a one-off stays in the plan, a pattern ships to data. |
 
 ## Red flags — STOP and go back a phase
 
@@ -219,11 +206,13 @@ entry — verified, not asserted.
 - Two similar elements carrying different padding/margin/typography
   with no named mechanism — the consistency audit's job
 - An element with no cited mechanism or principle — decoration
+- An element whose mechanism has no `data/mechanisms.md` row —
+  the index exists to be complete; add the row or cut the element
 - An incumbent accepted as context without grading it against what it was supposed to do
 - Options scored against each other with no external reference named
 - A ceiling declared without the reference check — "nobody solved it" ≠ "we haven't looked"
 - A component missing any states-matrix cell (interaction / data /
-  extremes / context)
+  extremes / context — `data/states.md`)
 - A color-only encoding, or a contrast pair with no measured ratio
 - An unknown phrased as a decision ("users will want X") instead of
   owner + question

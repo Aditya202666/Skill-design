@@ -173,6 +173,11 @@ failure modes each either fired correctly or can't occur" is
 verification. The report lists the break-attempts and outcomes — a use
 case not attempted is listed under what wasn't checked, never implied
 safe.
+Then run the project's own suite — the repo's test command, whatever
+it is — even when the task named only one file. A green probe-set is
+not a green suite: a failure the suite shows gets named in the
+report by name, caused-by-you or not — a red test that scrolled
+past unmentioned is a report falsified by omission.
 
 **6. "Flagged as doubt" is not resolution — and `assumed` is the last
 resort, not the first.**

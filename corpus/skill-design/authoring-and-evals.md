@@ -118,6 +118,16 @@ phrasings, casual + precise) + expected output (human-readable) +
 optional input files → stored in `evals/evals.json`. Start with 2–3
 cases; expand from real failures. Cover ≥1 boundary/ambiguous case.
 
+**Skill type → test shape** (superpowers writing-skills): the test
+must match what the skill IS —
+
+| Skill type | What it is | Test with |
+|---|---|---|
+| Discipline-enforcing (rules under pressure) | TDD, done-gates, Iron Laws | pressure scenarios — time + sunk-cost + exhaustion stacked; success = rule held under max pressure; document the rationalizations used, plug each |
+| Technique (how-to) | debugging methods, condition-waiting | application scenarios on new problems + edge-case variations + missing-info tests (does the procedure have gaps?) |
+| Pattern (mental model) | reduce-complexity, info-hiding | recognition scenarios (does it fire when it should) + counter-examples (does it stay off when it shouldn't) |
+| Reference (docs/APIs/data) | canon files, lookup tables | retrieval scenarios — can the agent FIND and APPLY the right entry; gap-test the common cases |
+
 Protocol:
 - **Run twice**: with-skill vs without-skill (or old version) —
   baseline comparison is the point. Snapshot old skill before editing.
