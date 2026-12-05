@@ -1,11 +1,9 @@
 ---
 name: plan-skill
 description: >
-  Plan a new agent skill, procedure, or eval — competitive R&D
-  sweep → overlap audit (a proposal duplicating an existing skill's
-  surface gets cut or re-scoped, never shipped) → plan doc →
-  bench/test design as part of the deliverable (discriminating
-  metric → fixtures → arms → ground-truth rules). Descriptions and
+  Plan a new agent skill, procedure, or eval — competitive sweep,
+  overlap audit, plan doc, and bench design as one deliverable.
+  Descriptions and
   trigger boundaries get designed like body content — a skill that
   never fires is dead. Produces work/<item>/runs/NN-plan-skill/plan.md.
   Use for

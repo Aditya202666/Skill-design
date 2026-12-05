@@ -2,9 +2,8 @@
 name: reviewer
 description: >
   Hunter's code review for any diff, change-set, folder, or repo — any
-  language, any stack. Two methods on every review: deep (trace the
-  changed path end-to-end) and survey (sweep the ripple zone around
-  it). Hunts where changes die: parity (what the old path did that the
+  language, any stack. Two methods on every review: deep and survey.
+  Hunts where changes die: parity (what the old path did that the
   new one doesn't), adversarial inputs, silent failure,
   environment-as-change, data-vs-schema, blast radius, steady-state,
   the 2am revert. Ranked findings with evidence, never vibe-findings.
@@ -204,7 +203,12 @@ groups — the passes own the detail):
 - [ ] **Process** — `git branch --show-current` sane if work was committed
       (this skill is read-only: verify the *claim*, not the act); the
       `Not checked / assumed:` section will be honest, not empty; the
-      "2am revert" question asked and answered where B-3 armed
+      "2am revert" question asked and answered where B-3 armed;
+      **review mode declared** — independent pass vs self-review named
+      in the report (a self-review says so; the lost independence is a
+      stated limit, not implied rigor); the verdict names the exact
+      commit/diff it covers — a verdict about a moving target certifies
+      nothing
 
 ## Run artifacts + the close
 

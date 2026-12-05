@@ -98,6 +98,12 @@ check), and the extraction surface is reported ("claims found: N").
   satisfy, not a wishlist. Then every design element names
   attributes served AND sacrificed. An element serving everything
   sacrifices nothing — that's a tell.
+- **Every claim in the plan is prove-wrong-able** — a named number,
+  a named failure behavior, a cited mechanism. "Scalable",
+  "robust", "flexible" with no test attached is filler (arch-design
+  canon). And depth scales to the decision: a skipped lens or
+  check is a recorded judgment call with its reason — never a
+  silent omission.
 - **S3 — grade the incumbent against its own bar.** The sweep maps
   what exists AND audits it against what it was supposed to do:
   the incumbent's own requirements, graded met/unmet with evidence.

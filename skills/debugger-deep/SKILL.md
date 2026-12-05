@@ -1,9 +1,8 @@
 ---
 name: debugger-deep
 description: >
-  Root-cause debugging for a specific issue — symptom → trigger
-  artifact → bisect → hypothesis with falsifiable prediction → fix
-  every contributing cause → verify the same trigger moves. Use for
+  Root-cause debugging for a specific issue — reproduce the trigger,
+  find the cause, verify the fix moves it. Use for
   "debug this", "it's broken", "why is this failing/slow/expensive",
   "this regressed", "fix the empty-file bug". Survey-style repo hunts
   (no named issue) belong to debugger-survey.

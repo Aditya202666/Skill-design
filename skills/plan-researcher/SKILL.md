@@ -77,10 +77,18 @@ recurring gaps are the adequacy signal):
    summarizers (T3, never cited). Quality is domain-appropriate:
    psychology wants studies, infrastructure wants postmortems,
    tools want source.
-2. **Gather primary.** Fetch the doc/paper/spec itself — follow
-   redirects, read the source, not the take about it. Triangulate
-   load-bearing claims across ≥2 independent sources. Hunt the
-   failure case per the survivorship rule.
+2. **Gather primary.** Decompose broad topics into 3–5 non-
+   overlapping angles before fetching — each angle is a distinct
+   search track (canon / production systems / failure reports /
+   counter-evidence), not five queries on the same phrasing.
+   Fetch the doc/paper/spec itself — follow redirects, read the
+   source, not the take about it. Triangulate load-bearing claims
+   across ≥2 independent sources. Hunt the failure case per the
+   survivorship rule. Budget per track (~10–15 fetches); a track
+   that stalls gets cancelled and its gap named — partial verified
+   findings beat an unbounded loop. Verify against counter-
+   evidence before writing: for every load-bearing claim, one
+   pass looking for the source that disagrees.
 3. **Distill to operational rules.** Tables, checklists, named
    principles — each with the consequence it implies. Every claim
    traceable to a numbered source.

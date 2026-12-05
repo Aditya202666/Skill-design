@@ -179,6 +179,14 @@ BEFORE planning (skip the read if already in context this session).
   coder's verification target downstream: it attempts to
   break each entry. A slice with no break-risk named either touches
   nothing that works — say why — or wasn't examined.
+  **The plan carries a Review Focus list** — the input classes or
+  failure modes the ask implies but no slice's done-evidence
+  exercises, most likely to bite first (writing-plans canon: the
+  spec is a vision doc — its silence on an input is not permission
+  for that input to break the program). Each line names the input
+  and the behavior a reasonable person expects; where a slice owns
+  the code, its test/done-evidence gets the line added. An empty
+  list says "checked, found none" — not "skipped".
   **Every slice names its revert path.** An irreversible step inside
   a slice — a destructive migration, a data rewrite, a write to a
   shared/prod system — is named + gated in the plan, never buried in

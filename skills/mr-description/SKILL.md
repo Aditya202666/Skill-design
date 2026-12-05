@@ -15,6 +15,8 @@ Also usable for commit messages when asked — same format, scaled down.
 - Read the actual diff/commits the description is for — never write from the
   title or a verbal summary alone.
 - If only a summary exists and the diff is unavailable, say so in the output.
+- If an input is missing — no diff, no ticket text, no commit messages — name
+  the gap in the output; never fill it by inference.
 - Note the ticket id and any related MRs/branches for the Links line.
 
 ## Output
@@ -78,6 +80,9 @@ presenting message.
    check. Anything depending on code outside the diff — downstream services,
    consumers, queue config — is an assumption by default: "assumed: X, owner:
    Y, check: Z". An unqualified claim becomes team knowledge once written.
+   A WHY claim about intent quotes its source verbatim where one exists
+   (commit message, ticket, code comment) — where none exists, the claim is
+   labeled inference, not fact.
    **The ticket's own outcome claim gets an end-to-end status** — when the
    MR exists to deliver an effect ("merchant sees the rejection message"),
    the description says how far arrival was verified: `verified end-to-end` /

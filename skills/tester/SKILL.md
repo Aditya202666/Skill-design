@@ -44,6 +44,11 @@ seeded fault, a reverted fix — the e2e harness's own rule: "we break
 the code it protects on purpose and confirm the test catches it").
 A test green-on-good only is `unverified-oracle`: named debt, not a
 test. A test that can't be made to fail gets cut or shipped labeled.
+**A red is evidence only if it's the named kill failing for the
+right reason** — a missing import, broken fixture, or env failure is
+a setup gap, not a baseline; repair the setup and re-run. Never
+manufacture a red by weakening the assertion or breaking unrelated
+code to make the test "fail".
 
 ## Scope — where the artifact lands
 

@@ -1,16 +1,11 @@
 ---
 name: council
 description: >
-  Structured decision support for high-stakes calls — a
-  psychologist-grade intake builds the case file (real driver,
-  severity, objectives, the facts agents can't fetch),
-  investigator briefs argue graded evidence for and against,
-  mandated seats (base-rate, premortem, doorkeeper, stakeholder,
-  specialist) rule independently then cross-examine, and a chaired
-  verdict lands the distribution: deciding facts, flip conditions,
-  preserved dissent, and a decision journal. Structures the
-  decision; doesn't promise a better one — the record is the
-  deliverable. Use for "should I/we do X", "which should I
+  Structured decision support for high-stakes calls — intake builds
+  the case file, graded-evidence briefs argue for and against,
+  independent seats cross-examine, a chaired verdict lands deciding
+  facts and flip conditions. The record is the deliverable, not a
+  promised better answer. Use for "should I/we do X", "which should I
   choose", "I want to do X — which one", "help me decide",
   career/business/move/one-way-door calls — even without the word
   "council". NOT for build/implementation planning (plan-*), deep

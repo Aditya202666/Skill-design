@@ -65,6 +65,12 @@ Rules:
   conflict risk.
 - Vague descriptions (`Helps with documents`, `Does stuff with
   files`) fail; routing descriptions pass.
+- **When-to-use ONLY — never a workflow summary** (superpowers
+  writing-skills): an agent that reads the workflow in the
+  description follows it instead of reading the skill body. The
+  description names triggers + near-misses; the procedure lives in
+  the body. Audit: if the description could run the task alone,
+  it's leaking workflow — cut it to triggers.
 
 ## 3. Body craft — what makes a procedure skill work
 
@@ -82,6 +88,23 @@ Rules:
   graded; the artifact's quality is bench's job.
 - **Boundary section** — one line each naming adjacent skills and
   who owns what (prevents overlap drift).
+
+### Match the form to the failure (superpowers writing-skills)
+
+Before writing guidance, classify the failure it prevents — the
+form that bulletproofs one failure type measurably backfires on
+another:
+
+| Baseline failure | Right form | Wrong form |
+|---|---|---|
+| Skips/violates a rule under pressure (knows better, does it anyway) | Prohibition + rationalization table + red flags | Soft guidance ("prefer…", "consider…") |
+| Complies, but output has the wrong shape (bloated, buried verdict, restated spec) | Positive recipe — state what the output IS, its parts in order | Prohibition list ("don't restate", "never narrate") |
+| Omits a required element from something already produced | Structural — REQUIRED field/slot in the template they fill | Prose reminders near the template |
+| Behavior should depend on a condition | Conditional keyed to an observable predicate ("if X exists, do Y") | Unconditional rule + exemption clauses |
+
+Design-time use: when a clause "doesn't work", the fix is usually
+the wrong FORM, not more words. Cite: market-landscape.md §writing-
+skills.
 
 ## 4. Eval methodology — designing the tests (part of the deliverable)
 

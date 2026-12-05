@@ -103,6 +103,15 @@ superseded_by: null       # set when retired
    Answer from notes and cite note ids — "memory says X (note
    2026-11-30-…)" beats "I think we decided".
 
+**A note is a checkpoint, not proof.** It names where to look, not
+what's true now — before acting on a note's claim about code,
+state, or a pending step, open the cited file/command output and
+confirm it still holds. A `repo:`/`item:` tag says where work
+lived, not which checkout is live — verify the actual revision
+before resuming; a chat summary never identifies the intended
+checkout. Old results stay historical observations — recheck what
+changed, don't rerun what didn't.
+
 ## What gets written — the selectivity gate
 
 WRITE: decisions with rationale · non-obvious root causes · real
@@ -145,6 +154,9 @@ when work pauses or the user says save/stop/wrap up:
 3. Superseded facts → retire old notes, update index.
 4. Rebuild `index.md` so it lists exactly the active notes —
    one line each: `- <id> · <type> · <title> — <one-line>`.
+5. Read every file you wrote back — a write that didn't land is
+   the silentest failure there is; a flush that overwrote fields
+   written earlier is a regression, not a save.
 
 ## Boundary — who owns what
 

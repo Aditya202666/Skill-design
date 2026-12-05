@@ -57,7 +57,9 @@ Every stated requirement ends as `met·<grade>` or
    unasked `assumed` on a requester-knowable fact is a finding.
 5. **Report the gap list + verdict** — `complete` /
    `mostly complete (named gaps)` / `partially complete` /
-   `not complete` / `unable to verify`. Gaps carry reason + owner;
+   `not complete` / `unable to verify`. The verdict names the exact
+   revision/diff it covers — an audit of a moving target certifies
+   nothing. Gaps carry reason + owner;
    orphans are named separately. Ambiguities in the spec itself get
    `Ruling:` lines (what — why — cost if wrong), same as executor.
    **Assumption register + cap:** the report carries one "Assumed /

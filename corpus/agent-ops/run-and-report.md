@@ -177,6 +177,24 @@ surface as a number: claims found N (method), obligations N,
 consumers N sites, files read N/M. An unstated surface can't be
 audited.
 
+**Claims need a mechanism, not adjectives** (superpowers
+verification-before-completion + done-is-a-claim/checking-delivery):
+each status claim maps to what would prove it — and what doesn't:
+
+| Claim | Requires | Not sufficient |
+|---|---|---|
+| tests pass | test command output, 0 failures, this run | previous run, "should pass" |
+| build succeeds | build exit 0, this run | linter clean, logs look fine |
+| bug fixed | the original failing case now passes | code changed, assumed fixed |
+| work complete | the acceptance checks, run + read | the diff exists, the report says so |
+| sent/delivered | destination read-back or receipt matched to THIS attempt | a send command ran, a status flag says saved |
+
+For delivery claims the states stay separate — prepared ≠
+attempted ≠ acknowledged ≠ published ≠ consumer-checked; an
+acknowledgement is not publication, a matching hash is not a
+working render. Report the furthest state actually observed; the
+gap to the next state is named, not implied.
+
 **Clean hands** — a run from a read-only skill ends with the
 checkable claim "no repo files modified outside `work/` + the
 `.gitignore` entry", verified by `git status`, not asserted.
