@@ -286,6 +286,23 @@ design (see REPORT.md).
   reconciler audits (flip condition in work/executor-slim plan).
   Live executor moved to /tmp/executor-skill-backup-20261205/.
   unbenched — fixtures owed.
+- plan-verify-mode plan (this commit): plan-skill run 01 on the
+  ask "should plan skills also verify/test/brainstorm a plan" —
+  verdict verify-mode in place: plan-artifact becomes a legal
+  input to the four plan skills; audit spine (re-grade the plan's
+  claims vs live repo, re-attempt S6 break-risks, done-evidence
+  oracle check, requirement→slice re-check vs manifest ask) →
+  `audit.md` + verdict sound/mend-here/stale-replan; re-plan only
+  on stale verdict as next run. brainstorm CUT — owned by S5
+  diverge-then-converge; test folded into audit break-attempts
+  (execution dry-run stays downstream). Anchor: spec-kit named
+  gates (T0). Neighbors boundary-noted: reviewer (diffs ≠ plan
+  docs), reconciler (coverage ≠ soundness). Bench owed: F1–F4
+  fixtures (stale/sound/partial/wrong-input) + routing set,
+  control pilot first; flip condition = plan-code as-is ties →
+  mode collapses to description + intake clauses. Gap logged:
+  post-hoc plan-artifact audit canon. unbenched — plan, not yet
+  a skill change.
 
 ## Working conventions
 
