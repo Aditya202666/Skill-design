@@ -4,18 +4,20 @@ description: >
   Design interfaces and UX grounded in human psychology — every
   element traces to a named psychological mechanism AND an applied
   principle, never aesthetics-first. Missing brand/audience/context
-  inputs gate the craft (structure proceeds, skin waits — gated
-  decisions marked, never vibe-picked). States matrix is mandatory
-  per component; color uses measured WCAG/USWDS ratios; the critique
-  pass is Nielsen's 10 with evidence. Produces
-  work/<item>/runs/NN-plan-ui/plan.md.
+  inputs gate the craft — structure proceeds, skin waits; gated
+  decisions marked, never vibe-picked. States matrix mandatory per
+  component; color uses measured WCAG/USWDS ratios; critique pass =
+  Nielsen's 10 with evidence. Or audit an existing plan — claims
+  re-verified, verdict returned. Produces
+  work/<item>/runs/NN-plan-ui/.
   Use for "design this screen/page/flow", "plan the UI", "redesign
-  this", "UX for X", "how should this look/behave" — even when they
+  this", "UX for X", "how should this look/behave", "is this
+  design/spec still right", "audit this plan" — even when they
   don't say "plan". NOT for code implementation tickets (plan-code),
-  backend architecture (plan-system), writing components (coder), or
-  deep design research (plan-researcher). Read-only on the repo:
-  this skill produces a spec — it never writes JSX/CSS; execution
-  routes to `coder`.
+  backend architecture (plan-system), writing components (coder),
+  design research (plan-researcher), diff review (reviewer), or
+  coverage audits (executor-reconciler). Read-only: produces spec or
+  audit, never JSX/CSS; execution routes to `coder`.
 ---
 
 # plan-ui — form follows psychological function, never the reverse
@@ -133,6 +135,16 @@ answers "why is this the rule". A plan citing a rule cites
   a screen under-delivering is the brief's real target, not context
   to accommodate.
 
+## Plan-as-input mode — gated on the input's shape
+
+Input is an existing plan artifact — `work/<item>/` plan.md, a
+pasted plan, a plan from another agent or human → load
+`audit-mode.md` in this dir and run its spine; the produce spine
+above does not run. Input is a ticket/ask → this block stays
+inert. The audit verdict lands in `runs/NN-plan-ui/audit.md` +
+`report.md`; `stale-replan` routes to a normal next run — the
+audited plan is never overwritten.
+
 ## Corpus + gap logging
 
 Domain canon: `~/.config/devin/research/ui/` +
@@ -229,7 +241,10 @@ grades, the assumption register, and the close contract.
 This skill's deltas: runs are `runs/NN-plan-ui/` dir form always —
 `plan.md` never overwritten (a re-plan is the next run's file) +
 `report.md`; the card's `Plan:` line points to the newest.
-Read-only on the repo — clean-hands claim per canon §8.
+Audit-mode runs share the dir form — `audit.md` (verdict +
+per-claim re-grades + named deltas) + `report.md`; the audited
+plan is never overwritten. Read-only on the repo — clean-hands
+claim per canon §8.
 
 ## Boundary — who owns what
 
@@ -245,3 +260,7 @@ Read-only on the repo — clean-hands claim per canon §8.
   down; it doesn't write JSX/CSS.
 - **`coder`** consumes the spec; **`reviewer`** owns diff
   defects; **`debugger-*`** owns "the screen is broken" diagnosis.
+- **`reviewer`/`executor-reconciler`** — plan-as-input audits
+  (this skill's audit mode) re-grade a plan's claims against live
+  reality; reviewer owns diff defects, reconciler owns
+  spec→artifact coverage. "Is this plan still good" routes here.

@@ -119,3 +119,6 @@ clean-hands claim per canon §8.
 - **`tester`** owns authored test artifacts — a "covered by test"
   obligation's evidence is a tester run's kill ledger or a suite
   entry that exists and kills; "code works" doesn't tick it.
+- **`plan-*` audit mode** owns plan soundness — re-grading a
+  plan's claims against live reality. This skill keeps obligation
+  coverage; its `plan/meta` row stays coverage-direction.

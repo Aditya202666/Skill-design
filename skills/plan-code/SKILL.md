@@ -2,21 +2,22 @@
 name: plan-code
 description: >
   Turn a code ticket, bug, or feature ask into a verified
-  implementation plan — every factual claim in the ticket graded
-  against live code (confirmed / partly-stale / refuted with
-  file:line evidence), existing-work swept by capability not
-  identifier, work sliced vertically with done-evidence, unknowns
-  owned, cuts named. Produces work/<item>/runs/NN-plan-code/plan.md.
-  Use for "plan
-  this ticket", "how should we implement X", "is this ticket even
-  right", "approach for this refactor/bug/feature" — even when they
-  don't say "plan". NOT for UI/UX design (plan-ui), system
-  architecture or observability (plan-system), designing skills
-  (plan-skill), deep research (plan-researcher), single-obligation
-  code tasks (coder's Frame owns those), executing a spec
-  (coder), or root-causing a failure (debugger-deep).
-  Read-only on the repo: this skill produces a plan — it never
-  writes code; execution routes to `coder`.
+  implementation plan — every factual claim graded against live
+  code (confirmed / partly-stale / refuted + file:line evidence),
+  existing-work swept by capability not identifier, work sliced
+  with done-evidence, unknowns owned, cuts named. Or audit an
+  existing plan artifact — claims re-verified, verdict returned.
+  Produces work/<item>/runs/NN-plan-code/.
+  Use for "plan this ticket", "how should we implement X", "is this
+  ticket even right", "approach for this refactor/bug/feature",
+  "is this plan still good", "check/audit this plan" — even when
+  they don't say "plan". NOT for UI/UX design (plan-ui), system
+  architecture (plan-system), skill design (plan-skill), deep
+  research (plan-researcher), single-obligation tasks (coder),
+  executing a spec (coder), root-causing failures (debugger-deep),
+  diff review (reviewer), or spec-coverage audits
+  (executor-reconciler). Read-only on the repo: produces a plan or
+  audit — never writes code; execution routes to `coder`.
 ---
 
 # plan-code — a plan is checkable claims, not a vision
@@ -206,6 +207,16 @@ BEFORE planning (skip the read if already in context this session).
   platforms still see a bare failure"), not filed as a sibling-bug
   footnote.
 
+## Plan-as-input mode — gated on the input's shape
+
+Input is an existing plan artifact — `work/<item>/` plan.md, a
+pasted plan, a plan from another agent or human → load
+`audit-mode.md` in this dir and run its spine; the produce spine
+above does not run. Input is a ticket/ask → this block stays
+inert. The audit verdict lands in `runs/NN-plan-code/audit.md` +
+`report.md`; `stale-replan` routes to a normal next run — the
+audited plan is never overwritten.
+
 ## Corpus + gap logging
 
 Domain canon: `~/.config/devin/research/code/` — check BEFORE asking
@@ -307,7 +318,10 @@ grades, the assumption register, and the close contract.
 This skill's deltas: runs are `runs/NN-plan-code/` dir form always
 — `plan.md` never overwritten (a re-plan is the next run's file)
 + `report.md`; the card's `Plan:` line points to the newest.
-Read-only on the repo — clean-hands claim per canon §8.
+Audit-mode runs share the dir form — `audit.md` (verdict +
+per-claim re-grades + named deltas) + `report.md`; the audited
+plan is never overwritten. Read-only on the repo — clean-hands
+claim per canon §8.
 
 ## Boundary — who owns what
 
@@ -331,3 +345,7 @@ Read-only on the repo — clean-hands claim per canon §8.
 - **`reviewer`** owns diff defects — untouched.
 - **`mr-description`, `test-steps`** unchanged — this skill ends
   where claims and human instructions begin.
+- **`reviewer`/`executor-reconciler`** — plan-as-input audits
+  (this skill's audit mode) re-grade a plan's claims against live
+  reality; reviewer owns diff defects, reconciler owns
+  spec→artifact coverage. "Is this plan still good" routes here.

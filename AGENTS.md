@@ -303,6 +303,23 @@ design (see REPORT.md).
   mode collapses to description + intake clauses. Gap logged:
   post-hoc plan-artifact audit canon. unbenched — plan, not yet
   a skill change.
+- plan-verify-mode built (this commit): plan-as-input audit mode
+  shipped ×4 plan skills per run-01 plan + user lazy-load
+  constraint ("not loaded everytime — on requirement only, when
+  asked against a plan, not a ticket") — companion
+  `audit-mode.md` per skill carries the A0–A5 audit spine
+  (re-grade the plan's claims vs live repo, re-attempt S6
+  break-risks, done-evidence oracle check, requirement→slice
+  re-check vs manifest ask) + verdict contract
+  (sound/mend-here/stale-replan → runs/NN-*/audit.md); SKILL.md
+  gains only a ~10-line predicate block (input-is-plan → load
+  audit-mode.md; ticket/ask → inert) + description triggers
+  (re-measured ≤1024) + run-artifacts delta + boundary bullet.
+  Neighbors: reviewer + reconciler boundary rows (diffs ≠ plan
+  docs; coverage ≠ soundness). Mirrors synced + diff-verified.
+  unbenched — bench owed per plan (F1–F4 fixtures + routing
+  set, control pilot first; flip = as-is arm ties → collapse
+  to clauses).
 
 ## Working conventions
 

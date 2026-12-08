@@ -3,18 +3,19 @@ name: plan-skill
 description: >
   Plan a new agent skill, procedure, or eval — competitive sweep,
   overlap audit, plan doc, and bench design as one deliverable.
-  Descriptions and
-  trigger boundaries get designed like body content — a skill that
-  never fires is dead. Produces work/<item>/runs/NN-plan-skill/plan.md.
-  Use for
-  "design a skill for X", "new agent skill", "plan an eval/bench
-  for this", "should this be a skill" — even when they don't say
-  "plan". NOT for code tickets (plan-code), UI/UX (plan-ui),
-  system architecture (plan-system), researching methods
-  (plan-researcher), or writing the SKILL.md itself — v1 scope ends
-  at plan + bench design; building is downstream execution.
-  Read-only on the repo: this skill produces a plan — it never
-  writes the SKILL.md; execution routes to `coder`.
+  Descriptions and trigger boundaries get designed like body
+  content — a skill that never fires is dead. Or audit an existing
+  skill plan — claims re-verified, verdict returned. Produces
+  work/<item>/runs/NN-plan-skill/.
+  Use for "design a skill for X", "new agent skill", "plan an
+  eval/bench for this", "should this be a skill", "is this skill
+  plan any good", "audit this plan" — even when they don't say
+  "plan". NOT for code tickets (plan-code), UI/UX (plan-ui), system
+  architecture (plan-system), researching methods (plan-researcher),
+  writing the SKILL.md itself (v1 scope ends at plan + bench design;
+  building is downstream execution), diff review (reviewer), or
+  coverage audits (executor-reconciler). Read-only: produces a plan
+  or audit — never writes the SKILL.md; execution routes to `coder`.
 ---
 
 # plan-skill — a skill proposal that survives its own audit
@@ -160,6 +161,16 @@ is reported ("claims found: N").
   downstream execution; the plan's slices carry done-evidence so
   the doing skill can consume them.
 
+## Plan-as-input mode — gated on the input's shape
+
+Input is an existing plan artifact — `work/<item>/` plan.md, a
+pasted plan, a plan from another agent or human → load
+`audit-mode.md` in this dir and run its spine; the produce spine
+above does not run. Input is a ticket/ask → this block stays
+inert. The audit verdict lands in `runs/NN-plan-skill/audit.md` +
+`report.md`; `stale-replan` routes to a normal next run — the
+audited plan is never overwritten.
+
 ## Corpus + gap logging
 
 Domain canon: `~/.config/devin/research/skill-design/` — check
@@ -246,7 +257,10 @@ grades, the assumption register, and the close contract.
 This skill's deltas: runs are `runs/NN-plan-skill/` dir form
 always — `plan.md` never overwritten (a re-plan is the next run's
 file) + `report.md`; the card's `Plan:` line points to the newest.
-Read-only on the repo — clean-hands claim per canon §8.
+Audit-mode runs share the dir form — `audit.md` (verdict +
+per-claim re-grades + named deltas) + `report.md`; the audited
+plan is never overwritten. Read-only on the repo — clean-hands
+claim per canon §8.
 
 ## Boundary — who owns what
 
@@ -261,3 +275,7 @@ Read-only on the repo — clean-hands claim per canon §8.
 - **`coder`** owns the SKILL.md write itself (downstream);
   **`coder`** consumes the plan; **`reviewer`** owns diff
   defects on the result.
+- **`reviewer`/`executor-reconciler`** — plan-as-input audits
+  (this skill's audit mode) re-grade a plan's claims against live
+  reality; reviewer owns diff defects, reconciler owns
+  spec→artifact coverage. "Is this plan still good" routes here.

@@ -231,6 +231,9 @@ ranked findings + hunts fired/disarmed + `Not checked / assumed:`).
 - **`tester`** owns authored test artifacts — reviewer names the
   coverage blind spots; tester writes the specs that fill them.
   This skill never writes tests.
+- **`plan-*` audit mode** owns plan-as-input verification — a
+  plan/design doc isn't a diff; "is this plan still good / check
+  this plan" routes to the matching plan skill, not here.
 
 ## Files
 

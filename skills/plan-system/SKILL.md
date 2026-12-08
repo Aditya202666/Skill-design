@@ -3,20 +3,21 @@ name: plan-system
 description: >
   Design systems and architecture — agent systems, pipelines,
   coding systems, observability/logging placement, efficiency,
-  scalability. Every element names quality attributes served AND
-  sacrificed (ATAM); essential vs accidental complexity is split;
-  "works but slow" is a defect until proven essential and "fast
-  enough" is a number (metric + percentile + condition + reason).
-  Measurement precedes remediation. Produces
-  work/<item>/runs/NN-plan-system/plan.md.
+  scalability. Every element names quality attributes served+sacrificed
+  (ATAM); essential/accidental split; "works but slow" is a defect
+  until proven essential; "fast enough" = a number (metric +
+  percentile + condition + reason). Measurement precedes
+  remediation. Or audit an existing plan — claims re-verified,
+  verdict returned. Produces work/<item>/runs/NN-plan-system/.
   Use for "design this system", "architecture for X", "where should
   logging go", "make this faster", "how do we scale/structure this",
-  "add observability" — even when they don't say "plan". NOT for
-  code implementation tickets (plan-code), interface/UX design
-  (plan-ui), skill design (plan-skill), deep research
-  (plan-researcher), or root-causing a live failure (debugger-deep).
-  Read-only on the repo: this skill produces a design — it never
-  implements; execution routes to `coder`.
+  "add observability", "is this design still sound", "audit this
+  plan" — even when they don't say "plan". NOT for code tickets
+  (plan-code), UI/UX (plan-ui), skill design (plan-skill), research
+  (plan-researcher), root-causing failures (debugger-deep), diff
+  review (reviewer), or coverage audits (executor-reconciler).
+  Read-only: produces design/audit — never implements; execution
+  routes to `coder`.
 ---
 
 # plan-system — architecture is tradeoffs declared, not boxes drawn
@@ -165,6 +166,16 @@ check), and the extraction surface is reported ("claims found: N").
   when the design touches agent action surfaces, destructive ops,
   or data migrations.
 
+## Plan-as-input mode — gated on the input's shape
+
+Input is an existing plan artifact — `work/<item>/` plan.md, a
+pasted plan, a plan from another agent or human → load
+`audit-mode.md` in this dir and run its spine; the produce spine
+above does not run. Input is a ticket/ask → this block stays
+inert. The audit verdict lands in `runs/NN-plan-system/audit.md` +
+`report.md`; `stale-replan` routes to a normal next run — the
+audited plan is never overwritten.
+
 ## Corpus + gap logging
 
 Domain canon: `~/.config/devin/research/system-design/` — check
@@ -253,7 +264,10 @@ grades, the assumption register, and the close contract.
 This skill's deltas: runs are `runs/NN-plan-system/` dir form
 always — `plan.md` never overwritten (a re-plan is the next run's
 file) + `report.md`; the card's `Plan:` line points to the newest.
-Read-only on the repo — clean-hands claim per canon §8.
+Audit-mode runs share the dir form — `audit.md` (verdict +
+per-claim re-grades + named deltas) + `report.md`; the audited
+plan is never overwritten. Read-only on the repo — clean-hands
+claim per canon §8.
 
 ## Boundary — who owns what
 
@@ -269,3 +283,7 @@ Read-only on the repo — clean-hands claim per canon §8.
 - **`coder`** consumes the spec; **`debugger-deep`** owns
   "the system is failing" diagnosis; **`reviewer`** owns diff
   defects.
+- **`reviewer`/`executor-reconciler`** — plan-as-input audits
+  (this skill's audit mode) re-grade a plan's claims against live
+  reality; reviewer owns diff defects, reconciler owns
+  spec→artifact coverage. "Is this plan still good" routes here.
