@@ -32,7 +32,12 @@ cause belongs here; the fix does not.
 **Changes** — what the MR does, before → after, at behavior level. Cover EVERY
 change in the MR, including work beyond the stated issue. Anything not part of
 the issue gets labeled, e.g. *"Also fixed, found in review: …"* — never hidden
-and never folded into the issue as if it were the cause.
+and never folded into the issue as if it were the cause. For anything with a
+flow — a pipeline, cron job, event chain, webhook, multi-step process —
+describe the whole mechanism in plain English: what triggers it, each step in
+order, what state it's in by default (on/off, gated, flag-protected), and what
+happens on failure. A reader must understand what the change does without
+opening the diff.
 
 ### Details — audience: engineers. Technical terms allowed.
 
